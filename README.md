@@ -1,4 +1,4 @@
-# Sn Typecho Blog
+# 倒拔垂杨柳 的blog
 
 一个基于 Typecho 的个人博客主题程序，包含可直接安装到 Typecho 的原创主题 `sn-handsome`，以及可由 GitHub Pages 托管的静态演示站 `docs/`。
 

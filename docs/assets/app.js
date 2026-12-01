@@ -187,7 +187,7 @@
     var title = titleInput.value || '未命名文章';
     var cover = findImage(coverId) || images[0];
     var coverHtml = cover ? '<img class="article-cover" src="' + escapeHtml(imageUrl(cover, true)) + '" alt="' + escapeHtml(title) + '">' : '';
-    return '<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(title) + ' · Sn Blog</title>\n<link rel="stylesheet" href="../assets/style.css">\n</head>\n<body>\n<main class="page-wrap"><article class="card article-card">' + coverHtml + '<div class="post-meta"><span>' + escapeHtml(categoryInput.value) + '</span></div><h1>' + escapeHtml(title) + '</h1><div class="article-body">' + renderMarkdown(contentInput.value, true) + '</div></article></main>\n</body>\n</html>';
+    return '<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(title) + ' · 倒拔垂杨柳 的blog</title>\n<link rel="stylesheet" href="../assets/style.css">\n</head>\n<body>\n<main class="page-wrap"><article class="card article-card">' + coverHtml + '<div class="post-meta"><span>' + escapeHtml(categoryInput.value) + '</span></div><h1>' + escapeHtml(title) + '</h1><div class="article-body">' + renderMarkdown(contentInput.value, true) + '</div></article></main>\n</body>\n</html>';
   }
   var copyButton = document.querySelector('[data-copy-html]');
   if (copyButton) copyButton.addEventListener('click', function () {
