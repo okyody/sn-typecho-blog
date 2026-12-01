@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typecho 与 GitHub Pages 如何配合 · Sn Typecho Blog</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html"><span class="brand-mark">S</span><span><strong>Sn Typecho Blog</strong><small>GitHub Pages 静态演示</small></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a><button class="theme-toggle" type="button" data-theme-toggle>夜间</button></nav></div></header>
+  <main class="layout single">
+    <article class="card article-card">
+      <div class="post-meta"><time datetime="2026-12-01">2026-12-01</time><span>博客搭建</span></div>
+      <h1>Typecho 与 GitHub Pages 如何配合</h1>
+      <div class="article-body">
+        <p>Typecho 是一个 PHP 博客系统，适合在支持 PHP 和数据库的主机上运行。它提供后台、文章管理、评论和主题系统。</p>
+        <p>GitHub Pages 是静态站点托管服务，适合发布 HTML、CSS、JavaScript 和图片。它不能运行 PHP，也不能直接运行 Typecho 后台。</p>
+        <p>因此，本仓库采用双轨结构：Typecho 主题放在 <code>usr/themes/sn-handsome</code>，GitHub Pages 静态站放在 <code>docs</code>。前者用于真正的 Typecho 写作，后者用于免费静态展示或静态导出。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><p>Sn Typecho Blog</p></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

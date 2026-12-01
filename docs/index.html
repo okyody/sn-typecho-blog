@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sn Typecho Blog</title>
+  <meta name="description" content="基于 Typecho 主题的 GitHub Pages 静态演示站">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>Sn Typecho Blog</strong><small>GitHub Pages 静态演示</small></span></a>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="archive.html">归档</a>
+        <a href="about.html">关于</a>
+        <button class="theme-toggle" type="button" data-theme-toggle>夜间</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content">
+      <section class="hero card">
+        <p class="eyebrow">Typecho + GitHub Pages</p>
+        <h1>记录学习、工具与想法</h1>
+        <p>这个静态站演示了 Sn Handsome 主题的阅读体验。真正的 Typecho 后台需要 PHP 主机运行；GitHub Pages 适合托管静态导出页面。</p>
+        <form class="search" data-search-form>
+          <input type="search" placeholder="搜索演示文章" aria-label="搜索演示文章" data-search-input>
+          <button type="submit">搜索</button>
+        </form>
+      </section>
+
+      <article class="post-card card" data-search-item>
+        <a class="post-cover post-cover-gradient" href="posts/typecho-github-pages.html" aria-label="Typecho 与 GitHub Pages 如何配合"></a>
+        <div class="post-body">
+          <div class="post-meta"><time datetime="2026-12-01">2026-12-01</time><span>博客搭建</span></div>
+          <h2><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h2>
+          <p>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</p>
+          <a class="read-more" href="posts/typecho-github-pages.html">继续阅读</a>
+        </div>
+      </article>
+
+      <article class="post-card card" data-search-item>
+        <a class="post-cover post-cover-alt" href="posts/theme-install.html" aria-label="Sn Handsome 主题安装说明"></a>
+        <div class="post-body">
+          <div class="post-meta"><time datetime="2026-12-01">2026-12-01</time><span>Typecho</span></div>
+          <h2><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h2>
+          <p>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</p>
+          <a class="read-more" href="posts/theme-install.html">继续阅读</a>
+        </div>
+      </article>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card author-card">
+        <div class="avatar avatar-fallback">S</div>
+        <h2>Sn</h2>
+        <p>喜欢把想法做成可运行的东西。</p>
+      </section>
+      <section class="card side-card">
+        <h3>最新文章</h3>
+        <ul class="link-list">
+          <li><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></li>
+          <li><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></li>
+        </ul>
+      </section>
+      <section class="card side-card">
+        <h3>标签</h3>
+        <div class="tag-cloud"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a><a href="archive.html">博客</a></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer"><p>Sn Typecho Blog · Static demo for GitHub Pages</p></footer>
+  <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
+  <script src="assets/app.js"></script>
+</body>
+</html>
