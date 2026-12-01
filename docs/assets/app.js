@@ -50,6 +50,28 @@
       if (list) list.className = 'post-list view-' + button.getAttribute('data-view');
     });
   });
+
+  document.querySelectorAll('[data-keyword]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (searchInput) { searchInput.value = button.getAttribute('data-keyword'); filterPosts(); searchInput.focus(); }
+    });
+  });
+  document.querySelectorAll('[data-sort]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.querySelectorAll('[data-sort]').forEach(function (b) { b.classList.remove('active'); });
+      button.classList.add('active');
+      var list = document.querySelector('[data-post-list]');
+      if (!list) return;
+      var key = button.getAttribute('data-sort');
+      var items = Array.prototype.slice.call(list.querySelectorAll('[data-search-item]'));
+      items.sort(function (a, b) {
+        if (key === 'date') return String(b.getAttribute('data-date') || '').localeCompare(String(a.getAttribute('data-date') || ''));
+        return Number(b.getAttribute('data-' + key) || 0) - Number(a.getAttribute('data-' + key) || 0);
+      });
+      items.forEach(function (item) { list.appendChild(item); });
+    });
+  });
+
   var loadMore = document.querySelector('[data-load-more]');
   if (loadMore) loadMore.addEventListener('click', function () { loadMore.textContent = '已经显示全部文章'; loadMore.disabled = true; });
 

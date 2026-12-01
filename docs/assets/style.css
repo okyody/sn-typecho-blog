@@ -194,3 +194,15 @@ img { max-width: 100%; display: block; }
   .hero-cover { min-height: 300px; padding: 22px; }
   .article-card, .editor-panel, .preview-card, .upload-card { padding: 20px; }
 }
+
+.search-panel { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 18px; margin-bottom: 20px; }
+.search-tabs, .hot-keywords, .sort-switch { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.search-tabs button, .hot-keywords button, .sort-switch button { border: 0; background: transparent; color: var(--muted); padding: 7px 11px; border-radius: 999px; cursor: pointer; font-weight: 800; }
+.search-tabs button.active, .sort-switch button.active { background: var(--primary); color: #fff; }
+.hot-keywords span { color: var(--muted); font-size: 13px; font-weight: 800; }
+.hot-keywords button { background: var(--surface-soft); color: var(--primary); }
+.article-info { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; margin: 14px 0 20px; }
+.related-box { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
+.related-box h3 { margin: 0 0 10px; }
+.related-box a { display: block; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.copyright-box { margin-top: 18px; background: var(--surface-soft); border-radius: 12px; padding: 14px; color: var(--muted); font-size: 14px; }
