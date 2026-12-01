@@ -4,20 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>关于 · 倒拔垂杨柳 的blog</title>
+  <meta name="description" content="个人博客，技术留存，分享">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>倒拔垂杨柳 的blog</strong><small>GitHub Pages 静态演示</small></span></a><nav class="site-nav"><a href="index.html">首页</a><a href="archive.html">归档</a><a href="about.html">关于</a><button class="theme-toggle" type="button" data-theme-toggle>夜间</button></nav></div></header>
-  <main class="layout single">
-    <article class="card article-card">
-      <h1>关于</h1>
-      <div class="article-body">
-        <p>这是一个基于 Typecho 主题思路制作的博客程序仓库。仓库里包含可安装到 Typecho 的主题，也包含可由 GitHub Pages 托管的静态演示站。</p>
-        <p>如果你想用 Typecho 后台发文，请把主题部署到支持 PHP 的主机；如果你只想免费托管静态博客页面，可以直接使用本目录的静态站。</p>
+<body class="sample-home">
+  <header class="sample-header">
+    <div class="sample-wrap sample-nav">
+      <a class="sample-brand" href="index.html"><span class="sample-dot"></span>倒拔垂杨柳 的blog</a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="archive.html">归档</a>
+        <a class="on" href="about.html">关于</a>
+      </nav>
+      <span class="sample-spacer"></span>
+      <button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button>
+    </div>
+  </header>
+
+  <main class="sample-wrap sample-about-page">
+    <div class="sample-about-hero"><img src="assets/covers/hero-coast.svg" alt="海边小镇风景"></div>
+    <div class="sample-about-body">
+      <div class="sample-prose">
+        <h2>这是什么站</h2>
+        <p>一个个人博客，用来留存折腾过的工具、部署过程和日常想法。个人博客，技术留存，分享。</p>
+        <p>这里同时放了一套可安装到 Typecho 的主题和一个 GitHub Pages 静态站：想用 Typecho 后台发文，就部署到支持 PHP 的主机；只想免费托管静态页面，可以直接使用静态站。</p>
+        <h2>主要栏目</h2>
+        <ul>
+          <li><b>博客搭建</b>：Typecho、GitHub Pages 与静态托管的配合方式。</li>
+          <li><b>主题留存</b>：Sn Handsome 主题的安装、设置和文章头图。</li>
+          <li><b>图片发布</b>：拖拽、粘贴图片并即时预览的编辑页。</li>
+          <li><b>图片留存</b>：把喜欢的画面留在博客里，慢慢更新。</li>
+        </ul>
+        <h2>联系与声明</h2>
+        <p>本站为个人技术留存博客，内容以原创记录为主，欢迎交流。</p>
       </div>
-    </article>
+      <aside class="sample-side">
+        <section class="sample-panel">
+          <h4>站点数据</h4>
+          <div class="sample-stat-grid">
+            <div class="sample-stat"><div class="sample-stat-n">3</div><div class="sample-stat-l">篇文章</div></div>
+            <div class="sample-stat"><div class="sample-stat-n">6</div><div class="sample-stat-l">个标签</div></div>
+            <div class="sample-stat"><div class="sample-stat-n">10</div><div class="sample-stat-l">张留存图</div></div>
+            <div class="sample-stat"><div class="sample-stat-n">2026</div><div class="sample-stat-l">建站年份</div></div>
+          </div>
+        </section>
+        <section class="sample-panel">
+          <h4>站点公告</h4>
+          <div class="sample-notice"><p>个人博客，技术留存，分享。</p></div>
+        </section>
+      </aside>
+    </div>
   </main>
-  <footer class="site-footer"><p>倒拔垂杨柳 的blog</p></footer>
+
+  <footer class="sample-footer"><div class="sample-wrap">© 2026 倒拔垂杨柳 的blog · 个人博客，技术留存，分享 · <a href="index.html">回到顶部 ↑</a></div></footer>
+  <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
   <script src="assets/app.js"></script>
 </body>
 </html>
