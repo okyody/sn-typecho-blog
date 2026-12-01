@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="山水与代码">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff3ff"/><stop offset=".55" stop-color="#8ec9ff"/><stop offset="1" stop-color="#6d7cff"/></linearGradient>
+    <linearGradient id="mount" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#355070"/><stop offset="1" stop-color="#14213d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="930" cy="105" r="58" fill="#fff7c2" opacity=".9"/>
+  <path d="M0 360 L210 210 L360 320 L520 170 L700 330 L860 220 L1200 390 L1200 520 L0 520 Z" fill="url(#mount)" opacity=".88"/>
+  <path d="M0 430 C180 390 300 455 470 420 C650 382 790 450 960 415 C1060 395 1140 420 1200 405 L1200 520 L0 520 Z" fill="#0f2f46" opacity=".92"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3"><path d="M120 120 h180 M120 155 h120 M120 190 h210"/><path d="M820 300 l42 28 -42 28 M900 300 l-42 28 42 28"/></g>
+  <g fill="#ffffff" opacity=".85"><circle cx="150" cy="95" r="5"/><circle cx="250" cy="80" r="4"/><circle cx="760" cy="90" r="4"/><circle cx="1040" cy="190" r="5"/></g>
+</svg>

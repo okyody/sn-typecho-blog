@@ -4,162 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>倒拔垂杨柳 的blog</title>
-  <meta name="description" content="子比风格的 GitHub Pages 静态博客，支持文章图片即时预览与 GitHub 上传">
+  <meta name="description" content="个人博客，技术留存，分享">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
+  <header class="site-header simple-header">
+    <div class="header-inner narrow">
       <a class="brand" href="index.html"><span class="brand-mark">倒</span><span><strong>倒拔垂杨柳 的blog</strong><small>个人博客，技术留存，分享</small></span></a>
       <nav class="site-nav" aria-label="主导航">
         <a class="active" href="index.html">首页</a>
-        <a href="archive.html">文章</a>
+        <a href="archive.html">归档</a>
         <a href="editor.html">发布</a>
         <a href="about.html">关于</a>
       </nav>
-      <div class="header-actions">
-        <form class="header-search" data-search-form><input type="search" placeholder="搜索文章" aria-label="搜索文章" data-search-input></form>
-        <a class="btn btn-primary" href="editor.html">写文章</a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button>
-      </div>
+      <div class="header-actions"><button class="icon-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <section class="search-panel card" aria-label="搜索与热门关键词">
-      <div class="search-tabs"><button class="active" type="button">文章</button><button type="button">标签</button><button type="button">专题</button></div>
-      <div class="hot-keywords"><span>热门搜索</span><button type="button" data-keyword="Typecho">Typecho</button><button type="button" data-keyword="GitHub Pages">GitHub Pages</button><button type="button" data-keyword="图片">图片</button><button type="button" data-keyword="主题">主题</button></div>
+  <main class="chenyu-wrap">
+    <section class="site-intro">
+      <img class="intro-cover" src="assets/covers/hero.svg" alt="山水与代码">
+      <h1>倒拔垂杨柳 的blog</h1>
+      <p class="site-slogan">个人博客，技术留存，分享。</p>
+      <p class="intro-text">记录折腾过的工具、部署过程和日常想法。慢一点写，清楚一点留。</p>
+      <form class="intro-search" data-search-form><input type="search" placeholder="搜索文章" aria-label="搜索文章" data-search-input></form>
+      <div class="intro-links"><a href="editor.html">写文章</a><a href="archive.html">看归档</a><a href="about.html">关于本站</a></div>
     </section>
 
-    <section class="hero-grid">
-      <article class="hero-main card">
-        <div class="hero-cover cover-a" data-lightbox="Typecho 与 GitHub Pages 如何配合">
-          <span class="badge">精选</span>
-          <div class="hero-copy">
-            <p class="eyebrow">个人博客，技术留存，分享</p>
-            <h1>倒拔垂杨柳 的blog</h1>
-            <p>把日常折腾、工具经验和文章图片沉淀下来，方便回看，也方便分享。</p>
-            <a class="btn btn-light" href="posts/typecho-github-pages.html">阅读专题</a>
-          </div>
+    <section class="stream-toolbar" aria-label="文章筛选">
+      <div class="category-tabs">
+        <button class="active" type="button" data-category="all">最新发布</button>
+        <button type="button" data-category="博客搭建">博客搭建</button>
+        <button type="button" data-category="Typecho">Typecho</button>
+        <button type="button" data-category="图片">图片</button>
+      </div>
+      <div class="sort-switch">
+        <button class="active" type="button" data-sort="date">发布</button>
+        <button type="button" data-sort="views">阅读</button>
+        <button type="button" data-sort="comments">评论</button>
+      </div>
+    </section>
+
+    <section class="post-stream" data-post-list>
+      <article class="stream-card" data-search-item data-category="博客搭建" data-date="2026-12-01" data-views="128" data-comments="3">
+        <a class="stream-cover" href="posts/typecho-github-pages.html"><img src="assets/covers/typecho.svg" alt="博客部署示意图"></a>
+        <div class="stream-body">
+          <p class="stream-kicker">博客搭建</p>
+          <h2><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h2>
+          <p>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</p>
+          <div class="post-meta"><span>倒拔垂杨柳</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 128</span><span>评论 3</span></div>
+          <div class="post-tags"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a></div>
         </div>
       </article>
-      <aside class="hero-side">
-        <section class="card mini-card">
-          <h3>站点公告</h3>
-          <p>个人博客，技术留存，分享。</p>
-        </section>
-        <section class="card mini-card stats-card">
-          <div><strong>3</strong><span>文章</span></div>
-          <div><strong>3</strong><span>分类</span></div>
-          <div><strong>24h</strong><span>持续更新</span></div>
-        </section>
-        <section class="card mini-card">
-          <h3>热门标签</h3>
-          <div class="tag-cloud"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a><a href="archive.html">博客</a><a href="archive.html">图片</a></div>
-        </section>
-      </aside>
+
+      <article class="stream-card" data-search-item data-category="Typecho" data-date="2026-12-01" data-views="96" data-comments="1">
+        <a class="stream-cover" href="posts/theme-install.html"><img src="assets/covers/theme.svg" alt="主题布局示意图"></a>
+        <div class="stream-body">
+          <p class="stream-kicker">Typecho</p>
+          <h2><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h2>
+          <p>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</p>
+          <div class="post-meta"><span>倒拔垂杨柳</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 96</span><span>评论 1</span></div>
+          <div class="post-tags"><a href="archive.html">主题</a><a href="archive.html">安装</a></div>
+        </div>
+      </article>
+
+      <article class="stream-card" data-search-item data-category="图片" data-date="2026-12-01" data-views="88" data-comments="0">
+        <a class="stream-cover" href="editor.html"><img src="assets/covers/image.svg" alt="图片传输示意图"></a>
+        <div class="stream-body">
+          <p class="stream-kicker">图片</p>
+          <h2><a href="editor.html">文章图片即时传输：拖拽、粘贴、预览、上传</a></h2>
+          <p>在编辑页把图片拖进来或直接粘贴，封面和正文预览会立刻更新；填入 GitHub 细粒度令牌后可把图片传到仓库。</p>
+          <div class="post-meta"><span>倒拔垂杨柳</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 88</span><span>评论 0</span></div>
+          <div class="post-tags"><a href="editor.html">编辑器</a><a href="archive.html">图片</a></div>
+        </div>
+      </article>
     </section>
 
-    <div class="layout">
-      <section class="content">
-        <div class="list-toolbar card">
-          <div class="category-tabs" role="tablist" aria-label="文章分类">
-            <button class="active" type="button" data-category="all">全部</button>
-            <button type="button" data-category="博客搭建" data-date="2026-12-01" data-views="128" data-comments="3">博客搭建</button>
-            <button type="button" data-category="Typecho" data-date="2026-12-01" data-views="96" data-comments="1">Typecho</button>
-            <button type="button" data-category="图片" data-date="2026-12-01" data-views="88" data-comments="0">图片</button>
-          </div>
-          <div class="view-switch" aria-label="列表模式">
-            <button type="button" data-view="card">卡片</button>
-            <button type="button" data-view="list">列表</button>
-            <button class="active" type="button" data-view="gallery">多图</button>
-          </div>
-          <div class="sort-switch" aria-label="排序">
-            <button class="active" type="button" data-sort="date">发布</button>
-            <button type="button" data-sort="views">阅读</button>
-            <button type="button" data-sort="comments">评论</button>
-          </div>
-        </div>
-
-        <div class="post-list view-gallery" data-post-list>
-          <article class="post-card card" data-search-item data-category="博客搭建">
-            <a class="post-cover cover-a" href="posts/typecho-github-pages.html" data-lightbox="Typecho 与 GitHub Pages 如何配合"><span class="badge">博客搭建</span></a>
-            <div class="post-body">
-              <h2><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h2>
-              <p>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</p>
-              <div class="post-meta"><span class="author-dot">倒</span><span>倒拔垂杨柳</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 128</span><span>评论 3</span></div>
-              <div class="post-tags"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a></div>
-            </div>
-          </article>
-
-          <article class="post-card card" data-search-item data-category="Typecho">
-            <a class="post-cover cover-b" href="posts/theme-install.html" data-lightbox="Sn Handsome 主题安装说明"><span class="badge">Typecho</span></a>
-            <div class="post-body">
-              <h2><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h2>
-              <p>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</p>
-              <div class="post-meta"><span class="author-dot">倒</span><span>倒拔垂杨柳</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 96</span><span>评论 1</span></div>
-              <div class="post-tags"><a href="archive.html">主题</a><a href="archive.html">安装</a></div>
-            </div>
-          </article>
-
-          <article class="post-card card" data-search-item data-category="图片">
-            <a class="post-cover cover-c" href="editor.html" data-lightbox="文章图片即时传输"><span class="badge">图片</span></a>
-            <div class="post-body">
-              <h2><a href="editor.html">文章图片即时传输：拖拽、粘贴、预览、上传</a></h2>
-              <p>在编辑页把图片拖进来或直接粘贴，封面和正文预览会立刻更新；填入 GitHub 细粒度令牌后可把图片传到仓库。</p>
-              <div class="post-meta"><span class="author-dot">倒</span><span>倒拔垂杨柳</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 88</span><span>评论 0</span></div>
-              <div class="post-tags"><a href="editor.html">编辑器</a><a href="archive.html">图片</a></div>
-            </div>
-          </article>
-        </div>
-
-        <button class="load-more" type="button" data-load-more>加载更多</button>
-      </section>
-
-      <aside class="sidebar">
-        <section class="card author-card">
-          <div class="author-cover"></div>
-          <div class="avatar avatar-fallback">倒</div>
-          <h2>倒拔垂杨柳</h2>
-          <p>个人博客，技术留存，分享。</p>
-          <div class="author-stats"><span><strong>3</strong>文章</span><span><strong>3</strong>分类</span><span><strong>12</strong>标签</span></div>
-          <a class="btn btn-primary btn-block" href="editor.html">发布文章</a>
-        </section>
-
-        <section class="card side-card">
-          <div class="side-title"><h3>热门文章</h3><a href="archive.html">更多</a></div>
-          <ol class="rank-list">
-            <li><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a><span>128 阅读</span></li>
-            <li><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a><span>96 阅读</span></li>
-            <li><a href="editor.html">文章图片即时传输</a><span>88 阅读</span></li>
-          </ol>
-        </section>
-
-        <section class="card side-card upload-entry">
-          <h3>图片即时传输</h3>
-          <p>拖拽或粘贴图片，立刻生成封面与正文预览。</p>
-          <a class="btn btn-ghost btn-block" href="editor.html">打开编辑器</a>
-        </section>
-
-        <section class="card side-card">
-          <div class="side-title"><h3>标签云</h3></div>
-          <div class="tag-cloud"><a href="archive.html">Typecho</a><a href="archive.html">GitHub</a><a href="archive.html">Pages</a><a href="archive.html">主题</a><a href="archive.html">图片</a><a href="archive.html">博客</a></div>
-        </section>
-      </aside>
-    </div>
+    <section class="home-note">
+      <h2>站点公告</h2>
+      <p>个人博客，技术留存，分享。</p>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div><strong>倒拔垂杨柳 的blog</strong><p>记录学习、工具与创作。</p></div>
-      <div><h4>导航</h4><a href="index.html">首页</a><a href="archive.html">归档</a><a href="editor.html">发布</a></div>
-      <div><h4>说明</h4><a href="about.html">关于</a><a href="posts/typecho-github-pages.html">部署说明</a></div>
-      <div><h4>友情链接</h4><a href="https://github.com/okyody/sn-typecho-blog">GitHub 仓库</a><a href="https://typecho.org/">Typecho</a></div>
-    </div>
-    <p class="copyright">© 倒拔垂杨柳 的blog · GitHub Pages static site</p>
+  <footer class="site-footer simple-footer">
+    <p class="copyright">© 倒拔垂杨柳 的blog · 个人博客，技术留存，分享</p>
   </footer>
   <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
-  <div class="lightbox" data-lightbox-box hidden><button type="button" data-lightbox-close aria-label="关闭">×</button><div class="lightbox-panel"><div class="lightbox-art"></div><p data-lightbox-title></p></div></div>
   <script src="assets/app.js"></script>
 </body>
 </html>

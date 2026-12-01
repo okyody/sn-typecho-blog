@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="主题布局">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#2f7cf6"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <rect x="110" y="80" width="580" height="340" rx="26" fill="#ffffff" opacity=".95"/>
+  <rect x="145" y="115" width="510" height="52" rx="14" fill="#eef4ff"/>
+  <rect x="145" y="195" width="300" height="160" rx="16" fill="#dbeafe"/>
+  <rect x="475" y="195" width="180" height="72" rx="16" fill="#ede9fe"/>
+  <rect x="475" y="283" width="180" height="72" rx="16" fill="#dcfce7"/>
+  <circle cx="190" cy="141" r="16" fill="#2f7cf6"/>
+  <rect x="225" y="132" width="150" height="18" rx="9" fill="#94a3b8"/>
+</svg>
