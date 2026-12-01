@@ -4,77 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sn Typecho Blog</title>
-  <meta name="description" content="基于 Typecho 主题的 GitHub Pages 静态演示站">
+  <meta name="description" content="子比风格的 GitHub Pages 静态博客，支持文章图片即时预览与 GitHub 上传">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>Sn Typecho Blog</strong><small>GitHub Pages 静态演示</small></span></a>
-      <nav class="site-nav">
-        <a href="index.html">首页</a>
-        <a href="archive.html">归档</a>
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>Sn Blog</strong><small>阅读 · 工具 · 创作</small></span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="active" href="index.html">首页</a>
+        <a href="archive.html">文章</a>
+        <a href="editor.html">发布</a>
         <a href="about.html">关于</a>
-        <button class="theme-toggle" type="button" data-theme-toggle>夜间</button>
       </nav>
+      <div class="header-actions">
+        <form class="header-search" data-search-form><input type="search" placeholder="搜索文章" aria-label="搜索文章" data-search-input></form>
+        <a class="btn btn-primary" href="editor.html">写文章</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button>
+      </div>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="content">
-      <section class="hero card">
-        <p class="eyebrow">Typecho + GitHub Pages</p>
-        <h1>记录学习、工具与想法</h1>
-        <p>这个静态站演示了 Sn Handsome 主题的阅读体验。真正的 Typecho 后台需要 PHP 主机运行；GitHub Pages 适合托管静态导出页面。</p>
-        <form class="search" data-search-form>
-          <input type="search" placeholder="搜索演示文章" aria-label="搜索演示文章" data-search-input>
-          <button type="submit">搜索</button>
-        </form>
-      </section>
-
-      <article class="post-card card" data-search-item>
-        <a class="post-cover post-cover-gradient" href="posts/typecho-github-pages.html" aria-label="Typecho 与 GitHub Pages 如何配合"></a>
-        <div class="post-body">
-          <div class="post-meta"><time datetime="2026-12-01">2026-12-01</time><span>博客搭建</span></div>
-          <h2><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h2>
-          <p>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</p>
-          <a class="read-more" href="posts/typecho-github-pages.html">继续阅读</a>
+  <main class="page-wrap">
+    <section class="hero-grid">
+      <article class="hero-main card">
+        <div class="hero-cover cover-a" data-lightbox="Typecho 与 GitHub Pages 如何配合">
+          <span class="badge">精选</span>
+          <div class="hero-copy">
+            <p class="eyebrow">Typecho + GitHub Pages</p>
+            <h1>把博客做成可阅读、可发布、可持续更新的站点</h1>
+            <p>子比风格的模块化首页、文章卡片、专题入口和侧边栏，配合图片即时预览与 GitHub 上传。</p>
+            <a class="btn btn-light" href="posts/typecho-github-pages.html">阅读专题</a>
+          </div>
         </div>
       </article>
-
-      <article class="post-card card" data-search-item>
-        <a class="post-cover post-cover-alt" href="posts/theme-install.html" aria-label="Sn Handsome 主题安装说明"></a>
-        <div class="post-body">
-          <div class="post-meta"><time datetime="2026-12-01">2026-12-01</time><span>Typecho</span></div>
-          <h2><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h2>
-          <p>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</p>
-          <a class="read-more" href="posts/theme-install.html">继续阅读</a>
-        </div>
-      </article>
+      <aside class="hero-side">
+        <section class="card mini-card">
+          <h3>站点公告</h3>
+          <p>GitHub Pages 已启用。文章图片可在编辑页拖拽、粘贴并即时预览。</p>
+          <a href="editor.html">打开图片编辑器</a>
+        </section>
+        <section class="card mini-card stats-card">
+          <div><strong>2</strong><span>文章</span></div>
+          <div><strong>4</strong><span>专题</span></div>
+          <div><strong>24h</strong><span>持续更新</span></div>
+        </section>
+        <section class="card mini-card">
+          <h3>热门标签</h3>
+          <div class="tag-cloud"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a><a href="archive.html">博客</a><a href="archive.html">图片</a></div>
+        </section>
+      </aside>
     </section>
 
-    <aside class="sidebar">
-      <section class="card author-card">
-        <div class="avatar avatar-fallback">S</div>
-        <h2>Sn</h2>
-        <p>喜欢把想法做成可运行的东西。</p>
+    <section class="topic-strip card" aria-label="专题">
+      <a href="archive.html"><span class="topic-icon">文</span><strong>博客搭建</strong><small>部署与主题</small></a>
+      <a href="editor.html"><span class="topic-icon">图</span><strong>图片传输</strong><small>即时预览上传</small></a>
+      <a href="archive.html"><span class="topic-icon">工</span><strong>工具记录</strong><small>开发与效率</small></a>
+      <a href="about.html"><span class="topic-icon">我</span><strong>关于本站</strong><small>说明与联系</small></a>
+    </section>
+
+    <div class="layout">
+      <section class="content">
+        <div class="list-toolbar card">
+          <div class="category-tabs" role="tablist" aria-label="文章分类">
+            <button class="active" type="button" data-category="all">全部</button>
+            <button type="button" data-category="博客搭建">博客搭建</button>
+            <button type="button" data-category="Typecho">Typecho</button>
+            <button type="button" data-category="图片">图片</button>
+          </div>
+          <div class="view-switch" aria-label="列表模式">
+            <button class="active" type="button" data-view="card">卡片</button>
+            <button type="button" data-view="list">列表</button>
+            <button type="button" data-view="gallery">多图</button>
+          </div>
+        </div>
+
+        <div class="post-list view-card" data-post-list>
+          <article class="post-card card" data-search-item data-category="博客搭建">
+            <a class="post-cover cover-a" href="posts/typecho-github-pages.html" data-lightbox="Typecho 与 GitHub Pages 如何配合"><span class="badge">博客搭建</span></a>
+            <div class="post-body">
+              <h2><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h2>
+              <p>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</p>
+              <div class="post-meta"><span class="author-dot">S</span><span>Sn</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 128</span><span>评论 3</span></div>
+              <div class="post-tags"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a></div>
+            </div>
+          </article>
+
+          <article class="post-card card" data-search-item data-category="Typecho">
+            <a class="post-cover cover-b" href="posts/theme-install.html" data-lightbox="Sn Handsome 主题安装说明"><span class="badge">Typecho</span></a>
+            <div class="post-body">
+              <h2><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h2>
+              <p>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</p>
+              <div class="post-meta"><span class="author-dot">S</span><span>Sn</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 96</span><span>评论 1</span></div>
+              <div class="post-tags"><a href="archive.html">主题</a><a href="archive.html">安装</a></div>
+            </div>
+          </article>
+
+          <article class="post-card card" data-search-item data-category="图片">
+            <a class="post-cover cover-c" href="editor.html" data-lightbox="文章图片即时传输"><span class="badge">图片</span></a>
+            <div class="post-body">
+              <h2><a href="editor.html">文章图片即时传输：拖拽、粘贴、预览、上传</a></h2>
+              <p>在编辑页把图片拖进来或直接粘贴，封面和正文预览会立刻更新；填入 GitHub 细粒度令牌后可把图片传到仓库。</p>
+              <div class="post-meta"><span class="author-dot">S</span><span>Sn</span><time datetime="2026-12-01">2026-12-01</time><span>阅读 88</span><span>评论 0</span></div>
+              <div class="post-tags"><a href="editor.html">编辑器</a><a href="archive.html">图片</a></div>
+            </div>
+          </article>
+        </div>
+
+        <button class="load-more" type="button" data-load-more>加载更多</button>
       </section>
-      <section class="card side-card">
-        <h3>最新文章</h3>
-        <ul class="link-list">
-          <li><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></li>
-          <li><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></li>
-        </ul>
-      </section>
-      <section class="card side-card">
-        <h3>标签</h3>
-        <div class="tag-cloud"><a href="archive.html">Typecho</a><a href="archive.html">GitHub Pages</a><a href="archive.html">博客</a></div>
-      </section>
-    </aside>
+
+      <aside class="sidebar">
+        <section class="card author-card">
+          <div class="author-cover"></div>
+          <div class="avatar avatar-fallback">S</div>
+          <h2>Sn</h2>
+          <p>喜欢把想法做成可运行的东西。</p>
+          <div class="author-stats"><span><strong>3</strong>文章</span><span><strong>4</strong>专题</span><span><strong>12</strong>标签</span></div>
+          <a class="btn btn-primary btn-block" href="editor.html">发布文章</a>
+        </section>
+
+        <section class="card side-card">
+          <div class="side-title"><h3>热门文章</h3><a href="archive.html">更多</a></div>
+          <ol class="rank-list">
+            <li><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a><span>128 阅读</span></li>
+            <li><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a><span>96 阅读</span></li>
+            <li><a href="editor.html">文章图片即时传输</a><span>88 阅读</span></li>
+          </ol>
+        </section>
+
+        <section class="card side-card upload-entry">
+          <h3>图片即时传输</h3>
+          <p>拖拽或粘贴图片，立刻生成封面与正文预览。</p>
+          <a class="btn btn-ghost btn-block" href="editor.html">打开编辑器</a>
+        </section>
+
+        <section class="card side-card">
+          <div class="side-title"><h3>标签云</h3></div>
+          <div class="tag-cloud"><a href="archive.html">Typecho</a><a href="archive.html">GitHub</a><a href="archive.html">Pages</a><a href="archive.html">主题</a><a href="archive.html">图片</a><a href="archive.html">博客</a></div>
+        </section>
+      </aside>
+    </div>
   </main>
 
-  <footer class="site-footer"><p>Sn Typecho Blog · Static demo for GitHub Pages</p></footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Sn Blog</strong><p>记录学习、工具与创作。</p></div>
+      <div><h4>导航</h4><a href="index.html">首页</a><a href="archive.html">归档</a><a href="editor.html">发布</a></div>
+      <div><h4>说明</h4><a href="about.html">关于</a><a href="posts/typecho-github-pages.html">部署说明</a></div>
+    </div>
+    <p class="copyright">© Sn · GitHub Pages static site</p>
+  </footer>
   <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
+  <div class="lightbox" data-lightbox-box hidden><button type="button" data-lightbox-close aria-label="关闭">×</button><div class="lightbox-panel"><div class="lightbox-art"></div><p data-lightbox-title></p></div></div>
   <script src="assets/app.js"></script>
 </body>
 </html>

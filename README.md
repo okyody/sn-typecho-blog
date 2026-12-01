@@ -38,7 +38,9 @@ usr/themes/sn-handsome/
 
 ## GitHub Pages 静态站
 
-`docs/` 是一个可直接发布的静态博客演示站，包含首页、归档、关于页和一篇示例文章。
+`docs/` 是一个可直接发布的静态博客站，首页采用子比主题常见的模块化阅读布局：顶部导航、精选横幅、专题入口、分类切换、卡片/列表/多图文章列表、作者侧边栏、热门排行和标签云。它是原创实现，不包含子比主题的代码或素材。
+
+`docs/editor.html` 是前端发布页：图片可拖拽、粘贴或选择后在本机即时预览，并自动插入正文；填入只限本仓库 Contents 写入的 GitHub 细粒度令牌后，可通过 GitHub Contents API 把图片传到 `docs/assets/uploads/`，预览随即切换到 GitHub Raw 地址。GitHub Pages 本身不能接收上传，令牌只在当前页面使用。
 
 启用方式：
 

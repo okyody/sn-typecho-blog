@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布文章 · Sn Blog</title>
+  <meta name="description" content="支持拖拽、粘贴图片并即时预览的静态博客编辑器">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>Sn Blog</strong><small>前端发布</small></span></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="archive.html">文章</a><a class="active" href="editor.html">发布</a><a href="about.html">关于</a></nav>
+      <div class="header-actions"><a class="btn btn-ghost" href="index.html">返回首页</a><button class="icon-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div>
+    </div>
+  </header>
+
+  <main class="page-wrap editor-wrap">
+    <section class="editor-head card">
+      <div>
+        <p class="eyebrow">Frontend Editor</p>
+        <h1>发布文章</h1>
+        <p>把图片拖进来、粘贴进来，封面和正文会即时预览。需要把图片传到 GitHub 时，在右侧填入只限本仓库 Contents 写入的细粒度令牌。</p>
+      </div>
+      <div class="editor-actions">
+        <button class="btn btn-ghost" type="button" data-copy-html>复制 HTML</button>
+        <button class="btn btn-primary" type="button" data-download-html>导出文章</button>
+      </div>
+    </section>
+
+    <div class="editor-grid">
+      <section class="card editor-panel">
+        <label>标题<input type="text" value="新的文章标题" data-editor-title></label>
+        <div class="form-grid two">
+          <label>分类<input type="text" value="博客搭建" data-editor-category></label>
+          <label>标签<input type="text" value="Typecho, GitHub Pages, 图片" data-editor-tags></label>
+        </div>
+        <label>摘要<textarea rows="3" data-editor-summary>在这里写一句摘要，首页卡片会立刻同步显示。</textarea></label>
+
+        <div class="dropzone" data-dropzone tabindex="0">
+          <strong>拖拽图片到这里，或点击选择</strong>
+          <span>也可以在页面任意位置粘贴截图。图片会先在本机即时预览。</span>
+          <input type="file" accept="image/*" multiple data-image-input>
+        </div>
+        <div class="image-grid" data-image-grid></div>
+
+        <label>正文<textarea class="content-input" rows="14" data-editor-content>## 开始写作
+
+把图片拖进来后，正文会自动插入图片标记，右侧预览会立刻更新。
+
+你也可以继续在这里写 Markdown 风格的标题、段落和列表。</textarea></label>
+      </section>
+
+      <aside class="editor-side">
+        <section class="card preview-card">
+          <div class="side-title"><h3>即时预览</h3><span data-preview-status>本地预览</span></div>
+          <article class="preview-post">
+            <div class="preview-cover cover-a" data-preview-cover><span class="badge" data-preview-category>博客搭建</span></div>
+            <h2 data-preview-title>新的文章标题</h2>
+            <p class="preview-summary" data-preview-summary>在这里写一句摘要，首页卡片会立刻同步显示。</p>
+            <div class="preview-body" data-preview-body></div>
+            <div class="post-tags" data-preview-tags></div>
+          </article>
+        </section>
+
+        <section class="card upload-card">
+          <h3>传图片到 GitHub</h3>
+          <p class="muted">GitHub Pages 本身不能接收上传。这里通过 GitHub Contents API 把图片写入仓库，令牌只在当前页面使用，不会发送给我。</p>
+          <div class="form-grid two">
+            <label>Owner<input type="text" value="okyody" data-gh-owner></label>
+            <label>Repo<input type="text" value="sn-typecho-blog" data-gh-repo></label>
+          </div>
+          <div class="form-grid two">
+            <label>Branch<input type="text" value="main" data-gh-branch></label>
+            <label>目录<input type="text" value="docs/assets/uploads" data-gh-path></label>
+          </div>
+          <label>细粒度令牌<input type="password" placeholder="只给本仓库 Contents: Read and write" data-gh-token autocomplete="off"></label>
+          <button class="btn btn-primary btn-block" type="button" data-upload-github>上传未传图片</button>
+          <p class="upload-log" data-upload-log>尚未上传。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer"><p class="copyright">© Sn · 图片先本地即时预览，上传后使用 GitHub Raw 地址</p></footer>
+  <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
+  <script src="assets/app.js"></script>
+</body>
+</html>
