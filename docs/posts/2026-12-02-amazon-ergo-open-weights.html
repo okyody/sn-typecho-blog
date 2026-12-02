@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本 · 倒拔垂杨柳 的blog</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="sample-home">
+  <header class="sample-header"><div class="sample-wrap sample-nav"><a class="sample-brand" href="../index.html"><span class="sample-dot"></span>倒拔垂杨柳 的blog</a><nav aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav><span class="sample-spacer"></span><button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div></header>
+  <main class="layout single">
+    <article class="card article-card">
+      <div class="post-meta"><time datetime="2026-12-02">2026-12-02</time><span>AI 模型</span></div>
+      <h1>Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</h1>
+      <div class="article-info"><span>最后更新：2026-12-02</span><span>作者：倒拔垂杨柳</span><span>个人博客，技术留存，分享</span></div>
+      <div class="article-body">
+        <h2>摘要</h2>
+        <p>亚马逊在 12 月 1 日的 AWS re:Invent 期间推出 Amazon Ergo，一款面向软件工程与智能体工作流的开源权重模型。官方把卖点放在三件事上：能自主完成长链条多步任务、在 Amazon Bedrock 上的推理速度超过每秒 400 个输出 token、价格为每百万输入 token 1 美元和每百万输出 token 3 美元。相比只比拼榜单分数，这次发布更像是在提醒市场：智能体时代真正稀缺的，可能不只是模型上限，还有完成一项任务所需的时间与总成本。</p>
+        <h2>背景</h2>
+        <p>过去一段时间，企业采用大模型时经常在两条路线之间摇摆：闭源模型能力强、接入方便，但成本与数据控制权受制于服务商；开源权重模型可以自部署、微调和审查部署环境，却要自己承担算力、运维和安全责任。智能体应用又放大了这一矛盾，因为一次任务往往不是单轮问答，而是规划、查资料、调用工具、检查结果并反复修正。步骤越多，速度、价格和稳定性就越会直接决定它能不能进入日常工作流。</p>
+        <p>Ergo 正是冲着这个场景来的。亚马逊称它为“智能体推理模型”，举例包括把设计文档变成可运行功能、把想法做成交互演示、按政策核查文件等。也就是说，它的竞争对象不只是聊天模型，而是能被放进开发、分析与业务流程里连续干活的执行型模型。</p>
+        <h2>关键变化</h2>
+        <p>架构上，Ergo 是混合专家（MoE）Transformer，总参数 1.1 万亿，但每个 token 只激活约 550 亿参数。据 The Register 报道，它支持 100 万 token 上下文和最高 12.8 万 token 输出。MoE 的意义在于用较大的总容量换取更可控的单次推理成本，不过 1.1 万亿总参数也意味着自部署门槛并不低，“权重开放”不等于普通个人电脑就能轻松运行。</p>
+        <p>速度与价格是官方强调的重点。亚马逊表示，Ergo 在由 Trainium3 提供服务的 Bedrock 上可超过每秒 400 个输出 token；若使用配有专用 SRAM 芯片的 Trainium3SR 的 Turbo 模式，速度可达每秒 2200 个输出 token，但该模式仍是有限预览，价格尚未公布。官方还称，在其 AI SWE 评测中，Ergo 平均 14.3 分钟、每项任务 1.41 美元，速度比 Kimi K3.1 Pro 快约 50%，成本低约 10%。这些数字来自厂商自己的评测口径，独立复测结果仍待观察。</p>
+        <p>开放方式同样值得留意。亚马逊称 Ergo 权重采用其开源权重许可证，可免费运行、微调、修改和再分发，也可用于商业产品，但须遵守可接受使用政策；The Register 则指出，收入达到一定规模的模型即服务提供商若要对外提供 Ergo，还需另行取得书面协议。换句话说，开放权重提高了可控性，却不是无条件开放，商用前仍应逐条核对许可证。</p>
+        <h2>影响与看法</h2>
+        <p>我更看重这次发布释放的竞争信号：模型竞争正在从“谁答得更聪明”转向“谁能以更低的单任务成本稳定完成多步工作”。对企业来说，评价一个智能体模型时，除了基准分数，还应同时看完成率、平均耗时、每项任务费用、失败重试成本，以及数据能否留在自己的边界内。亚马逊称 Bedrock 上的 Ergo 采用零数据保留，但若选择自部署，评估与防护责任就回到部署方自身，这一点对合规要求高的团队尤其重要。</p>
+        <p>当然，现在下结论还太早。官方称 Ergo 在其未公开的留出任务集上表现强劲，而 The Register 引用的 Artificial Analysis 指数给出的评价相对克制，不同评测的任务与计价口径并不一致。更稳妥的做法，是等权重、推理框架和第三方任务评测充分公开后，再用自己的真实工作流小规模试跑。对普通开发者而言，Ergo 最值得观察的不是一句“最快”或“最便宜”，而是它能否把智能体从演示带进每天都要付费、都要交付的工程流程。</p>
+        <h2>参考来源</h2>
+        <ul>
+          <li><a href="https://www.aboutamazon.com/amazon-ergo">Amazon 官方：Introducing Amazon Ergo</a>（2026-12-01）</li>
+          <li><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">Amazon 官方：2026 AWS re:Invent News Briefing</a>（2026-12-01 更新）</li>
+          <li><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">The Register：Amazon is back in the LLM race with open-weights Ergo</a>（2026-12-02）</li>
+        </ul>
+      </div>
+      <section class="related-box"><h3>相关文章</h3><a href="typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a><a href="theme-install.html">Sn Handsome 主题安装说明</a><a href="../editor.html">文章图片即时传输</a></section>
+      <div class="copyright-box">本文为个人技术留存与分享，转载请注明出处。</div>
+</article>
+  </main>
+  <footer class="sample-footer"><div class="sample-wrap">© 2026 倒拔垂杨柳 的blog · 个人博客，技术留存，分享 · <a href="../index.html">回到顶部 ↑</a></div></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
