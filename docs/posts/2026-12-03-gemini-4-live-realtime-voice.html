@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考 · 倒拔垂杨柳 的blog</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="sample-home">
+  <header class="sample-header"><div class="sample-wrap sample-nav"><a class="sample-brand" href="../index.html"><span class="sample-dot"></span>倒拔垂杨柳 的blog</a><nav aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav><span class="sample-spacer"></span><button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div></header>
+  <main class="layout single">
+    <article class="card article-card">
+      <div class="post-meta"><time datetime="2026-12-03">2026-12-03</time><span>AI 模型</span></div>
+      <h1>Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</h1>
+      <div class="article-info"><span>最后更新：2026-12-03</span><span>作者：倒拔垂杨柳</span><span>个人博客，技术留存，分享</span></div>
+      <div class="article-body">
+        <h2>摘要</h2>
+        <p>谷歌在 12 月 2 日发布 Gemini 4 Live 与 Gemini 4 Live Translate 两款实时音频模型。前者把首次开口的等待时间压到 0.39 秒，官方称比上一代 Gemini 3.8 Live 快三倍以上；后者面向 70 多种语言的实时语音翻译，把翻译启动等待从三秒以上缩短到两秒以内。比起单纯刷新延迟数字，这次更新更值得看的是：模型试图在快速回应和多步思考之间不再二选一，而是边说话、边在后台调用工具完成任务。</p>
+        <h2>背景</h2>
+        <p>语音助手长期卡在一个尴尬的取舍里。反应快的模型往往处理不了复杂请求，需要查订单、核对政策或协调预订时容易出错；推理强的模型又会让用户在沉默里等待，或者只能用重复的填充语拖时间。对话一旦断掉节奏，用户对“自然”的感受就会迅速消失。实时翻译也有类似问题：启动太慢，听者就会跟不上说话人的节奏；启动太快但译错语序，同样会破坏理解。</p>
+        <p>因此，实时语音的竞争正在从“能不能说话”转向“能不能像人一样边听、边想、边回应”。这也是 Gemini 4 Live 把可调思考等级、并行工具调用和主动视频放在一起发布的原因：它想服务的不是一句问答，而是一段持续进行的对话。</p>
+        <h2>关键变化</h2>
+        <p>速度是官方最先强调的指标。谷歌称，Gemini 4 Live 的初始延迟为 0.39 秒，上一代为一秒以上；开发者还可以调整思考等级，简单轮次快速回应，难题则提高思考强度。在高思考模式下，其 Tau Voice v2 得分为 79.6%，高于 Gemini 3.8 Live 的 65.1%。当请求需要多步工具调用时，模型会先即时回应用户，同时在后台并行完成工作，尽量不让对话冷场。需要说明的是，这些基准来自官方披露的评测口径，真实场景中的完成率仍待观察。</p>
+        <p>交互方式也变宽了。新模型加入实时视觉回应、定制语音复制和面向开发者的主动视频能力：它可以分析实时摄像头或屏幕画面，在场景变化时主动开口，而不必等用户再次提问。官方还为开发者提供 2000 多种预置声音，并称所有音频流都带有不可感知的 SynthID 水印。定制语音复制则只面向符合条件的 Tier 3 项目，并配有口头同意验证等限制，这类能力能否被滥用、如何审计，仍需要持续观察。</p>
+        <p>翻译侧，Gemini 4 Live Translate 覆盖 70 多种语言，官方称其在 1500 个语音片段、12 个语言对的自动基准中兼顾了翻译质量与启动速度，并加入自动回声抑制，减少模型把扬声器里自己的声音再翻译一遍的问题。两款模型正在进入 Gemini 应用、搜索、Google Translate、Google Meet、AI Studio 与 Gemini Live API 等入口，智能眼镜则计划在 12 月 10 日上市；其中眼镜上的实时翻译初期只在美国和韩国推出，国内用户何时能完整体验尚不确定。</p>
+        <h2>影响与看法</h2>
+        <p>我的看法是，这次发布把语音智能体的评价标准又往前推了一步。过去看语音模型，常看音色自然不自然；现在还要同时看四件事：开口够不够快，复杂任务能不能做完，被打断后能不能接住，以及长时间对话会不会越说越偏。0.39 秒本身不是终点，真正的价值在于它给后台推理留出了不被用户察觉的时间窗口。</p>
+        <p>不过也要保留一点克制。VentureBeat 的对比报道指出，Gemini 4 Live 在复杂语音智能体任务上仍落后于个别专业竞品，实时翻译的原始准确度也被部分对手小幅领先。也就是说，速度领先不等于每个场景都最可靠。对开发者而言，更稳妥的做法是拿自己的真实通话、客服或翻译场景做小规模试跑，比较完成率、打断处理和每分钟成本，再决定是否迁移。对普通用户来说，最直接的变化可能很朴素：和 AI 说话时，等待的空白会变短，而这正是语音交互从“工具”变成“伙伴”的关键一步。</p>
+        <h2>参考来源</h2>
+        <ul>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google 官方：Gemini 4 Live &amp; Gemini 4 Live Translate</a>（2026-12-02）</li>
+          <li><a href="https://9to5google.com/2026/12/02/gemini-4-live/">9to5Google：Google announces Gemini 4 Live</a>（2026-12-02）</li>
+          <li><a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x">VentureBeat：Google unveils Gemini 4 Live and Live Translate</a>（2026-12-02）</li>
+        </ul>
+      </div>
+      <section class="related-box"><h3>相关文章</h3><a href="2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a><a href="typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a><a href="../editor.html">文章图片即时传输</a></section>
+      <div class="copyright-box">本文为个人技术留存与分享，转载请注明出处。</div>
+</article>
+  </main>
+  <footer class="sample-footer"><div class="sample-wrap">© 2026 倒拔垂杨柳 的blog · 个人博客，技术留存，分享 · <a href="../index.html">回到顶部 ↑</a></div></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
