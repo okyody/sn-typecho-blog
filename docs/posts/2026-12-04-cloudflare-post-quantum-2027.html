@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时 · TheOne 的blog</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="sample-home">
+  <header class="sample-header"><div class="sample-wrap sample-nav"><a class="sample-brand" href="../index.html"><span class="sample-dot"></span>TheOne 的blog</a><nav aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav><span class="sample-spacer"></span><button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div></header>
+  <main class="layout single">
+    <article class="card article-card">
+      <div class="post-meta"><time datetime="2026-12-04">2026-12-04</time><span>网络安全</span></div>
+      <h1>Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</h1>
+      <div class="article-info"><span>最后更新：2026-12-04</span><span>作者：TheOne</span><span>个人博客，技术留存，分享</span></div>
+      <div class="article-body">
+        <h2>摘要</h2>
+        <p>Cloudflare 在 12 月 3 日宣布，把全面转向后量子密码的期限从 2029 年提前到 2027 年。变化来得很快：12 月 2 日，美国国家安全局、网络安全和基础设施安全局与国家网络总监办公室发布联合声明，称前沿 AI 模型在数学问题上的新进展已经影响到部分现行密码系统的安全性；同日，多家大型科技公司也发表联合声明，支持尽快迁移到美国国家标准与技术研究院的后量子密码标准。Cloudflare 随即把自家时间表提前两年，并把重点从已经广泛部署的后量子加密，扩展到证书、令牌、TLS、SSH 等认证环节。</p>
+        <h2>背景</h2>
+        <p>后量子密码原本主要是为未来量子计算机做准备。网站和应用今天使用的 RSA、椭圆曲线等经典密码，依赖的是经典计算机难以在合理时间内求解的数学问题；一旦足够强的量子计算机出现，攻击者可能回头解密今天被记录下来的流量。因此，安全行业常说的“先收集、后解密”风险，决定了加密迁移不能等到威胁真正落地才开始。</p>
+        <p>这次加速的直接背景，是 AI 辅助数学研究带来的不确定性。美国政府联合声明说，最新一代前沿模型已经能解决一些过去未解的复杂数学问题，相关公司披露的发现会影响部分现行密码的安全性；但同一声明也明确表示，当前评估认为这些进展尚未构成迫在眉睫的大规模威胁。也就是说，公开信息支持的是“加快迁移”，而不是“现有加密已经被普遍攻破”。具体发现尚未公开，实际风险仍待观察。</p>
+        <h2>关键变化</h2>
+        <p>Cloudflare 的新时间表很具体：到 2026 年底，内部证书颁发机构等关键系统组件要支持后量子密码；2027 年第一季度，准备签发后量子 Merkle Tree Certificates；2027 年第二季度，内部和面向客户的接口要支持后量子 JWT 令牌，以及同时具备后量子加密与认证的 TLS、SSH；到 2027 年内，所有产品和内部基础设施全面后量子化，并要求关键供应商也使用后量子密码保护 Cloudflare 的数据。</p>
+        <p>这不是从零开始。Cloudflare 称，目前其网络上 73% 的浏览器生成连接已经使用后量子加密，访客到 Cloudflare 的连接自 2022 年起默认部署了后量子加密。但它也指出，这些连接仍在用经典证书证明“对面是谁”。换句话说，加密解决的是“内容不被偷看”，认证解决的是“身份不被冒充”；前者要防未来解密，所以先做，后者过去可以稍晚，但现在因为全网替换证书和身份系统可能需要数年，也必须提前。</p>
+        <p>证书是这次迁移的难点。Cloudflare 正在推进 Merkle Tree Certificates，并称今年早些时候已与 Chrome 完成成功试点，计划在 2027 年初签发首批证书，且后量子升级不额外收费。对普通站长而言，Cloudflare 代理流量能先获得一层保护；但源站、内部接口、SSH 访问和供应商链路并不会因为换了一个前端就自动完成迁移。</p>
+        <h2>影响与看法</h2>
+        <p>我的看法是，这次事件的意义不在于制造恐慌，而在于把后量子迁移从“长期规划”变成可检查的工程清单。对企业和开发者来说，真正要盘点的不是一句“是否支持后量子”，而是 RSA 与椭圆曲线到底藏在哪些地方：TLS 证书、私有 CA、JWT 签名、SSH 密钥、API 网关、数据库连接、备份加密和第三方供应商。能替换算法、能灰度发布、能在出问题时回滚，才是迁移能力。</p>
+        <p>对个人用户和小型站点，最直接的动作反而很朴素：保持浏览器和操作系统更新，优先使用已经默认启用后量子加密的基础设施，并留意证书与登录方式的变化。接下来最值得观察的节点，是 2027 年第一季度 Cloudflare 是否如期签发后量子证书，以及浏览器、证书机构和主流云厂商是否给出同样明确的截止日期。后量子时代不会在某一天突然切换完成，它更像一次全网换锁：锁芯要换，钥匙要换，连配钥匙的人也要一起换。</p>
+        <h2>参考来源</h2>
+        <ul>
+          <li><a href="https://blog.cloudflare.com/project-quantum-leap">Cloudflare 官方：Cloudflare will be fully post-quantum in 2027</a>（2026-12-03）</li>
+          <li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography?ref=metacurity.com">Anthropic：Joint statement on transition to post-quantum cryptography</a>（2026-12-02）</li>
+          <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">NSA：Joint Statement from ONCD, NSA, and CISA</a>（2026-12-02）</li>
+        </ul>
+      </div>
+      <section class="related-box"><h3>相关文章</h3><a href="2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</a><a href="2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a><a href="typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></section>
+      <div class="copyright-box">本文为个人技术留存与分享，转载请注明出处。</div>
+</article>
+  </main>
+  <footer class="sample-footer"><div class="sample-wrap">© 2026 TheOne 的blog · 个人博客，技术留存，分享 · <a href="../index.html">回到顶部 ↑</a></div></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
