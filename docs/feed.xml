@@ -27,7 +27,7 @@
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-today-ai-cloud-computer-hands-on.html</guid>
       <pubDate>2026-12-05T09:00:00+08:00</pubDate>
       <category>AI Models</category>
-      <description>A measured look at Today AI&#x27;s cloud machine: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and what that means for an agent product.</description>
+      <description>A gentle hands-on look at Today AI&#x27;s cloud computer: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and the kinds of tasks it seems suited for.</description>
     </item>
     <item>
       <title>Cloudflare moves its post-quantum deadline to 2027</title>
