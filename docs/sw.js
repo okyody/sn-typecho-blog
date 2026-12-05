@@ -1,4 +1,4 @@
-const CACHE = 'theone-blog-v2';
+const CACHE = 'theone-blog-v3';
 const CORE = ['./', 'index.html', 'archive.html', 'tech.html', 'about.html', 'assets/style.css', 'assets/app.js', 'assets/search-index.json', 'assets/favicon.svg', 'feed.xml', 'sitemap.xml'];
 
 self.addEventListener('install', (event) => {
@@ -14,6 +14,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  const isFreshAsset = request.mode === 'navigate' || /\.(?:html|js|css|json|xml)$/.test(url.pathname);
   event.respondWith(caches.match(request).then((cached) => {
     const network = fetch(request).then((response) => {
       if (response && response.ok) {
@@ -22,6 +23,6 @@ self.addEventListener('fetch', (event) => {
       }
       return response;
     }).catch(() => cached || caches.match('index.html'));
-    return cached || network;
+    return isFreshAsset ? network : (cached || network);
   }));
 });
