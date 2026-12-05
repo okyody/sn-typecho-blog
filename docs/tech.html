@@ -1,78 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>技术架构 · 唯一的博客</title>
-  <meta name="description" content="唯一的博客 的双站架构、发布流程与质量校验。">
-  <meta name="theme-color" content="#2f7cf6">
-  <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/tech.html">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="唯一的博客 RSS" href="feed.xml">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="技术架构 · 唯一的博客">
-  <meta property="og:description" content="唯一的博客 的双站架构、发布流程与质量校验。">
-  <meta property="og:url" content="https://okyody.github.io/sn-typecho-blog/tech.html">
-  <meta property="og:image" content="https://okyody.github.io/sn-typecho-blog/assets/covers/hero-coast.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="技术架构 · 唯一的博客">
-  <meta name="twitter:description" content="唯一的博客 的双站架构、发布流程与质量校验。">
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found · The Only Blog</title>
+<meta name="description" content="This page does not exist.">
+<meta http-equiv="refresh" content="0; url=index.html">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="sample-home">
-  <header class="sample-header"><div class="sample-wrap sample-nav"><a class="sample-brand" href="index.html"><span class="sample-dot"></span>唯一的博客</a><nav aria-label="主导航"><a href="index.html">首页</a><a href="archive.html">归档</a><a href="about.html">关于</a></nav><span class="sample-spacer"></span><button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div></header>
-  <main class="sample-wrap sample-page tech-page">
-    <section class="tech-hero">
-      <p class="eyebrow">Architecture</p>
-      <h1>双站发布，边界清楚</h1>
-      <p>这个博客同时维护 GitHub Pages 静态站与 EC2 上的 Typecho 站。静态站负责稳定阅读和公开归档，Typecho 负责后台写作与动态管理；发布前用本地校验拦住坏链接、缺失元信息和脚本错误。</p>
-      <div class="tech-actions"><a class="btn btn-primary" href="archive.html">查看归档</a><a class="btn btn-ghost" href="https://github.com/okyody/sn-typecho-blog">查看仓库</a></div>
-    </section>
-    <section class="tech-grid" aria-label="技术栈">
-      <article class="tech-card"><span>01</span><h2>静态阅读层</h2><p>HTML、CSS 与原生 JavaScript 组成低依赖阅读层，支持夜间模式、命令面板搜索、阅读进度、自动目录、代码复制和离线缓存。</p></article>
-      <article class="tech-card"><span>02</span><h2>动态写作层</h2><p>Typecho 主题提供后台发文、分类标签、评论与文章字段，适合长期维护个人博客。</p></article>
-      <article class="tech-card"><span>03</span><h2>质量门禁</h2><p>构建脚本生成搜索索引、RSS 与 sitemap；校验脚本检查链接、图片说明、元信息、索引结构与 JavaScript 语法。</p></article>
-      <article class="tech-card"><span>04</span><h2>内容同步</h2><p>每日技术文章同时发布到 Pages 与 Typecho；一侧失败时保留已备文章，补发缺失站点而不是重写内容。</p></article>
-    </section>
-    <section class="arch-panel" aria-label="交互架构图">
-      <div class="arch-head"><h2>交互架构图</h2><p>点一个节点，看它在发布链路里负责什么。</p></div>
-      <div class="arch-map" role="tablist" aria-label="架构节点">
-        <button type="button" class="active" data-arch-node data-title="内容源" data-body="文章 HTML 是静态站的事实源：标题、日期、分类、摘要和正文都在页面里，构建脚本从这些元信息生成搜索索引、RSS 与 sitemap。">内容源</button>
-        <button type="button" data-arch-node data-title="构建索引" data-body="tools/build_site_index.py 解析文章页，生成 assets/search-index.json、feed.xml 与 sitemap.xml，让命令面板、订阅和搜索引擎使用同一份数据。">构建索引</button>
-        <button type="button" data-arch-node data-title="质量门禁" data-body="tools/validate_site.py 检查 HTML 结构、内部链接、图片 alt、SEO 元信息、RSS/sitemap、搜索索引和 JavaScript 语法，失败时给出具体文件位置。">质量门禁</button>
-        <button type="button" data-arch-node data-title="静态阅读" data-body="GitHub Pages 只托管静态文件；浏览器端用原生 JavaScript 提供搜索筛选、命令面板、阅读进度、自动目录、代码复制和离线缓存。">静态阅读</button>
-        <button type="button" data-arch-node data-title="Typecho 动态层" data-body="EC2 上的 Typecho 负责后台写作、评论和动态管理；主题输出阅读时长、SEO 元信息与 BlogPosting JSON-LD。">Typecho 动态层</button>
-      </div>
-      <article class="arch-detail" data-arch-detail><h3>内容源</h3><p>文章 HTML 是静态站的事实源：标题、日期、分类、摘要和正文都在页面里，构建脚本从这些元信息生成搜索索引、RSS 与 sitemap。</p></article>
-    </section>
-    <section class="tech-deep" aria-label="技术细节">
-      <article><h2>搜索索引</h2><p>命令面板使用 <code>assets/search-index.json</code>，索引包含标题、分类、摘要、阅读时长和正文关键词。按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可打开，支持方向键与回车跳转。</p></article>
-      <article><h2>离线缓存</h2><p><code>sw.js</code> 预缓存核心页面与样式脚本，并对同源 GET 请求使用 stale-while-revalidate：先给缓存，再后台更新，弱网时也能打开已读页面。</p></article>
-      <article><h2>性能预算</h2><p>静态站不引入前端框架；图片使用 SVG 与懒加载，脚本只做渐进增强。没有 JavaScript 时，文章、归档和导航仍然可读。</p></article>
-      <article><h2>安全边界</h2><p>外链自动补 <code>rel="noopener noreferrer"</code>；编辑页的 GitHub 令牌只在当前页面使用，不写入仓库。静态站不收集访客数据。</p></article>
-    </section>
-    <section class="lab-section tech-lab" aria-label="搜索索引实验">
-      <div class="lab-copy"><p class="mono-label">index lab</p><h2>搜索索引长什么样</h2><p>输入关键词，右侧会从真实的 <code>search-index.json</code> 里匹配文章。命令面板用的就是同一份索引。</p><label class="index-query">查询 <input type="search" data-index-query placeholder="例如：后量子、Typecho、缓存" autocomplete="off"></label></div>
-      <div class="index-results" data-index-results><p>正在加载索引…</p></div>
-    </section>
-    <section class="cache-lab" aria-label="缓存策略实验">
-      <div><p class="mono-label">cache strategy</p><h2>为什么更新后偶尔先看到旧页面</h2><p>缓存能让弱网更快，但也会让新页面晚一步出现。这个站对 HTML、JS、CSS 和索引使用 network-first：优先拿新版本，失败时才回退缓存。</p></div>
-      <div class="cache-toggle" role="tablist" aria-label="缓存策略"><button type="button" class="active" data-cache-mode="network">network-first</button><button type="button" data-cache-mode="cache">cache-first</button></div>
-      <ol class="cache-steps" data-cache-steps><li>请求页面</li><li>先问网络</li><li>成功后更新缓存</li><li>失败时读缓存</li></ol>
-    </section>
-    <section class="tech-flow" aria-label="发布流程">
-      <h2>发布流程</h2>
-      <ol>
-        <li><strong>选题核验</strong><span>优先官方发布与可核验来源。</span></li>
-        <li><strong>本地生成</strong><span>文章页、首页卡片、归档入口同步更新。</span></li>
-        <li><strong>自动校验</strong><span>链接、元信息、RSS、sitemap 与脚本语法一起检查。</span></li>
-        <li><strong>双站上线</strong><span>Pages 与 Typecho 分别验证标题与可访问性。</span></li>
-      </ol>
-    </section>
-  </main>
-  <footer class="sample-footer"><div class="sample-wrap">© 2026 唯一的博客 · 个人博客，技术留存，分享 · <a href="index.html">回到顶部 ↑</a></div></footer>
-  <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
-  <script src="assets/app.js"></script>
-</body>
+<body><main><h1>Not found</h1><p>This page does not exist. Go to the <a href="index.html">home page</a>.</p></main></body>
 </html>

@@ -3,6 +3,26 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "Not found",
+      "url": "posts/typecho-github-pages.html",
+      "type": "post",
+      "date": "typecho-gi",
+      "category": "技术",
+      "excerpt": "This page does not exist.",
+      "readingMinutes": 1,
+      "keywords": "Not found 技术 This page does not exist. Not found · The Only Blog Not found This page does not exist. Go to the home page ."
+    },
+    {
+      "title": "Not found",
+      "url": "posts/theme-install.html",
+      "type": "post",
+      "date": "theme-inst",
+      "category": "技术",
+      "excerpt": "This page does not exist.",
+      "readingMinutes": 1,
+      "keywords": "Not found 技术 This page does not exist. Not found · The Only Blog Not found This page does not exist. Go to the home page ."
+    },
+    {
       "title": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first",
       "url": "posts/2026-12-05-minimax-m4-api-weights.html",
       "type": "post",
