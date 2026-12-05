@@ -6,6 +6,14 @@
     <description>Notes on software, systems, and tools</description>
     <language>en</language>
     <item>
+      <title>After the AI encryption scare, agents need calmer security</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-ai-encryption-agents-calmer-security.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-ai-encryption-agents-calmer-security.html</guid>
+      <pubDate>2026-12-05T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>A calm 24-hour roundup of AI, encryption, and agent security: what changed, what did not, and the practical checks worth doing now.</description>
+    </item>
+    <item>
       <title>MiniMax M4: a 2.74-trillion-parameter model reaches the API first</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html</guid>

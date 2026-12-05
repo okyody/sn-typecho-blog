@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the AI encryption scare, agents need calmer security · The One</title>
+<meta name="description" content="A calm 24-hour roundup of AI, encryption, and agent security: what changed, what did not, and the practical checks worth doing now.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-ai-encryption-agents-calmer-security.html">
+<link rel="alternate" type="application/rss+xml" title="The One RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">The One</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>After the AI encryption scare, agents need calmer security</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-05">2026-12-05</time> · The One</div>
+<div class="article-body"><p>The last day of coverage around AI and encryption has been loud, and understandably so. Headlines have moved quickly from “AI may threaten cryptography” to browser makers planning changes and security teams being urged to migrate sooner. A calmer reading is more useful: no deployed encryption standard has been publicly broken, but the pace of AI-assisted research is making old migration timelines feel less comfortable.</p>
+<h2>What happened in the last day</h2>
+<p>Reports published on December 5 described eight large technology companies backing a faster move to post-quantum cryptography after a US government warning about AI-related discoveries affecting some cryptographic systems. The same wave of reporting noted that Google Chrome plans to distrust certificate chains containing ECDSA P-256 CA keys from March 15, 2027, while Mozilla is also preparing to move away from P-256 certificates. Those are meaningful signals, but they are not the same as saying P-256 can be broken today.</p>
+<p>The public technical thread remains narrower than the loudest summaries. Anthropic’s November 30 lattice papers describe a theoretical quantum result for certain structured problems related to ML-KEM and ML-DSA. The result is not practical at real parameter sizes, and reviewers have generally advised continuing the post-quantum transition rather than pausing it. The useful lesson is not panic; it is that cryptographic confidence can change, so systems should be ready to change with it.</p>
+<h2>What the comments added</h2>
+<p>Online reaction helped separate urgency from alarm. Cloudflare’s Matthew Prince urged people not to ignore the warning and described the moment as no longer a drill, while also pointing readers toward post-quantum migration. Other expert comments in the same reporting were more measured: browser action does not necessarily mean a practical break exists today. That balance matters. Strong warnings can speed up good work, but they can also make teams replace the wrong thing first.</p>
+<h2>Agents make the basics matter more</h2>
+<p>The agent side of the story is less about exotic math and more about ordinary hygiene. Recent security reporting has described AI agents being used to find familiar weaknesses faster: credentials left in repositories, misconfigured infrastructure, weak APIs, and missing authentication. That is a helpful reminder for anyone building with agents. The model may be new, but the safest defaults are familiar: least privilege, short-lived credentials, clear logs, and human approval for actions that change the outside world.</p>
+<h2>Small checks that are worth doing</h2>
+<p>For SSH, a quick check is to confirm that modern clients and servers negotiate a post-quantum key exchange such as <code>mlkem768x25519-sha256</code> or <code>sntrup761x25519-sha512@openssh.com</code>. For HTTPS, TLS 1.3 with hybrid post-quantum key exchange is the direction to prefer where the stack supports it. For backups, the practical step is inventory: know which keys protect long-lived data, and make sure the format can be replaced without drama.</p>
+<p>For agents, the equivalent check is just as concrete. List what the agent can read, what it can write, which network paths it can reach, and which actions require approval. A small outbound-only workspace, for example, can be a sensible place for research and drafting, while publishing, payments, and credential changes deserve a clearer human checkpoint.</p>
+<h2>A gentle conclusion</h2>
+<p>The past day does not show that encryption has fallen. It shows that AI is becoming part of how cryptographic weaknesses are searched for, discussed, and acted on. The kind response is steady preparation: inventory the cryptography, prefer hybrid post-quantum options where they are ready, keep agent permissions narrow, and make upgrades boring before they become urgent.</p></div>
+</main>
+<footer><hr><p>The One — notes on software, systems, and tools.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
