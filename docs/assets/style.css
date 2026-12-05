@@ -8,14 +8,15 @@ a:hover{text-decoration:underline}
 .topband nav{text-align:right;font-size:13px;font-weight:700;line-height:1.35}
 .topband nav a{display:block;color:#fff}
 .ribbon{margin:4px 0 0 28px;padding:7px 18px;text-align:right;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00c853,#00b0ff,#7c4dff)}
-main{padding:22px 54px 30px;border-right:26px solid;border-image:repeating-linear-gradient(45deg,#ff004c 0 8px,#ff8a00 8px 16px,#ffee00 16px 24px,#00c853 24px 32px,#00b0ff 32px 40px,#7c4dff 40px 48px) 1;box-sizing:border-box}
+main{padding:22px 54px 30px;box-sizing:border-box}
 h1{font-size:28px;line-height:1.25}
 h2{font-size:24px;margin:26px 0 10px}
 .row{display:flex;gap:18px;margin:5px 0}
 .date{flex:0 0 92px;color:#bbb;font-size:13px;padding-top:2px}
 .post-meta{margin-bottom:20px;color:#ddd}
-footer{padding:0 54px 30px;border-right:26px solid;border-image:repeating-linear-gradient(45deg,#ff004c 0 8px,#ff8a00 8px 16px,#ffee00 16px 24px,#00c853 24px 32px,#00b0ff 32px 40px,#7c4dff 40px 48px) 1;box-sizing:border-box}
+footer{padding:0 54px 30px;box-sizing:border-box}
 pre{overflow:auto;border:1px solid #555;padding:12px}
 code{font-family:Consolas,Menlo,monospace}
 .reading-progress{position:fixed;top:0;left:0;height:2px;background:#fff;width:0}
 @media(max-width:640px){.brand{font-size:38px}.topband .wrap{padding-left:20px}main,footer{padding-left:20px;padding-right:20px}.row{gap:10px}.date{flex-basis:76px}}
+.pagination{margin-top:22px;font-size:14px}.pagination a{margin-right:10px}.pagination .current{font-weight:700}

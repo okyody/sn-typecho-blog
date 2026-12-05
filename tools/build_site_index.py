@@ -21,6 +21,7 @@ PAGES = [
     ("index.html", "page", "Home"),
     ("archive.html", "page", "Archive"),
     ("about.html", "page", "About"),
+    ("page2.html", "page", "Page 2"),
 ]
 
 
