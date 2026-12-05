@@ -98,14 +98,6 @@
 
   document.querySelectorAll('img:not([loading])').forEach(function (img, index) { img.loading = index === 0 ? 'eager' : 'lazy'; img.decoding = 'async'; });
   document.querySelectorAll('a[href^="http"]').forEach(function (link) { if (link.hostname !== window.location.hostname) { link.rel = 'noopener noreferrer'; } });
-  var nav = document.querySelector('.sample-nav nav');
-  if (nav && !nav.querySelector('a[href$="tech.html"]')) {
-    var techLink = document.createElement('a');
-    techLink.href = window.location.pathname.indexOf('/posts/') >= 0 ? '../tech.html' : 'tech.html';
-    techLink.textContent = '技术';
-    var aboutLink = nav.querySelector('a[href$="about.html"]');
-    nav.insertBefore(techLink, aboutLink || null);
-  }
   var postCount = document.querySelectorAll('[data-search-item]').length;
   document.querySelectorAll('[data-stat-posts]').forEach(function (node) { if (postCount) node.textContent = String(postCount); });
   document.addEventListener('keydown', function (event) {

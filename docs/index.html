@@ -28,7 +28,6 @@
       <nav aria-label="主导航">
         <a class="on" href="index.html">首页</a>
         <a href="archive.html">归档</a>
-        <a href="tech.html">技术</a>
         <a href="about.html">关于</a>
       </nav>
       <span class="sample-spacer"></span>
@@ -39,44 +38,10 @@
   <div class="sample-wrap">
     <section class="sample-hero hero-lab">
       <div class="hero-copy-block">
-        <p class="mono-label">interactive technical notes</p>
         <h1>唯一的博客</h1>
-        <p class="sample-sub">个人博客，技术留存，分享。这里把技术文章写成可观察、可操作、可校验的交互式说明。</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="tech.html">进入技术架构</a><button class="btn btn-ghost" type="button" data-open-palette>全站搜索 ⌘K</button></div>
+        <p class="sample-sub">个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。</p>
+        <div class="hero-actions"><button class="btn btn-ghost" type="button" data-open-palette>搜索文章</button></div>
         <div class="sample-tags"><span>AI 模型</span><span>网络安全</span><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>交互式说明</span></div>
-        <div class="hero-metrics" aria-label="站点概览"><div><strong data-stat-posts>6</strong><span>篇文章</span></div><div><strong data-stat-minutes>—</strong><span>总阅读分钟</span></div><div><strong>1</strong><span>套静态系统</span></div><div><strong>100%</strong><span>链接校验</span></div></div>
-      </div>
-      <figure class="system-figure" aria-label="博客发布系统图">
-        <figcaption><span>fig. 01</span><strong>发布系统不是黑箱</strong></figcaption>
-        <svg viewBox="0 0 560 330" role="img" aria-label="内容经过构建、校验后发布到静态站与 Typecho 的流程图">
-          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
-          <path class="flow-line" d="M92 92 H468" marker-end="url(#arrow)"/>
-          <path class="flow-line branch" d="M374 92 C420 92 420 210 468 210" marker-end="url(#arrow)"/>
-          <g class="sys-node active" data-sys-node="source"><rect x="34" y="62" width="116" height="60" rx="14"/><text x="92" y="88">内容源</text><text x="92" y="108" class="small">HTML 元信息</text></g>
-          <g class="sys-node" data-sys-node="build"><rect x="186" y="62" width="116" height="60" rx="14"/><text x="244" y="88">构建索引</text><text x="244" y="108" class="small">RSS · sitemap</text></g>
-          <g class="sys-node" data-sys-node="validate"><rect x="316" y="62" width="116" height="60" rx="14"/><text x="374" y="88">质量门禁</text><text x="374" y="108" class="small">链接 · 语法</text></g>
-          <g class="sys-node" data-sys-node="pages"><rect x="452" y="62" width="86" height="60" rx="14"/><text x="495" y="88">Pages</text><text x="495" y="108" class="small">静态阅读</text></g>
-          <g class="sys-node" data-sys-node="typecho"><rect x="452" y="180" width="86" height="60" rx="14"/><text x="495" y="206">Typecho</text><text x="495" y="226" class="small">动态写作</text></g>
-          <circle class="pulse-dot" r="5"><animateMotion dur="4.5s" repeatCount="indefinite" path="M92 92 H468"/></circle>
-        </svg>
-        <div class="system-controls" role="tablist" aria-label="系统图说明">
-          <button type="button" class="active" data-sys-view="source">内容源</button><button type="button" data-sys-view="build">构建</button><button type="button" data-sys-view="validate">校验</button><button type="button" data-sys-view="pages">发布</button>
-        </div>
-        <p class="system-note" data-sys-note>文章 HTML 保存标题、日期、分类、摘要与正文，是静态站的事实源。</p>
-      </figure>
-    </section>
-    <section class="lab-section" aria-label="交互实验">
-      <div class="lab-copy"><p class="mono-label">try it</p><h2>把发布流水线当成一个小实验</h2><p>拖动滑杆，观察文章数量、图片体积和校验严格度怎样改变索引大小、构建耗时与质量分。数字是教学估算，重点是看清变量之间的关系。</p></div>
-      <div class="simulator" data-simulator>
-        <label>文章数量 <output data-sim-posts-out>24</output><input type="range" min="6" max="160" value="24" data-sim-posts></label>
-        <label>平均图片体积 KB <output data-sim-image-out>180</output><input type="range" min="0" max="900" value="180" step="20" data-sim-image></label>
-        <label>校验严格度 <output data-sim-strict-out>3</output><input type="range" min="1" max="5" value="3" data-sim-strict></label>
-        <div class="sim-outputs">
-          <div><span>索引大小</span><strong data-sim-index>—</strong><i><b data-sim-index-bar></b></i></div>
-          <div><span>构建耗时</span><strong data-sim-build>—</strong><i><b data-sim-build-bar></b></i></div>
-          <div><span>缓存命中</span><strong data-sim-cache>—</strong><i><b data-sim-cache-bar></b></i></div>
-          <div><span>质量分</span><strong data-sim-quality>—</strong><i><b data-sim-quality-bar></b></i></div>
-        </div>
       </div>
     </section>
 
@@ -135,12 +100,6 @@
           </article>
         </div>
 
-        <section class="tech-strip" aria-label="技术架构">
-          <div><p class="eyebrow">Engineering</p><h2>不是只把页面挂上去</h2><p>静态站、RSS、sitemap 与自动校验一起维护；页面本身就是技术说明的一部分。</p></div>
-          <div class="tech-strip-grid"><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>SEO / RSS</span><span>质量门禁</span><span>交互图</span></div>
-          <div class="capability-grid"><a href="tech.html"><strong>命令面板</strong><span>Ctrl/⌘ + K 全站搜索</span></a><a href="tech.html"><strong>离线缓存</strong><span>Service Worker 弱网可读</span></a><a href="feed.xml"><strong>RSS 订阅</strong><span>构建脚本同步生成</span></a><a href="tech.html"><strong>质量门禁</strong><span>链接与索引自动校验</span></a></div>
-          <a class="btn btn-ghost" href="tech.html">看技术架构</a>
-        </section>
 
       </main>
 
