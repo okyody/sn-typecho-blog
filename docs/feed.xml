@@ -14,6 +14,14 @@
       <description>MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review.</description>
     </item>
     <item>
+      <title>Upgrading encryption to post-quantum: SSH, TLS, and backups</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-post-quantum-encryption-upgrade.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-post-quantum-encryption-upgrade.html</guid>
+      <pubDate>2026-12-05T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups.</description>
+    </item>
+    <item>
       <title>Cloudflare moves its post-quantum deadline to 2027</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-04-cloudflare-post-quantum-2027.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-04-cloudflare-post-quantum-2027.html</guid>

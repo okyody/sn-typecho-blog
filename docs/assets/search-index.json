@@ -13,6 +13,16 @@
       "keywords": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review. MiniMax M4: a 2.74-trillion-parameter model reaches the API first · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models · 2026-12-05 · The One MiniMax has released M4, a multimodal model described as having 2.74 trillion parameters and a context window of about one million tokens. The first release path is an API. Open weights are expected later, after safety evaluation. Why it matters The order matters. API-first releases let a lab measure real workloads, cost, latency, and failure modes before weights spread everywhere. For users, the practical question is not only model size. It is whether long context stays reliable, whether tool use is stable, and whether the price per completed task is low "
     },
     {
+      "title": "Upgrading encryption to post-quantum: SSH, TLS, and backups",
+      "url": "posts/2026-12-05-post-quantum-encryption-upgrade.html",
+      "type": "post",
+      "date": "2026-12-05",
+      "category": "Security",
+      "excerpt": "A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups.",
+      "readingMinutes": 9,
+      "keywords": "Upgrading encryption to post-quantum: SSH, TLS, and backups Security A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups. Upgrading encryption to post-quantum: SSH, TLS, and backups · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Upgrading encryption to post-quantum: SSH, TLS, and backups Security · 2026-12-05 · The One Post-quantum migration is often discussed as a future rewrite. In practice, much of it is already a configuration and version problem. The goal is not to replace every key you own. The goal is to make sure the key exchange that protects data in transit uses a hybrid post-quantum algorithm, and to be honest about the parts that are still classical. SSH: upgrade both ends, keep your login keys For SSH, upgrade the server and the client to OpenSSH 9.0 or newer. With modern defaults, negotiation can select a hybrid post-quantum key exchange without changing your login key."
+    },
+    {
       "title": "Cloudflare moves its post-quantum deadline to 2027",
       "url": "posts/2026-12-04-cloudflare-post-quantum-2027.html",
       "type": "post",
@@ -50,7 +60,7 @@
       "category": "Home",
       "excerpt": "Notes on software, systems, and tools.",
       "readingMinutes": 1,
-      "keywords": "The One Home Notes on software, systems, and tools. The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm The One. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 1 2 Next → AI Models Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost Security Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 The One — notes on software, systems, and tools."
+      "keywords": "The One Home Notes on software, systems, and tools. The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm The One. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first 1 2 3 Next → AI Models Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost Security Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 The One — notes on software, systems, and tools."
     },
     {
       "title": "Archive",
@@ -60,7 +70,7 @@
       "category": "Archive",
       "excerpt": "All posts on The One.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on The One. Archive · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost The One — notes on software, systems, and tools."
+      "keywords": "Archive Archive All posts on The One. Archive · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost The One — notes on software, systems, and tools."
     },
     {
       "title": "About",
@@ -80,7 +90,17 @@
       "category": "Page 2",
       "excerpt": "Notes on software, systems, and tools.",
       "readingMinutes": 1,
-      "keywords": "Page 2 Page 2 Notes on software, systems, and tools. Page 2 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost ← Previous 1 2 The One — notes on software, systems, and tools."
+      "keywords": "Page 2 Page 2 Notes on software, systems, and tools. Page 2 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking ← Previous 1 2 3 Next → The One — notes on software, systems, and tools."
+    },
+    {
+      "title": "Page 3",
+      "url": "page3.html",
+      "type": "page",
+      "date": "2026-12-05",
+      "category": "Page 3",
+      "excerpt": "Notes on software, systems, and tools.",
+      "readingMinutes": 1,
+      "keywords": "Page 3 Page 3 Notes on software, systems, and tools. Page 3 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 2 2026 Amazon Ergo: open weights compete on speed and cost ← Previous 1 2 3 The One — notes on software, systems, and tools."
     }
   ]
 }
