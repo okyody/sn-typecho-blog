@@ -1,8 +1,8 @@
 <?php
 /**
- * Sn Handsome 是一款清爽卡片式 Typecho 博客主题，适合个人博客、学习记录和作品展示。
+ * TheOne Lab 是一款交互式技术博客主题：用系统图、模拟器、阅读进度与结构化元信息呈现技术内容。
  *
- * @package Sn Handsome
+ * @package TheOne Lab
  * @author Sn
  * @version 1.0.0
  * @link https://github.com/okyody/sn-typecho-blog
@@ -14,14 +14,20 @@ $this->need('header.php');
 
 <main class="layout">
     <section class="content">
-        <section class="hero card">
-            <p class="eyebrow">Typecho Blog</p>
-            <h1><?php echo htmlspecialchars($this->options->heroTitle ?: '记录学习、工具与想法', ENT_QUOTES, 'UTF-8'); ?></h1>
-            <p><?php echo htmlspecialchars($this->options->heroSubtitle ?: '这里收集模型训练、开发工具、视频创作和日常折腾的笔记。', ENT_QUOTES, 'UTF-8'); ?></p>
+        <section class="hero card lab-hero">
+            <p class="eyebrow">TheOne Lab</p>
+            <h1><?php echo htmlspecialchars($this->options->heroTitle ?: '把技术写成可观察的系统', ENT_QUOTES, 'UTF-8'); ?></h1>
+            <p><?php echo htmlspecialchars($this->options->heroSubtitle ?: '文章之外，页面本身也展示搜索、缓存、校验与发布链路。', ENT_QUOTES, 'UTF-8'); ?></p>
             <form class="search" method="post" action="<?php $this->options->siteUrl(); ?>" role="search">
                 <input type="text" name="s" placeholder="搜索文章" aria-label="搜索文章">
                 <button type="submit">搜索</button>
             </form>
+            <div class="lab-flow" aria-label="发布链路"><span>内容源</span><i></i><span>索引</span><i></i><span>校验</span><i></i><span>双站发布</span></div>
+            <div class="lab-sim" data-lab-sim>
+                <label>文章数量 <output data-lab-posts-out>24</output><input type="range" min="6" max="160" value="24" data-lab-posts></label>
+                <label>校验严格度 <output data-lab-strict-out>3</output><input type="range" min="1" max="5" value="3" data-lab-strict></label>
+                <p>估算索引 <strong data-lab-index>—</strong> · 质量分 <strong data-lab-quality>—</strong></p>
+            </div>
         </section>
 
         <?php while ($this->next()): ?>

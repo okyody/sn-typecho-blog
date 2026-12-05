@@ -39,4 +39,18 @@
       pre.appendChild(button);
     });
   }
+  document.querySelectorAll('[data-lab-sim]').forEach(function (sim) {
+    var posts = sim.querySelector('[data-lab-posts]');
+    var strict = sim.querySelector('[data-lab-strict]');
+    var update = function () {
+      var p = Number(posts.value), st = Number(strict.value);
+      sim.querySelector('[data-lab-posts-out]').textContent = p;
+      sim.querySelector('[data-lab-strict-out]').textContent = st;
+      sim.querySelector('[data-lab-index]').textContent = (p * 2.4 + st * 1.8).toFixed(1) + ' KB';
+      sim.querySelector('[data-lab-quality]').textContent = Math.min(99, 70 + st * 6) + ' / 100';
+    };
+    posts.addEventListener('input', update);
+    strict.addEventListener('input', update);
+    update();
+  });
 })();
