@@ -6,6 +6,7 @@
 - Typecho 站点：https://musesn.dpdns.org/
 - 主题目录：`usr/themes/sn-handsome/`
 - 静态站目录：`docs/`
+- 构建索引：`python3 tools/build_site_index.py`
 - 本地校验：`python3 tools/validate_site.py`
 
 ## 为什么做成双形态
@@ -38,7 +39,9 @@ flowchart LR
 - 1080px 双栏阅读布局，粘性导航、夜间模式、回到顶部。
 - 首页文章卡片、图片留存、标签云、站点公告和作者面板。
 - 归档页支持关键词搜索与分类筛选。
-- 文章页支持阅读进度、自动目录、代码复制按钮和外链安全属性。
+- 文章页支持阅读进度、自动目录、代码复制按钮、复制链接和外链安全属性。
+- 命令面板支持 `Ctrl/⌘ + K` 全站搜索，索引由构建脚本生成。
+- Service Worker 预缓存核心页面，弱网时可打开已缓存内容。
 - SEO 基础：canonical、Open Graph、Twitter Card、JSON-LD、RSS、sitemap、robots、Web App Manifest。
 - `editor.html` 提供图片拖拽/粘贴预览、Markdown 轻量渲染和 GitHub Contents API 上传图片的可选流程。
 
@@ -68,7 +71,7 @@ node --check docs/assets/app.js
 node --check usr/themes/sn-handsome/assets/app.js
 ```
 
-校验脚本会检查 HTML 结构、内部链接、图片 alt、页面 title/description、RSS 与 sitemap 可解析性，并输出可读的失败位置。
+构建脚本会从文章 HTML 生成搜索索引、RSS 与 sitemap。校验脚本会检查 HTML 结构、内部链接、图片 alt、页面 title/description、RSS/sitemap、搜索索引、Service Worker 与 JavaScript 语法，并输出可读的失败位置。
 
 ### 安装 Typecho 主题
 
@@ -94,7 +97,7 @@ node --check usr/themes/sn-handsome/assets/app.js
 
 ## 路线图
 
-- 为静态站增加构建期生成 RSS/sitemap 的脚本，减少手工维护。
+- 继续扩展构建期生成能力，减少手工维护。
 - 为 Typecho 主题增加更细的字体、代码块和表格样式。
 - 增加无障碍检查：键盘焦点、对比度和减少动画偏好。
 - 增加图片尺寸与性能预算，避免封面资源失控。

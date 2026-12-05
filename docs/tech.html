@@ -30,10 +30,27 @@
       <div class="tech-actions"><a class="btn btn-primary" href="archive.html">查看归档</a><a class="btn btn-ghost" href="https://github.com/okyody/sn-typecho-blog">查看仓库</a></div>
     </section>
     <section class="tech-grid" aria-label="技术栈">
-      <article class="tech-card"><span>01</span><h2>静态阅读层</h2><p>HTML、CSS 与原生 JavaScript 组成低依赖阅读层，支持夜间模式、搜索筛选、阅读进度、自动目录和代码复制。</p></article>
+      <article class="tech-card"><span>01</span><h2>静态阅读层</h2><p>HTML、CSS 与原生 JavaScript 组成低依赖阅读层，支持夜间模式、命令面板搜索、阅读进度、自动目录、代码复制和离线缓存。</p></article>
       <article class="tech-card"><span>02</span><h2>动态写作层</h2><p>Typecho 主题提供后台发文、分类标签、评论与文章字段，适合长期维护个人博客。</p></article>
-      <article class="tech-card"><span>03</span><h2>质量门禁</h2><p>仓库包含校验脚本，检查内部链接、图片说明、页面元信息、RSS、sitemap 与 JavaScript 语法。</p></article>
+      <article class="tech-card"><span>03</span><h2>质量门禁</h2><p>构建脚本生成搜索索引、RSS 与 sitemap；校验脚本检查链接、图片说明、元信息、索引结构与 JavaScript 语法。</p></article>
       <article class="tech-card"><span>04</span><h2>内容同步</h2><p>每日技术文章同时发布到 Pages 与 Typecho；一侧失败时保留已备文章，补发缺失站点而不是重写内容。</p></article>
+    </section>
+    <section class="arch-panel" aria-label="交互架构图">
+      <div class="arch-head"><h2>交互架构图</h2><p>点一个节点，看它在发布链路里负责什么。</p></div>
+      <div class="arch-map" role="tablist" aria-label="架构节点">
+        <button type="button" class="active" data-arch-node data-title="内容源" data-body="文章 HTML 是静态站的事实源：标题、日期、分类、摘要和正文都在页面里，构建脚本从这些元信息生成搜索索引、RSS 与 sitemap。">内容源</button>
+        <button type="button" data-arch-node data-title="构建索引" data-body="tools/build_site_index.py 解析文章页，生成 assets/search-index.json、feed.xml 与 sitemap.xml，让命令面板、订阅和搜索引擎使用同一份数据。">构建索引</button>
+        <button type="button" data-arch-node data-title="质量门禁" data-body="tools/validate_site.py 检查 HTML 结构、内部链接、图片 alt、SEO 元信息、RSS/sitemap、搜索索引和 JavaScript 语法，失败时给出具体文件位置。">质量门禁</button>
+        <button type="button" data-arch-node data-title="静态阅读" data-body="GitHub Pages 只托管静态文件；浏览器端用原生 JavaScript 提供搜索筛选、命令面板、阅读进度、自动目录、代码复制和离线缓存。">静态阅读</button>
+        <button type="button" data-arch-node data-title="Typecho 动态层" data-body="EC2 上的 Typecho 负责后台写作、评论和动态管理；主题输出阅读时长、SEO 元信息与 BlogPosting JSON-LD。">Typecho 动态层</button>
+      </div>
+      <article class="arch-detail" data-arch-detail><h3>内容源</h3><p>文章 HTML 是静态站的事实源：标题、日期、分类、摘要和正文都在页面里，构建脚本从这些元信息生成搜索索引、RSS 与 sitemap。</p></article>
+    </section>
+    <section class="tech-deep" aria-label="技术细节">
+      <article><h2>搜索索引</h2><p>命令面板使用 <code>assets/search-index.json</code>，索引包含标题、分类、摘要、阅读时长和正文关键词。按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可打开，支持方向键与回车跳转。</p></article>
+      <article><h2>离线缓存</h2><p><code>sw.js</code> 预缓存核心页面与样式脚本，并对同源 GET 请求使用 stale-while-revalidate：先给缓存，再后台更新，弱网时也能打开已读页面。</p></article>
+      <article><h2>性能预算</h2><p>静态站不引入前端框架；图片使用 SVG 与懒加载，脚本只做渐进增强。没有 JavaScript 时，文章、归档和导航仍然可读。</p></article>
+      <article><h2>安全边界</h2><p>外链自动补 <code>rel="noopener noreferrer"</code>；编辑页的 GitHub 令牌只在当前页面使用，不写入仓库。静态站不收集访客数据。</p></article>
     </section>
     <section class="tech-flow" aria-label="发布流程">
       <h2>发布流程</h2>

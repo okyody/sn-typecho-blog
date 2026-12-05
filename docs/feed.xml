@@ -38,20 +38,20 @@
       <description>亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有速度与单任务成本。</description>
     </item>
     <item>
-      <title>Typecho 与 GitHub Pages 如何配合</title>
-      <link>https://okyody.github.io/sn-typecho-blog/posts/typecho-github-pages.html</link>
-      <guid>https://okyody.github.io/sn-typecho-blog/posts/typecho-github-pages.html</guid>
-      <pubDate>2026-12-01T09:00:00+08:00</pubDate>
-      <category>博客搭建</category>
-      <description>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</description>
-    </item>
-    <item>
       <title>Sn Handsome 主题安装说明</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/theme-install.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/theme-install.html</guid>
       <pubDate>2026-12-01T09:00:00+08:00</pubDate>
       <category>Typecho</category>
       <description>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</description>
+    </item>
+    <item>
+      <title>Typecho 与 GitHub Pages 如何配合</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/typecho-github-pages.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/typecho-github-pages.html</guid>
+      <pubDate>2026-12-01T09:00:00+08:00</pubDate>
+      <category>博客搭建</category>
+      <description>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</description>
     </item>
   </channel>
 </rss>

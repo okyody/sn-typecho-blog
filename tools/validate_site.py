@@ -2,9 +2,9 @@
 """Validate the static site and repository metadata.
 
 Checks are intentionally dependency-free so the same script can run locally
-and in GitHub Actions. It verifies HTML structure, internal links, image alt
-text, basic SEO metadata, RSS/sitemap XML, and JavaScript syntax when Node is
-available.
+and in CI. It verifies HTML structure, internal links, image alt text,
+basic SEO metadata, RSS/sitemap XML, search-index structure, service-worker
+syntax, and JavaScript syntax when Node is available.
 """
 from __future__ import annotations
 
@@ -118,7 +118,21 @@ def main() -> int:
         json.loads((DOCS / "site.webmanifest").read_text(encoding="utf-8"))
     except Exception as exc:  # noqa: BLE001
         failures.append(f"docs/site.webmanifest: invalid JSON: {exc}")
-    for js in (DOCS / "assets/app.js", ROOT / "usr/themes/sn-handsome/assets/app.js"):
+    try:
+        search_index = json.loads((DOCS / "assets/search-index.json").read_text(encoding="utf-8"))
+        items = search_index.get("items", [])
+        if not items:
+            failures.append("docs/assets/search-index.json: no items")
+        for item in items:
+            for field in ("title", "url", "type", "category", "excerpt", "readingMinutes"):
+                if field not in item:
+                    failures.append(f"docs/assets/search-index.json: item missing {field}: {item.get('title', '')}")
+            target = DOCS / item.get("url", "")
+            if item.get("url") and not target.exists():
+                failures.append(f"docs/assets/search-index.json: missing target {item.get('url')}")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"docs/assets/search-index.json: invalid JSON: {exc}")
+    for js in (DOCS / "assets/app.js", DOCS / "sw.js", ROOT / "usr/themes/sn-handsome/assets/app.js"):
         result = subprocess.run(["node", "--check", str(js)], text=True, capture_output=True)
         if result.returncode != 0:
             failures.append(f"{js.relative_to(ROOT)}: node --check failed: {result.stderr.strip()}")
@@ -127,7 +141,7 @@ def main() -> int:
         for failure in failures:
             print(f"- {failure}")
         return 1
-    print(f"Validation passed: {len(pages)} HTML pages, RSS, sitemap, manifest, and JavaScript syntax.")
+    print(f"Validation passed: {len(pages)} HTML pages, RSS, sitemap, manifest, search index, service worker, and JavaScript syntax.")
     return 0
 
 
