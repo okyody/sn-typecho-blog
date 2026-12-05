@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://okyody.github.io/sn-typecho-blog/sitemap.xml

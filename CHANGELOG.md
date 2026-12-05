@@ -1,0 +1,14 @@
+# Changelog
+
+## 2026-12-05
+
+- 刷新 README，补充双站架构、功能矩阵、校验流程与路线图。
+- 新增技术架构页、404 页、RSS、sitemap、robots、Web App Manifest 与站点图标。
+- 首页与归档增加搜索筛选、站点指标和技术架构入口。
+- 文章页增加阅读进度、自动目录、代码复制与更完整的 SEO 元信息。
+- 新增 `tools/validate_site.py` 校验流程。
+- Typecho 主题增加阅读时长、SEO/JSON-LD、图片懒加载与代码复制。
+
+## 2026-12-01
+
+- 创建 Typecho 主题 `sn-handsome` 与 GitHub Pages 静态站。

@@ -4,7 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>归档 · TheOne 的blog</title>
-  <meta name="description" content="个人博客，技术留存，分享">
+    <meta name="description" content="TheOne 的blog 文章归档，支持按关键词与分类查找。">
+  <meta name="theme-color" content="#2f7cf6">
+  <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/archive.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="TheOne 的blog RSS" href="feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="归档 · TheOne 的blog">
+  <meta property="og:description" content="TheOne 的blog 文章归档，支持按关键词与分类查找。">
+  <meta property="og:url" content="https://okyody.github.io/sn-typecho-blog/archive.html">
+  <meta property="og:image" content="https://okyody.github.io/sn-typecho-blog/assets/covers/hero-coast.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="归档 · TheOne 的blog">
+  <meta name="twitter:description" content="TheOne 的blog 文章归档，支持按关键词与分类查找。">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="sample-home">
@@ -14,6 +27,7 @@
       <nav aria-label="主导航">
         <a href="index.html">首页</a>
         <a class="on" href="archive.html">归档</a>
+        <a href="tech.html">技术</a>
         <a href="about.html">关于</a>
       </nav>
       <span class="sample-spacer"></span>
@@ -23,14 +37,15 @@
 
   <main class="sample-wrap sample-page">
     <div class="sample-sec-title"><h2>归档</h2></div>
+    <form class="post-tools archive-tools" data-search-form role="search"><label><span>搜索归档</span><input type="search" data-search-input placeholder="输入关键词筛选文章" autocomplete="off"></label><div class="filter-chips" aria-label="分类筛选"><button type="button" class="active" data-category-filter="all">全部</button><button type="button" data-category-filter="AI 模型">AI 模型</button><button type="button" data-category-filter="网络安全">网络安全</button><button type="button" data-category-filter="博客搭建">博客搭建</button><button type="button" data-category-filter="Typecho">Typecho</button><button type="button" data-category-filter="图片">图片</button></div></form>
     <div class="sample-archive-list">
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-05</span><h3><a href="posts/2026-12-05-minimax-m4-api-weights.html">MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上</a></h3><span class="sample-archive-cats">AI 模型 · 多模态</span></div>
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-04</span><h3><a href="posts/2026-12-04-cloudflare-post-quantum-2027.html">Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</a></h3><span class="sample-archive-cats">网络安全 · 后量子密码</span></div>
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-03</span><h3><a href="posts/2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</a></h3><span class="sample-archive-cats">AI 模型 · 实时语音</span></div>
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-02</span><h3><a href="posts/2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a></h3><span class="sample-archive-cats">AI 模型 · 开源权重</span></div>
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-01</span><h3><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h3><span class="sample-archive-cats">博客搭建 · GitHub Pages</span></div>
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-01</span><h3><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h3><span class="sample-archive-cats">Typecho · 主题</span></div>
-      <div class="sample-archive-row"><span class="sample-archive-date">2026-12-01</span><h3><a href="editor.html">文章图片即时传输：拖拽、粘贴、预览、上传</a></h3><span class="sample-archive-cats">图片 · 发布</span></div>
+      <div class="sample-archive-row" data-search-item data-category="AI 模型" data-date="2026-12-05"><span class="sample-archive-date">2026-12-05</span><h3><a href="posts/2026-12-05-minimax-m4-api-weights.html">MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上</a></h3><span class="sample-archive-cats">AI 模型 · 多模态</span></div>
+      <div class="sample-archive-row" data-search-item data-category="网络安全" data-date="2026-12-04"><span class="sample-archive-date">2026-12-04</span><h3><a href="posts/2026-12-04-cloudflare-post-quantum-2027.html">Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</a></h3><span class="sample-archive-cats">网络安全 · 后量子密码</span></div>
+      <div class="sample-archive-row" data-search-item data-category="AI 模型" data-date="2026-12-03"><span class="sample-archive-date">2026-12-03</span><h3><a href="posts/2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</a></h3><span class="sample-archive-cats">AI 模型 · 实时语音</span></div>
+      <div class="sample-archive-row" data-search-item data-category="AI 模型" data-date="2026-12-02"><span class="sample-archive-date">2026-12-02</span><h3><a href="posts/2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a></h3><span class="sample-archive-cats">AI 模型 · 开源权重</span></div>
+      <div class="sample-archive-row" data-search-item data-category="博客搭建" data-date="2026-12-01"><span class="sample-archive-date">2026-12-01</span><h3><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h3><span class="sample-archive-cats">博客搭建 · GitHub Pages</span></div>
+      <div class="sample-archive-row" data-search-item data-category="Typecho" data-date="2026-12-01"><span class="sample-archive-date">2026-12-01</span><h3><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h3><span class="sample-archive-cats">Typecho · 主题</span></div>
+      <div class="sample-archive-row" data-search-item data-category="图片" data-date="2026-12-01"><span class="sample-archive-date">2026-12-01</span><h3><a href="editor.html">文章图片即时传输：拖拽、粘贴、预览、上传</a></h3><span class="sample-archive-cats">图片 · 发布</span></div>
     </div>
   </main>
 

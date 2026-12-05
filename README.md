@@ -1,64 +1,104 @@
-# 倒拔垂杨柳 的blog
+# TheOne 的blog · Sn Typecho Blog
 
-一个基于 Typecho 的个人博客主题程序，包含可直接安装到 Typecho 的原创主题 `sn-handsome`，以及可由 GitHub Pages 托管的静态演示站 `docs/`。
+一个面向个人技术写作的双形态博客项目：既包含可安装到 Typecho 的原创主题 `sn-handsome`，也包含可直接部署到 GitHub Pages 的静态站 `docs/`。项目强调可维护性、可验证发布和清爽阅读体验，而不是把动态博客硬塞进静态托管。
 
-## 重要说明
+- GitHub Pages：https://okyody.github.io/sn-typecho-blog/
+- Typecho 站点：https://musesn.dpdns.org/
+- 主题目录：`usr/themes/sn-handsome/`
+- 静态站目录：`docs/`
+- 本地校验：`python3 tools/validate_site.py`
 
-GitHub Pages 只能托管 HTML、CSS、JavaScript 等静态文件，不能运行 PHP，也不能运行 Typecho 的后台、数据库和评论系统。因此：
+## 为什么做成双形态
 
-- 真正使用 Typecho 写文章、评论和管理后台时，需要把 Typecho 部署到支持 PHP 的主机、VPS 或云服务器。
-- GitHub 可以托管本仓库源码，也可以托管 `docs/` 里的静态演示/静态导出站。
-- 如果只想用 GitHub 免费挂博客页面，可以使用 `docs/` 静态站；如果想用 Typecho 后台发文，请使用 PHP 主机运行 Typecho，再把主题目录复制进去。
+GitHub Pages 只能托管 HTML、CSS、JavaScript 等静态文件，不能运行 PHP、Typecho 后台、数据库或评论系统。这个仓库把边界拆清楚：
 
-## Typecho 主题安装
+| 形态 | 适合场景 | 能力边界 |
+| --- | --- | --- |
+| Typecho 主题 | 需要后台发文、评论、分类标签和动态管理 | 需要 PHP + 数据库主机 |
+| GitHub Pages 静态站 | 免费托管、稳定阅读、公开归档 | 静态页面，发布靠文件更新 |
+| 双站同步 | 同一篇文章同时出现在静态站和 Typecho 站 | 需要发布流程保证两边内容一致 |
 
-1. 先在支持 PHP 的环境安装 Typecho。
-2. 把本仓库的 `usr/themes/sn-handsome` 目录复制到你的 Typecho 站点的 `usr/themes/` 目录下。
-3. 登录 Typecho 后台，进入「外观」启用 `Sn Handsome`。
-4. 在主题设置里填写站点副标题、头像、侧边栏模块和页脚文字。
-5. 写文章时可填写自定义字段「文章头图」和「摘要」。
+## 架构
 
-主题目录结构：
-
-```text
-usr/themes/sn-handsome/
-├── index.php
-├── header.php
-├── footer.php
-├── sidebar.php
-├── post.php
-├── page.php
-├── archive.php
-├── comments.php
-├── 404.php
-├── functions.php
-├── style.css
-└── assets/app.js
+```mermaid
+flowchart LR
+  A[写作与选题] --> B[静态文章 HTML]
+  A --> C[Typecho 后台]
+  B --> D[本地校验 tools/validate_site.py]
+  D --> E[GitHub Pages docs/]
+  C --> F[EC2 Typecho]
+  E --> G[读者]
+  F --> G
 ```
 
-## GitHub Pages 静态站
+## 功能
 
-`docs/` 是一个可直接发布的静态博客站，首页采用子比主题常见的模块化阅读布局：顶部导航、精选横幅、专题入口、分类切换、卡片/列表/多图文章列表、作者侧边栏、热门排行和标签云。它是原创实现，不包含子比主题的代码或素材。
+### 静态站 `docs/`
 
-`docs/editor.html` 是前端发布页：图片可拖拽、粘贴或选择后在本机即时预览，并自动插入正文；填入只限本仓库 Contents 写入的 GitHub 细粒度令牌后，可通过 GitHub Contents API 把图片传到 `docs/assets/uploads/`，预览随即切换到 GitHub Raw 地址。GitHub Pages 本身不能接收上传，令牌只在当前页面使用。
+- 1080px 双栏阅读布局，粘性导航、夜间模式、回到顶部。
+- 首页文章卡片、图片留存、标签云、站点公告和作者面板。
+- 归档页支持关键词搜索与分类筛选。
+- 文章页支持阅读进度、自动目录、代码复制按钮和外链安全属性。
+- SEO 基础：canonical、Open Graph、Twitter Card、JSON-LD、RSS、sitemap、robots、Web App Manifest。
+- `editor.html` 提供图片拖拽/粘贴预览、Markdown 轻量渲染和 GitHub Contents API 上传图片的可选流程。
 
-启用方式：
+### Typecho 主题 `sn-handsome`
 
-1. 打开 GitHub 仓库的 `Settings`。
-2. 进入 `Pages`。
-3. 在 `Build and deployment` 中选择 `Deploy from a branch`。
-4. Branch 选择 `main`，Folder 选择 `/docs`。
-5. 保存后等待 GitHub 发布，地址通常为 `https://<username>.github.io/sn-typecho-blog/`。
+- 卡片式首页、侧边栏作者卡、分类/标签/归档模块。
+- 文章头图、摘要字段、阅读时长估算、夜间模式和回到顶部。
+- 文章页输出基础 SEO 元信息与 BlogPosting JSON-LD。
+- 主题设置包含 Logo 文字、首页标题、副标题、头像、作者简介、侧边栏模块和页脚文字。
 
-## 本地预览静态站
+## 快速开始
+
+### 预览静态站
 
 ```bash
 cd docs
 python3 -m http.server 8000
 ```
 
-然后打开 `http://127.0.0.1:8000/`。
+打开 `http://127.0.0.1:8000/`。
+
+### 校验仓库
+
+```bash
+python3 tools/validate_site.py
+node --check docs/assets/app.js
+node --check usr/themes/sn-handsome/assets/app.js
+```
+
+校验脚本会检查 HTML 结构、内部链接、图片 alt、页面 title/description、RSS 与 sitemap 可解析性，并输出可读的失败位置。
+
+### 安装 Typecho 主题
+
+1. 在支持 PHP 的环境安装 Typecho。
+2. 把 `usr/themes/sn-handsome` 复制到 Typecho 的 `usr/themes/` 目录。
+3. 登录后台，在「外观」中启用 `Sn Handsome`。
+4. 在主题设置中填写站点信息；写文章时可填写「文章头图」和「摘要」字段。
+
+### 部署 GitHub Pages
+
+1. 打开仓库 `Settings` → `Pages`。
+2. 选择 `Deploy from a branch`。
+3. Branch 选择 `main`，Folder 选择 `/docs`。
+4. 保存后等待 GitHub 发布。
+
+## 内容维护约定
+
+- 新文章放在 `docs/posts/YYYY-MM-DD-<slug>.html`。
+- 首页「最新发布」最多保留 6 张卡片；归档页保留完整入口。
+- 文章页标题格式为 `文章标题 · TheOne 的blog`。
+- 站点公告保持：`个人博客，技术留存，分享。`
+- 发布前运行校验脚本，避免坏链接、缺失图片说明或元信息遗漏。
+
+## 路线图
+
+- 为静态站增加构建期生成 RSS/sitemap 的脚本，减少手工维护。
+- 为 Typecho 主题增加更细的字体、代码块和表格样式。
+- 增加无障碍检查：键盘焦点、对比度和减少动画偏好。
+- 增加图片尺寸与性能预算，避免封面资源失控。
 
 ## 说明
 
-本主题为原创实现，视觉上借鉴清爽卡片式博客阅读体验，不包含 Typecho 核心代码，也不包含第三方付费主题的代码或素材。Typecho 本身请从其官方渠道获取。
+本项目为原创实现，不包含 Typecho 核心代码，也不包含第三方付费主题的代码或素材。Typecho 本身请从其官方渠道获取。

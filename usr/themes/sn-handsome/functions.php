@@ -42,3 +42,25 @@ function themeFields($layout)
     $summary = new Typecho_Widget_Helper_Form_Element_Textarea('summary', null, null, _t('摘要'), _t('可选。用于记录文章摘要，主题会在需要时读取。'));
     $layout->addItem($summary);
 }
+
+
+function sn_reading_time($text)
+{
+    $plain = trim(strip_tags((string) $text));
+    $length = function_exists('mb_strlen') ? mb_strlen($plain, 'UTF-8') : strlen($plain);
+    return max(1, (int) ceil($length / 450));
+}
+
+function sn_meta_description($archive)
+{
+    if (isset($archive->fields->summary) && $archive->fields->summary) {
+        return trim(strip_tags((string) $archive->fields->summary));
+    }
+    if (method_exists($archive, 'is') && ($archive->is('post') || $archive->is('page')) && method_exists($archive, 'excerpt')) {
+        ob_start();
+        $archive->excerpt(120, '...');
+        $text = trim(strip_tags(ob_get_clean()));
+        if ($text !== '') return $text;
+    }
+    return '';
+}

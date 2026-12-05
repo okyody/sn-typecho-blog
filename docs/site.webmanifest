@@ -1,0 +1,16 @@
+{
+  "name": "TheOne 的blog",
+  "short_name": "TheOne",
+  "description": "个人博客，技术留存，分享",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2f7cf6",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

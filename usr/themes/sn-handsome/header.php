@@ -10,7 +10,24 @@
         'tag' => _t('标签 %s 下的文章'),
         'author' => _t('%s 发布的文章')
     ), '', ' - '); ?><?php $this->options->title(); ?></title>
-    <meta name="description" content="<?php $this->options->description(); ?>">
+    <?php
+    $snDescription = sn_meta_description($this);
+    if ($snDescription === '') $snDescription = $this->options->description;
+    ob_start(); $this->options->siteUrl(); $snCanonical = trim(ob_get_clean());
+    if ($this->is('post') || $this->is('page')) { ob_start(); $this->permalink(); $snCanonical = trim(ob_get_clean()); }
+    ob_start(); $this->title(); $snTitle = trim(strip_tags(ob_get_clean()));
+    ?>
+    <meta name="description" content="<?php echo htmlspecialchars($snDescription, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="theme-color" content="#6474f5">
+    <link rel="canonical" href="<?php echo htmlspecialchars($snCanonical, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:type" content="<?php echo $this->is('post') ? 'article' : 'website'; ?>">
+    <meta property="og:title" content="<?php $this->archiveTitle(array('category' => _t('分类 %s 下的文章'), 'search' => _t('包含关键字 %s 的文章'), 'tag' => _t('标签 %s 下的文章'), 'author' => _t('%s 发布的文章')), '', ' - '); ?><?php $this->options->title(); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($snDescription, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:url" content="<?php echo htmlspecialchars($snCanonical, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <?php if ($this->is('post')): ?>
+    <script type="application/ld+json"><?php echo json_encode(array('@context' => 'https://schema.org', '@type' => 'BlogPosting', 'headline' => $snTitle, 'datePublished' => $this->date('c'), 'author' => array('@type' => 'Person', 'name' => $this->author->screenName), 'mainEntityOfPage' => $snCanonical, 'description' => $snDescription), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+    <?php endif; ?>
     <link rel="stylesheet" href="<?php $this->options->themeUrl('style.css'); ?>">
     <?php $this->header(); ?>
 </head>

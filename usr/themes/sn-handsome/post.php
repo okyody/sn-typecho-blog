@@ -5,12 +5,13 @@
     <article class="content">
         <section class="card article-card">
             <?php if (isset($this->fields->cover) && $this->fields->cover): ?>
-                <img class="article-cover" src="<?php $this->fields->cover(); ?>" alt="<?php $this->title(); ?>">
+                <img class="article-cover" src="<?php $this->fields->cover(); ?>" alt="<?php $this->title(); ?>" decoding="async">
             <?php endif; ?>
             <div class="post-meta">
                 <time datetime="<?php $this->date('c'); ?>"><?php $this->date('Y-m-d'); ?></time>
                 <span><?php $this->category(', '); ?></span>
                 <span><?php $this->commentsNum('暂无评论', '1 条评论', '%d 条评论'); ?></span>
+                <span>约 <?php echo sn_reading_time($this->text); ?> 分钟</span>
             </div>
             <h1><?php $this->title(); ?></h1>
             <div class="article-body">

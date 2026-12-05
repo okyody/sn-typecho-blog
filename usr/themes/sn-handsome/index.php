@@ -28,7 +28,7 @@ $this->need('header.php');
             <article class="post-card card">
                 <?php if (isset($this->fields->cover) && $this->fields->cover): ?>
                     <a class="post-cover" href="<?php $this->permalink(); ?>">
-                        <img src="<?php $this->fields->cover(); ?>" alt="<?php $this->title(); ?>">
+                        <img src="<?php $this->fields->cover(); ?>" alt="<?php $this->title(); ?>" loading="lazy" decoding="async">
                     </a>
                 <?php else: ?>
                     <a class="post-cover post-cover-gradient" href="<?php $this->permalink(); ?>" aria-label="<?php $this->title(); ?>"></a>
@@ -38,6 +38,7 @@ $this->need('header.php');
                         <time datetime="<?php $this->date('c'); ?>"><?php $this->date('Y-m-d'); ?></time>
                         <span><?php $this->category(', '); ?></span>
                         <span><?php $this->commentsNum('暂无评论', '1 条评论', '%d 条评论'); ?></span>
+                        <span>约 <?php echo sn_reading_time($this->text); ?> 分钟</span>
                     </div>
                     <h2><a href="<?php $this->permalink(); ?>"><?php $this->title(); ?></a></h2>
                     <p><?php $this->excerpt(140, '...'); ?></p>

@@ -1,6 +1,7 @@
 (function () {
   var root = document.documentElement;
-  if (localStorage.getItem('sn-typecho-theme') === 'dark') root.classList.add('dark');
+  var savedTheme = localStorage.getItem('sn-typecho-theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('dark');
 
   var toggle = document.querySelector('[data-theme-toggle]');
   if (toggle) {
@@ -34,11 +35,11 @@
   }
   if (searchForm) searchForm.addEventListener('submit', function (event) { event.preventDefault(); });
   if (searchInput) searchInput.addEventListener('input', filterPosts);
-  document.querySelectorAll('[data-category]').forEach(function (button) {
+  document.querySelectorAll('[data-category-filter]').forEach(function (button) {
     button.addEventListener('click', function () {
-      document.querySelectorAll('[data-category]').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('[data-category-filter]').forEach(function (b) { b.classList.remove('active'); });
       button.classList.add('active');
-      activeCategory = button.getAttribute('data-category');
+      activeCategory = button.getAttribute('data-category-filter');
       filterPosts();
     });
   });
@@ -93,6 +94,55 @@
   var lightboxClose = document.querySelector('[data-lightbox-close]');
   if (lightboxClose) lightboxClose.addEventListener('click', function () { lightbox.hidden = true; });
   if (lightbox) lightbox.addEventListener('click', function (event) { if (event.target === lightbox) lightbox.hidden = true; });
+
+
+  document.querySelectorAll('img:not([loading])').forEach(function (img, index) { img.loading = index === 0 ? 'eager' : 'lazy'; img.decoding = 'async'; });
+  document.querySelectorAll('a[href^="http"]').forEach(function (link) { if (link.hostname !== window.location.hostname) { link.rel = 'noopener noreferrer'; } });
+  var nav = document.querySelector('.sample-nav nav');
+  if (nav && !nav.querySelector('a[href$="tech.html"]')) {
+    var techLink = document.createElement('a');
+    techLink.href = window.location.pathname.indexOf('/posts/') >= 0 ? '../tech.html' : 'tech.html';
+    techLink.textContent = '技术';
+    var aboutLink = nav.querySelector('a[href$="about.html"]');
+    nav.insertBefore(techLink, aboutLink || null);
+  }
+  var postCount = document.querySelectorAll('[data-search-item]').length;
+  document.querySelectorAll('[data-stat-posts]').forEach(function (node) { if (postCount) node.textContent = String(postCount); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { var input = document.querySelector('[data-search-input]'); if (input) { event.preventDefault(); input.focus(); } }
+  });
+  var articleBody = document.querySelector('.article-body');
+  if (articleBody) {
+    var progress = document.createElement('div');
+    progress.className = 'reading-progress';
+    document.body.appendChild(progress);
+    var updateProgress = function () { var max = document.documentElement.scrollHeight - window.innerHeight; progress.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%'; };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+    var headings = articleBody.querySelectorAll('h2, h3');
+    if (headings.length > 1) {
+      var toc = document.createElement('nav');
+      toc.className = 'article-toc';
+      toc.setAttribute('aria-label', '文章目录');
+      toc.innerHTML = '<strong>文章目录</strong>';
+      headings.forEach(function (heading, index) {
+        if (!heading.id) heading.id = 'section-' + (index + 1);
+        var link = document.createElement('a');
+        link.href = '#' + heading.id;
+        link.textContent = heading.textContent;
+        toc.appendChild(link);
+      });
+      articleBody.insertBefore(toc, articleBody.firstChild);
+    }
+    articleBody.querySelectorAll('pre').forEach(function (pre) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'copy-code';
+      button.textContent = '复制';
+      button.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(function () { button.textContent = '已复制'; }); });
+      pre.appendChild(button);
+    });
+  }
 
   var titleInput = document.querySelector('[data-editor-title]');
   if (!titleInput) return;
