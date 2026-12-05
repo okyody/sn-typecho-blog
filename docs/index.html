@@ -37,12 +37,47 @@
   </header>
 
   <div class="sample-wrap">
-    <section class="sample-hero">
-      <h1>TheOne 的blog</h1>
-      <p class="sample-sub">个人博客，技术留存，分享。记录折腾过的工具、部署过程和日常想法。慢一点写，清楚一点留。</p>
-      <div class="sample-tags"><span>技术留存</span><span>AI 模型</span><span>网络安全</span><span>Typecho</span><span>GitHub Pages</span><span>双站发布</span></div>
-      <div class="sample-hero-cover"><img src="assets/covers/hero-coast.svg" alt="海边小镇风景" loading="eager" decoding="async"></div>
-      <div class="hero-metrics" aria-label="站点概览"><div><strong data-stat-posts>6</strong><span>篇文章</span></div><div><strong>2</strong><span>个发布站</span></div><div><strong>RSS</strong><span>可订阅</span></div><div><strong>CI</strong><span>自动校验</span></div></div>
+    <section class="sample-hero hero-lab">
+      <div class="hero-copy-block">
+        <p class="mono-label">interactive technical notes</p>
+        <h1>TheOne 的blog</h1>
+        <p class="sample-sub">个人博客，技术留存，分享。这里不只放文章，也把发布系统本身做成可观察、可操作、可校验的技术对象。</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="tech.html">进入技术架构</a><button class="btn btn-ghost" type="button" data-open-palette>全站搜索 ⌘K</button></div>
+        <div class="sample-tags"><span>AI 模型</span><span>网络安全</span><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>双站发布</span></div>
+        <div class="hero-metrics" aria-label="站点概览"><div><strong data-stat-posts>6</strong><span>篇文章</span></div><div><strong data-stat-minutes>—</strong><span>总阅读分钟</span></div><div><strong>2</strong><span>个发布站</span></div><div><strong>100%</strong><span>链接校验</span></div></div>
+      </div>
+      <figure class="system-figure" aria-label="博客发布系统图">
+        <figcaption><span>fig. 01</span><strong>发布系统不是黑箱</strong></figcaption>
+        <svg viewBox="0 0 560 330" role="img" aria-label="内容经过构建、校验后发布到静态站与 Typecho 的流程图">
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+          <path class="flow-line" d="M92 92 H468" marker-end="url(#arrow)"/>
+          <path class="flow-line branch" d="M374 92 C420 92 420 210 468 210" marker-end="url(#arrow)"/>
+          <g class="sys-node active" data-sys-node="source"><rect x="34" y="62" width="116" height="60" rx="14"/><text x="92" y="88">内容源</text><text x="92" y="108" class="small">HTML 元信息</text></g>
+          <g class="sys-node" data-sys-node="build"><rect x="186" y="62" width="116" height="60" rx="14"/><text x="244" y="88">构建索引</text><text x="244" y="108" class="small">RSS · sitemap</text></g>
+          <g class="sys-node" data-sys-node="validate"><rect x="316" y="62" width="116" height="60" rx="14"/><text x="374" y="88">质量门禁</text><text x="374" y="108" class="small">链接 · 语法</text></g>
+          <g class="sys-node" data-sys-node="pages"><rect x="452" y="62" width="86" height="60" rx="14"/><text x="495" y="88">Pages</text><text x="495" y="108" class="small">静态阅读</text></g>
+          <g class="sys-node" data-sys-node="typecho"><rect x="452" y="180" width="86" height="60" rx="14"/><text x="495" y="206">Typecho</text><text x="495" y="226" class="small">动态写作</text></g>
+          <circle class="pulse-dot" r="5"><animateMotion dur="4.5s" repeatCount="indefinite" path="M92 92 H468"/></circle>
+        </svg>
+        <div class="system-controls" role="tablist" aria-label="系统图说明">
+          <button type="button" class="active" data-sys-view="source">内容源</button><button type="button" data-sys-view="build">构建</button><button type="button" data-sys-view="validate">校验</button><button type="button" data-sys-view="pages">发布</button>
+        </div>
+        <p class="system-note" data-sys-note>文章 HTML 保存标题、日期、分类、摘要与正文，是静态站的事实源。</p>
+      </figure>
+    </section>
+    <section class="lab-section" aria-label="交互实验">
+      <div class="lab-copy"><p class="mono-label">try it</p><h2>把发布流水线当成一个小实验</h2><p>拖动滑杆，观察文章数量、图片体积和校验严格度怎样改变索引大小、构建耗时与质量分。数字是教学估算，重点是看清变量之间的关系。</p></div>
+      <div class="simulator" data-simulator>
+        <label>文章数量 <output data-sim-posts-out>24</output><input type="range" min="6" max="160" value="24" data-sim-posts></label>
+        <label>平均图片体积 KB <output data-sim-image-out>180</output><input type="range" min="0" max="900" value="180" step="20" data-sim-image></label>
+        <label>校验严格度 <output data-sim-strict-out>3</output><input type="range" min="1" max="5" value="3" data-sim-strict></label>
+        <div class="sim-outputs">
+          <div><span>索引大小</span><strong data-sim-index>—</strong><i><b data-sim-index-bar></b></i></div>
+          <div><span>构建耗时</span><strong data-sim-build>—</strong><i><b data-sim-build-bar></b></i></div>
+          <div><span>缓存命中</span><strong data-sim-cache>—</strong><i><b data-sim-cache-bar></b></i></div>
+          <div><span>质量分</span><strong data-sim-quality>—</strong><i><b data-sim-quality-bar></b></i></div>
+        </div>
+      </div>
     </section>
 
     <div class="sample-cols">
@@ -50,12 +85,12 @@
         <div class="sample-sec-title"><h2>最新发布</h2><a href="archive.html">全部归档 →</a></div>
         <form class="post-tools" data-search-form role="search"><label><span>搜索文章</span><input type="search" data-search-input placeholder="搜索标题、分类或关键词" autocomplete="off"></label><div class="filter-chips" aria-label="分类筛选"><button type="button" class="active" data-category-filter="all">全部</button><button type="button" data-category-filter="AI 模型">AI 模型</button><button type="button" data-category-filter="网络安全">网络安全</button><button type="button" data-category-filter="博客搭建">博客搭建</button><button type="button" data-category-filter="Typecho">Typecho</button></div></form>
         <div class="sample-cards">
-          <article class="sample-card" data-search-item data-category="AI 模型" data-date="2026-12-05">
+          <article class="sample-card" data-search-item data-url="posts/2026-12-05-minimax-m4-api-weights.html" data-category="AI 模型" data-date="2026-12-05">
             <a class="sample-cover" href="posts/2026-12-05-minimax-m4-api-weights.html"><img src="assets/covers/cover-typecho.svg" alt="智能芯片与电路"></a>
             <div class="sample-body">
               <h3><a href="posts/2026-12-05-minimax-m4-api-weights.html">MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上</a></h3>
               <p class="sample-excerpt">MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。</p>
-              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-05</span><span>技术留存</span></div>
+              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-05</span><span data-reading-slot>阅读时长计算中</span></div>
             </div>
           </article>
           <article class="sample-card" data-search-item data-category="网络安全" data-date="2026-12-04">
@@ -63,7 +98,7 @@
             <div class="sample-body">
               <h3><a href="posts/2026-12-04-cloudflare-post-quantum-2027.html">Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</a></h3>
               <p class="sample-excerpt">Cloudflare 将全面后量子期限从 2029 年提前到 2027 年，证书、令牌、TLS 与 SSH 的认证迁移成为下一阶段重点。</p>
-              <div class="sample-meta"><span class="sample-cat">网络安全</span><span>2026-12-04</span><span>技术留存</span></div>
+              <div class="sample-meta"><span class="sample-cat">网络安全</span><span>2026-12-04</span><span data-reading-slot>阅读时长计算中</span></div>
             </div>
           </article>
           <article class="sample-card" data-search-item data-category="AI 模型" data-date="2026-12-03">
@@ -71,7 +106,7 @@
             <div class="sample-body">
               <h3><a href="posts/2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</a></h3>
               <p class="sample-excerpt">谷歌发布 Gemini 4 Live 与 Live Translate，首次开口只要 0.39 秒，实时翻译启动缩短近一半，语音竞争开始拼边说话边思考。</p>
-              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-03</span><span>技术留存</span></div>
+              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-03</span><span data-reading-slot>阅读时长计算中</span></div>
             </div>
           </article>
           <article class="sample-card" data-search-item data-category="AI 模型" data-date="2026-12-02">
@@ -79,7 +114,7 @@
             <div class="sample-body">
               <h3><a href="posts/2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a></h3>
               <p class="sample-excerpt">亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有完成多步任务的速度与单任务成本。</p>
-              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-02</span><span>技术留存</span></div>
+              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-02</span><span data-reading-slot>阅读时长计算中</span></div>
             </div>
           </article>
           <article class="sample-card" data-search-item data-category="博客搭建" data-date="2026-12-01">

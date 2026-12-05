@@ -41,6 +41,7 @@ flowchart LR
 - 归档页支持关键词搜索与分类筛选。
 - 文章页支持阅读进度、自动目录、代码复制按钮、复制链接和外链安全属性。
 - 命令面板支持 `Ctrl/⌘ + K` 全站搜索，索引由构建脚本生成。
+- 首页与技术页包含交互式系统图、发布流水线模拟器、搜索索引实验与缓存策略实验。
 - Service Worker 预缓存核心页面，弱网时可打开已缓存内容。
 - SEO 基础：canonical、Open Graph、Twitter Card、JSON-LD、RSS、sitemap、robots、Web App Manifest。
 - `editor.html` 提供图片拖拽/粘贴预览、Markdown 轻量渲染和 GitHub Contents API 上传图片的可选流程。

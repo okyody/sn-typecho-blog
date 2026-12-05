@@ -52,6 +52,15 @@
       <article><h2>性能预算</h2><p>静态站不引入前端框架；图片使用 SVG 与懒加载，脚本只做渐进增强。没有 JavaScript 时，文章、归档和导航仍然可读。</p></article>
       <article><h2>安全边界</h2><p>外链自动补 <code>rel="noopener noreferrer"</code>；编辑页的 GitHub 令牌只在当前页面使用，不写入仓库。静态站不收集访客数据。</p></article>
     </section>
+    <section class="lab-section tech-lab" aria-label="搜索索引实验">
+      <div class="lab-copy"><p class="mono-label">index lab</p><h2>搜索索引长什么样</h2><p>输入关键词，右侧会从真实的 <code>search-index.json</code> 里匹配文章。命令面板用的就是同一份索引。</p><label class="index-query">查询 <input type="search" data-index-query placeholder="例如：后量子、Typecho、缓存" autocomplete="off"></label></div>
+      <div class="index-results" data-index-results><p>正在加载索引…</p></div>
+    </section>
+    <section class="cache-lab" aria-label="缓存策略实验">
+      <div><p class="mono-label">cache strategy</p><h2>为什么更新后偶尔先看到旧页面</h2><p>缓存能让弱网更快，但也会让新页面晚一步出现。这个站对 HTML、JS、CSS 和索引使用 network-first：优先拿新版本，失败时才回退缓存。</p></div>
+      <div class="cache-toggle" role="tablist" aria-label="缓存策略"><button type="button" class="active" data-cache-mode="network">network-first</button><button type="button" data-cache-mode="cache">cache-first</button></div>
+      <ol class="cache-steps" data-cache-steps><li>请求页面</li><li>先问网络</li><li>成功后更新缓存</li><li>失败时读缓存</li></ol>
+    </section>
     <section class="tech-flow" aria-label="发布流程">
       <h2>发布流程</h2>
       <ol>

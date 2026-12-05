@@ -217,6 +217,110 @@
     });
   }
 
+
+  document.querySelectorAll('[data-open-palette]').forEach(function (button) { button.addEventListener('click', openPalette); });
+  var sysNotes = {
+    source: '文章 HTML 保存标题、日期、分类、摘要与正文，是静态站的事实源。',
+    build: '构建脚本从 HTML 元信息生成 search-index.json、RSS 与 sitemap，避免手工同步三份数据。',
+    validate: '校验脚本检查链接、图片说明、元信息、索引结构和脚本语法，失败时给出文件位置。',
+    pages: '同一篇文章发布到 GitHub Pages 与 Typecho；一侧失败时保留已备内容，补发缺失站点。'
+  };
+  document.querySelectorAll('[data-sys-view]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var key = button.getAttribute('data-sys-view');
+      document.querySelectorAll('[data-sys-view]').forEach(function (node) { node.classList.toggle('active', node === button); });
+      document.querySelectorAll('[data-sys-node]').forEach(function (node) { node.classList.toggle('active', node.getAttribute('data-sys-node') === key || (key === 'pages' && node.getAttribute('data-sys-node') === 'typecho')); });
+      var note = document.querySelector('[data-sys-note]');
+      if (note) note.textContent = sysNotes[key] || '';
+    });
+  });
+  function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+  document.querySelectorAll('[data-simulator]').forEach(function (sim) {
+    var posts = sim.querySelector('[data-sim-posts]');
+    var image = sim.querySelector('[data-sim-image]');
+    var strict = sim.querySelector('[data-sim-strict]');
+    function updateSim() {
+      var p = Number(posts.value), img = Number(image.value), st = Number(strict.value);
+      sim.querySelector('[data-sim-posts-out]').textContent = p;
+      sim.querySelector('[data-sim-image-out]').textContent = img;
+      sim.querySelector('[data-sim-strict-out]').textContent = st;
+      var indexKb = p * 2.4 + st * 1.8;
+      var buildSec = p * 0.08 + img / 180 + st * 0.35;
+      var cacheHit = clamp(62 + st * 4 - img / 80, 20, 98);
+      var quality = clamp(70 + st * 6 - Math.max(0, img - 300) / 50, 35, 99);
+      sim.querySelector('[data-sim-index]').textContent = indexKb.toFixed(1) + ' KB';
+      sim.querySelector('[data-sim-build]').textContent = buildSec.toFixed(1) + ' s';
+      sim.querySelector('[data-sim-cache]').textContent = Math.round(cacheHit) + '%';
+      sim.querySelector('[data-sim-quality]').textContent = Math.round(quality) + ' / 100';
+      sim.querySelector('[data-sim-index-bar]').style.width = clamp(indexKb / 4, 4, 100) + '%';
+      sim.querySelector('[data-sim-build-bar]').style.width = clamp(buildSec * 4, 4, 100) + '%';
+      sim.querySelector('[data-sim-cache-bar]').style.width = cacheHit + '%';
+      sim.querySelector('[data-sim-quality-bar]').style.width = quality + '%';
+    }
+    [posts, image, strict].forEach(function (input) { input.addEventListener('input', updateSim); });
+    updateSim();
+  });
+  function loadIndexItems() {
+    if (paletteItems.length) return Promise.resolve(paletteItems);
+    return fetch(basePrefix + 'assets/search-index.json').then(function (response) { return response.json(); }).then(function (data) { paletteItems = data.items || []; return paletteItems; });
+  }
+  loadIndexItems().then(function (items) {
+    var totalMinutes = items.filter(function (item) { return item.type === 'post'; }).reduce(function (sum, item) { return sum + Number(item.readingMinutes || 0); }, 0);
+    document.querySelectorAll('[data-stat-minutes]').forEach(function (node) { node.textContent = totalMinutes || '—'; });
+    document.querySelectorAll('[data-search-item]').forEach(function (card) {
+      var link = card.querySelector('a[href*="posts/"]');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      var item = items.find(function (entry) { return href.indexOf(entry.url) >= 0; });
+      var slot = card.querySelector('[data-reading-slot]');
+      if (item && slot) slot.textContent = '约 ' + item.readingMinutes + ' 分钟';
+    });
+    var query = document.querySelector('[data-index-query]');
+    var results = document.querySelector('[data-index-results]');
+    if (query && results) {
+      var renderIndex = function () {
+        var q = query.value.trim().toLowerCase();
+        var matches = items.filter(function (item) { return !q || (item.title + ' ' + item.category + ' ' + item.excerpt + ' ' + item.keywords).toLowerCase().includes(q); }).slice(0, 5);
+        results.innerHTML = matches.length ? matches.map(function (item) { return '<a class="index-result" href="' + escapeHtml(basePrefix + item.url) + '"><strong>' + escapeHtml(item.title) + '</strong><span>' + escapeHtml(item.category + ' · ' + item.date + ' · 约 ' + item.readingMinutes + ' 分钟') + '</span></a>'; }).join('') : '<p>没有匹配结果</p>';
+      };
+      query.addEventListener('input', renderIndex);
+      renderIndex();
+    }
+    if (articleBody) {
+      var current = items.find(function (item) { return window.location.pathname.endsWith('/' + item.url); });
+      var info = document.querySelector('.article-info');
+      if (current && info && !document.querySelector('.article-meta-panel')) {
+        var panel = document.createElement('div');
+        panel.className = 'article-meta-panel';
+        var sourceCount = articleBody.querySelectorAll('a[href^="http"]').length;
+        var headingCount = articleBody.querySelectorAll('h2, h3').length;
+        panel.innerHTML = '<span>约 ' + current.readingMinutes + ' 分钟</span><span>' + escapeHtml(current.category) + '</span><span>' + headingCount + ' 个小节</span><span>' + sourceCount + ' 个外部来源</span>';
+        info.insertAdjacentElement('afterend', panel);
+      }
+    }
+  }).catch(function () {});
+  document.querySelectorAll('[data-cache-mode]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.querySelectorAll('[data-cache-mode]').forEach(function (node) { node.classList.toggle('active', node === button); });
+      var steps = document.querySelector('[data-cache-steps]');
+      if (!steps) return;
+      steps.innerHTML = button.getAttribute('data-cache-mode') === 'cache' ? '<li>请求页面</li><li>先读缓存</li><li>立即显示旧版</li><li>后台再更新</li>' : '<li>请求页面</li><li>先问网络</li><li>成功后更新缓存</li><li>失败时读缓存</li>';
+    });
+  });
+  if (articleBody && 'IntersectionObserver' in window) {
+    var tocLinks = {};
+    document.querySelectorAll('.article-toc a').forEach(function (link) { tocLinks[link.getAttribute('href').slice(1)] = link; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.article-toc a.active').forEach(function (link) { link.classList.remove('active'); });
+          if (tocLinks[entry.target.id]) tocLinks[entry.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    articleBody.querySelectorAll('h2, h3').forEach(function (heading) { observer.observe(heading); });
+  }
+
   var titleInput = document.querySelector('[data-editor-title]');
   if (!titleInput) return;
 
