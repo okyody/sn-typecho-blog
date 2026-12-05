@@ -475,3 +475,20 @@ html.dark .system-controls button.active, html.dark .cache-toggle button.active 
 .sample-card:hover { box-shadow: var(--sample-shadow); }
 @media (max-width: 900px) { .hero-lab, .lab-section { grid-template-columns: 1fr; } .cache-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .sim-outputs, .cache-steps { grid-template-columns: 1fr; } }
+
+
+/* todayai-inspired editor */
+.editor-wrap { max-width: 1120px; }
+.editor-head { background: transparent; border: 0; box-shadow: none; text-align: center; justify-items: center; padding: 42px 20px 10px; }
+.editor-head h1 { font-size: clamp(34px, 5vw, 52px); }
+.editor-head p { max-width: 680px; margin-inline: auto; }
+.editor-steps { display: flex; align-items: center; justify-content: center; gap: 0; list-style: none; padding: 0; margin: 22px 0 6px; color: var(--muted); font-weight: 800; }
+.editor-steps li { display: flex; align-items: center; gap: 8px; }
+.editor-steps li::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.editor-steps li.active { color: var(--text); }
+.editor-steps li.active::before { background: var(--ink); }
+.editor-steps li + li::after { content: ""; width: 54px; height: 1px; background: var(--line); margin: 0 12px; }
+.editor-panel input, .editor-panel textarea, .upload-card input { border-radius: 999px; padding: 12px 16px; background: #fff; }
+html.dark .editor-panel input, html.dark .editor-panel textarea, html.dark .upload-card input { background: var(--surface); }
+.editor-panel textarea { border-radius: 20px; }
+.dropzone { border-radius: 24px; background: color-mix(in srgb, var(--surface) 82%, transparent); }
