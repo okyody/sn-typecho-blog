@@ -29,7 +29,7 @@
       "date": "2026-12-05",
       "category": "AI Models",
       "excerpt": "A measured look at Today AI's cloud machine: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and what that means for an agent product.",
-      "readingMinutes": 7,
+      "readingMinutes": 10,
       "keywords": "Today AI hands-on: the cloud computer is the product AI Models A measured look at Today AI's cloud machine: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and what that means for an agent product. Today AI hands-on: the cloud computer is the product · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Today AI hands-on: the cloud computer is the product AI Models · 2026-12-05 · The One Today AI is being discussed as a proactive personal assistant: long-term memory, cross-device tasks, and a cloud computer that can operate a browser, process files, and run code. The interesting test is not the slogan. It is the machine underneath. In this hands-on check, the built-in cloud computer reported Debian 12 on kernel 5.10, 2 Intel Xeon cores, about 1.9 GB of memory, a 9.9 GB root disk with 5.5 GB available, Node v24.22.1, npm 11.19.1, and Python 3.11.2. The npm registry was reachable. Networking was outbound-only: the machine could reach the internet, but external traffi"
     },
     {
