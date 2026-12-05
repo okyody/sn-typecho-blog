@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today AI hands-on: the cloud computer is the product · The One</title>
+<meta name="description" content="A measured look at Today AI's cloud machine: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and what that means for an agent product.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-today-ai-cloud-computer-hands-on.html">
+<link rel="alternate" type="application/rss+xml" title="The One RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">The One</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>Today AI hands-on: the cloud computer is the product</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-05">2026-12-05</time> · The One</div>
+<div class="article-body"><p>Today AI is being discussed as a proactive personal assistant: long-term memory, cross-device tasks, and a cloud computer that can operate a browser, process files, and run code. The interesting test is not the slogan. It is the machine underneath. In this hands-on check, the built-in cloud computer reported Debian 12 on kernel 5.10, 2 Intel Xeon cores, about 1.9 GB of memory, a 9.9 GB root disk with 5.5 GB available, Node v24.22.1, npm 11.19.1, and Python 3.11.2. The npm registry was reachable. Networking was outbound-only: the machine could reach the internet, but external traffic could not reach it.</p>
+<h2>What the configuration says</h2>
+<p>This is a small agent sandbox, not a server. Two cores and under 2 GB of RAM are enough for scripts, document processing, browser automation, API calls, and light builds. They are not enough for heavy local model inference, large monorepo builds, or careless Node dependency trees. The disk tells the same story: 5.5 GB free is workable for tasks, but it punishes caches, datasets, and repeated package installs.</p>
+<p>The software versions are modern where it matters. Node 24 and npm 11 make JavaScript tooling current. Python 3.11 is a sane baseline. Debian 12 is stable, while kernel 5.10 is a reminder that the visible OS and the host kernel are not the same thing in a virtualized product.</p>
+<h2>Outbound-only is a design choice</h2>
+<p>The network shape is the most revealing detail. Outbound-only access fits an assistant that fetches pages, calls APIs, installs packages, and pushes results back through the product. It does not fit public hosting, webhooks, inbound SSH, or long-lived services that strangers must reach. That is safer and simpler for a consumer agent, but it also defines the ceiling: Today can act on the internet more easily than the internet can act on Today.</p>
+<h2>Where it should work well</h2>
+<p>The sweet spot is task execution with receipts: research, file conversion, spreadsheet cleanup, small code changes, test runs, and scheduled follow-ups. For those jobs, persistence and tool access matter more than raw power. A small machine that is always available can beat a powerful laptop that is asleep.</p>
+<h2>Where it will hurt</h2>
+<p>Memory is the first wall. Browser automation plus a dev server plus a build can exceed 1.9 GB quickly. Disk is the second wall. The third is inbound connectivity: anything that needs a public URL, a callback, or direct remote access needs a tunnel, a relay, or a different machine.</p>
+<h2>Verdict</h2>
+<p>Today AI's cloud computer looks deliberately modest. That is not necessarily a weakness. For a personal agent, the product is continuity: memory, permissions, tools, and a machine that can keep working. The measured configuration is enough for that promise, as long as users understand it is an outbound task runner, not a tiny public server.</p></div>
+</main>
+<footer><hr><p>The One — notes on software, systems, and tools.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
