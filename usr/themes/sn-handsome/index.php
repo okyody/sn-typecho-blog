@@ -1,8 +1,8 @@
 <?php
 /**
- * TheOne Lab 是一款交互式技术博客主题：用系统图、模拟器、阅读进度与结构化元信息呈现技术内容。
+ * 唯一实验室 是一款交互式技术博客主题：用系统图、模拟器、阅读进度与结构化元信息呈现技术内容。
  *
- * @package TheOne Lab
+ * @package 唯一实验室
  * @author Sn
  * @version 1.0.0
  * @link https://github.com/okyody/sn-typecho-blog
@@ -15,7 +15,7 @@ $this->need('header.php');
 <main class="layout">
     <section class="content">
         <section class="hero card lab-hero">
-            <p class="eyebrow">TheOne Lab</p>
+            <p class="eyebrow">唯一实验室</p>
             <h1><?php echo htmlspecialchars($this->options->heroTitle ?: '把技术写成可观察的系统', ENT_QUOTES, 'UTF-8'); ?></h1>
             <p><?php echo htmlspecialchars($this->options->heroSubtitle ?: '文章之外，页面本身也展示搜索、缓存、校验与发布链路。', ENT_QUOTES, 'UTF-8'); ?></p>
             <form class="search" method="post" action="<?php $this->options->siteUrl(); ?>" role="search">

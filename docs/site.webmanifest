@@ -1,6 +1,6 @@
 {
-  "name": "TheOne 的blog",
-  "short_name": "TheOne",
+  "name": "唯一的博客",
+  "short_name": "唯一",
   "description": "个人博客，技术留存，分享",
   "start_url": ".",
   "display": "standalone",

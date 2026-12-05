@@ -1,4 +1,4 @@
-const CACHE = 'theone-blog-v3';
+const CACHE = 'weiyi-blog-v4';
 const CORE = ['./', 'index.html', 'archive.html', 'tech.html', 'about.html', 'assets/style.css', 'assets/app.js', 'assets/search-index.json', 'assets/favicon.svg', 'feed.xml', 'sitemap.xml'];
 
 self.addEventListener('install', (event) => {

@@ -1,10 +1,10 @@
-# TheOne 的blog · Sn Typecho Blog
+# 唯一的博客 · Sn Typecho Blog
 
 一个面向个人技术写作的双形态博客项目：既包含可安装到 Typecho 的原创主题 `sn-handsome`，也包含可直接部署到 GitHub Pages 的静态站 `docs/`。项目强调可维护性、可验证发布和清爽阅读体验，而不是把动态博客硬塞进静态托管。
 
 - GitHub Pages：https://okyody.github.io/sn-typecho-blog/
 - Typecho 站点：https://musesn.dpdns.org/
-- 主题目录：`usr/themes/sn-handsome/`（TheOne Lab，目录名兼容保留）
+- 主题目录：`usr/themes/sn-handsome/`（唯一实验室，目录名兼容保留）
 - 静态站目录：`docs/`
 - 构建索引：`python3 tools/build_site_index.py`
 - 本地校验：`python3 tools/validate_site.py`
@@ -15,7 +15,7 @@ GitHub Pages 只能托管 HTML、CSS、JavaScript 等静态文件，不能运行
 
 | 形态 | 适合场景 | 能力边界 |
 | --- | --- | --- |
-| TheOne Lab Typecho 主题 | 需要后台发文、评论、分类标签和动态管理 | 需要 PHP + 数据库主机 |
+| 唯一实验室 Typecho 主题 | 需要后台发文、评论、分类标签和动态管理 | 需要 PHP + 数据库主机 |
 | GitHub Pages 静态站 | 免费托管、稳定阅读、公开归档 | 静态页面，发布靠文件更新 |
 | 双站同步 | 同一篇文章同时出现在静态站和 Typecho 站 | 需要发布流程保证两边内容一致 |
 
@@ -46,7 +46,7 @@ flowchart LR
 - SEO 基础：canonical、Open Graph、Twitter Card、JSON-LD、RSS、sitemap、robots、Web App Manifest。
 - `editor.html` 提供图片拖拽/粘贴预览、Markdown 轻量渲染和 GitHub Contents API 上传图片的可选流程。
 
-### TheOne Lab Typecho 主题 `sn-handsome`
+### 唯一实验室 Typecho 主题 `sn-handsome`
 
 - 卡片式首页、侧边栏作者卡、分类/标签/归档模块。
 - 文章头图、摘要字段、阅读时长估算、夜间模式和回到顶部。
@@ -74,7 +74,7 @@ node --check usr/themes/sn-handsome/assets/app.js
 
 构建脚本会从文章 HTML 生成搜索索引、RSS 与 sitemap。校验脚本会检查 HTML 结构、内部链接、图片 alt、页面 title/description、RSS/sitemap、搜索索引、Service Worker 与 JavaScript 语法，并输出可读的失败位置。
 
-### 安装 TheOne Lab Typecho 主题
+### 安装 唯一实验室 Typecho 主题
 
 1. 在支持 PHP 的环境安装 Typecho。
 2. 把 `usr/themes/sn-handsome` 复制到 Typecho 的 `usr/themes/` 目录。
@@ -92,14 +92,14 @@ node --check usr/themes/sn-handsome/assets/app.js
 
 - 新文章放在 `docs/posts/YYYY-MM-DD-<slug>.html`。
 - 首页「最新发布」最多保留 6 张卡片；归档页保留完整入口。
-- 文章页标题格式为 `文章标题 · TheOne 的blog`。
+- 文章页标题格式为 `文章标题 · 唯一的博客`。
 - 站点公告保持：`个人博客，技术留存，分享。`
 - 发布前运行校验脚本，避免坏链接、缺失图片说明或元信息遗漏。
 
 ## 路线图
 
 - 继续扩展构建期生成能力，减少手工维护。
-- 为 TheOne Lab Typecho 主题增加更细的字体、代码块和表格样式。
+- 为 唯一实验室 Typecho 主题增加更细的字体、代码块和表格样式。
 - 增加无障碍检查：键盘焦点、对比度和减少动画偏好。
 - 增加图片尺寸与性能预算，避免封面资源失控。
 
