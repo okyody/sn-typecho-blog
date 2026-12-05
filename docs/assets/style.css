@@ -492,3 +492,30 @@ html.dark .system-controls button.active, html.dark .cache-toggle button.active 
 html.dark .editor-panel input, html.dark .editor-panel textarea, html.dark .upload-card input { background: var(--surface); }
 .editor-panel textarea { border-radius: 20px; }
 .dropzone { border-radius: 24px; background: color-mix(in srgb, var(--surface) 82%, transparent); }
+
+
+/* ciechanow-style essay system */
+.essay-home .sample-wrap, .sample-wrap { max-width: 860px; }
+.essay-home .sample-header { background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(14px); }
+.essay-home .hero-lab { grid-template-columns: 1fr; gap: 26px; padding-top: 54px; }
+.essay-home .hero-copy-block { max-width: 720px; }
+.essay-home .hero-lab h1 { font-size: clamp(42px, 7vw, 68px); line-height: 1.05; }
+.essay-home .sample-sub { font-size: 19px; line-height: 1.75; }
+.essay-home .sample-cols { display: block; }
+.essay-home .sample-side { display: none; }
+.essay-home .sample-cards { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+.essay-home .sample-card { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 22px 0; }
+.essay-home .sample-card:hover { box-shadow: none; transform: none; }
+.essay-home .sample-cover { height: 128px; border-radius: 14px; }
+.essay-home .sample-body { padding: 0; }
+.essay-home .sample-body h3 { font-family: Georgia, "Songti SC", "STSong", serif; font-size: 24px; line-height: 1.35; }
+.essay-home .post-tools { border-radius: 999px; box-shadow: none; }
+.essay-home .tech-strip { border-radius: 0; border-left: 0; border-right: 0; background: transparent; box-shadow: none; padding: 30px 0; }
+.article-card { max-width: 760px; margin-inline: auto; box-shadow: none; border-radius: 0; border-left: 0; border-right: 0; }
+.article-card h1 { font-family: Georgia, "Songti SC", "STSong", serif; font-size: clamp(34px, 5vw, 48px); line-height: 1.18; }
+.article-body { font-size: 18px; line-height: 1.9; }
+.article-body h2 { font-family: Georgia, "Songti SC", "STSong", serif; font-size: 28px; margin-top: 2.2em; }
+.article-toc { border-radius: 0; border-left: 3px solid var(--teal); border-top: 0; border-right: 0; border-bottom: 0; background: transparent; }
+.tech-hero, .arch-panel, .tech-deep article, .tech-flow, .cache-lab, .lab-section { box-shadow: none; }
+.tech-hero h1, .lab-copy h2, .cache-lab h2 { font-family: Georgia, "Songti SC", "STSong", serif; }
+@media (max-width: 700px) { .essay-home .sample-card { grid-template-columns: 1fr; } .essay-home .sample-cover { height: 170px; } }

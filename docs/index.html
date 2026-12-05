@@ -21,7 +21,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "TheOne 的blog", "url": "https://okyody.github.io/sn-typecho-blog/", "description": "个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。"}</script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="sample-home">
+<body class="sample-home essay-home">
   <header class="sample-header">
     <div class="sample-wrap sample-nav">
       <a class="sample-brand" href="index.html"><span class="sample-dot"></span>TheOne 的blog</a>
@@ -41,10 +41,10 @@
       <div class="hero-copy-block">
         <p class="mono-label">interactive technical notes</p>
         <h1>TheOne 的blog</h1>
-        <p class="sample-sub">个人博客，技术留存，分享。这里不只放文章，也把发布系统本身做成可观察、可操作、可校验的技术对象。</p>
+        <p class="sample-sub">个人博客，技术留存，分享。这里把技术文章写成可观察、可操作、可校验的交互式说明。</p>
         <div class="hero-actions"><a class="btn btn-primary" href="tech.html">进入技术架构</a><button class="btn btn-ghost" type="button" data-open-palette>全站搜索 ⌘K</button></div>
-        <div class="sample-tags"><span>AI 模型</span><span>网络安全</span><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>双站发布</span></div>
-        <div class="hero-metrics" aria-label="站点概览"><div><strong data-stat-posts>6</strong><span>篇文章</span></div><div><strong data-stat-minutes>—</strong><span>总阅读分钟</span></div><div><strong>2</strong><span>个发布站</span></div><div><strong>100%</strong><span>链接校验</span></div></div>
+        <div class="sample-tags"><span>AI 模型</span><span>网络安全</span><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>交互式说明</span></div>
+        <div class="hero-metrics" aria-label="站点概览"><div><strong data-stat-posts>6</strong><span>篇文章</span></div><div><strong data-stat-minutes>—</strong><span>总阅读分钟</span></div><div><strong>1</strong><span>套静态系统</span></div><div><strong>100%</strong><span>链接校验</span></div></div>
       </div>
       <figure class="system-figure" aria-label="博客发布系统图">
         <figcaption><span>fig. 01</span><strong>发布系统不是黑箱</strong></figcaption>
@@ -82,7 +82,7 @@
 
     <div class="sample-cols">
       <main>
-        <div class="sample-sec-title"><h2>最新发布</h2><a href="archive.html">全部归档 →</a></div>
+        <div class="sample-sec-title"><h2>文章</h2><a href="archive.html">全部归档 →</a></div>
         <form class="post-tools" data-search-form role="search"><label><span>搜索文章</span><input type="search" data-search-input placeholder="搜索标题、分类或关键词" autocomplete="off"></label><div class="filter-chips" aria-label="分类筛选"><button type="button" class="active" data-category-filter="all">全部</button><button type="button" data-category-filter="AI 模型">AI 模型</button><button type="button" data-category-filter="网络安全">网络安全</button><button type="button" data-category-filter="博客搭建">博客搭建</button><button type="button" data-category-filter="Typecho">Typecho</button></div></form>
         <div class="sample-cards">
           <article class="sample-card" data-search-item data-url="posts/2026-12-05-minimax-m4-api-weights.html" data-category="AI 模型" data-date="2026-12-05">
@@ -136,38 +136,14 @@
         </div>
 
         <section class="tech-strip" aria-label="技术架构">
-          <div><p class="eyebrow">Engineering</p><h2>不是只把页面挂上去</h2><p>静态站、Typecho 主题、RSS、sitemap 与自动校验一起维护；文章发布后双站验证，缺哪站补哪站。</p></div>
-          <div class="tech-strip-grid"><span>GitHub Pages</span><span>Typecho</span><span>原生 JS</span><span>SEO / RSS</span><span>CI 校验</span><span>双站同步</span></div>
+          <div><p class="eyebrow">Engineering</p><h2>不是只把页面挂上去</h2><p>静态站、RSS、sitemap 与自动校验一起维护；页面本身就是技术说明的一部分。</p></div>
+          <div class="tech-strip-grid"><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>SEO / RSS</span><span>质量门禁</span><span>交互图</span></div>
           <div class="capability-grid"><a href="tech.html"><strong>命令面板</strong><span>Ctrl/⌘ + K 全站搜索</span></a><a href="tech.html"><strong>离线缓存</strong><span>Service Worker 弱网可读</span></a><a href="feed.xml"><strong>RSS 订阅</strong><span>构建脚本同步生成</span></a><a href="tech.html"><strong>质量门禁</strong><span>链接与索引自动校验</span></a></div>
           <a class="btn btn-ghost" href="tech.html">看技术架构</a>
         </section>
 
-        <div class="sample-sec-title"><h2>视觉素材库</h2><a href="editor.html">素材入口 →</a></div>
-        <div class="sample-cards">
-          <article class="sample-card"><a class="sample-cover" href="editor.html"><img src="assets/covers/gallery-couple.svg" alt="花下背影"></a><div class="sample-body"><h3>花下背影</h3><p class="sample-excerpt">封面与素材统一懒加载，作为文章视觉层的一部分。</p><div class="sample-meta"><span>图片留存</span></div></div></article>
-          <article class="sample-card"><a class="sample-cover" href="editor.html"><img src="assets/covers/gallery-train.svg" alt="列车窗边"></a><div class="sample-body"><h3>列车窗边</h3><p class="sample-excerpt">封面与素材统一懒加载，作为文章视觉层的一部分。</p><div class="sample-meta"><span>图片留存</span></div></div></article>
-          <article class="sample-card"><a class="sample-cover" href="editor.html"><img src="assets/covers/gallery-flowers.svg" alt="花与背影"></a><div class="sample-body"><h3>花与背影</h3><p class="sample-excerpt">封面与素材统一懒加载，作为文章视觉层的一部分。</p><div class="sample-meta"><span>图片留存</span></div></div></article>
-          <article class="sample-card"><a class="sample-cover" href="editor.html"><img src="assets/covers/gallery-pink.svg" alt="粉色人物插画"></a><div class="sample-body"><h3>粉色人物</h3><p class="sample-excerpt">封面与素材统一懒加载，作为文章视觉层的一部分。</p><div class="sample-meta"><span>图片留存</span></div></div></article>
-          <article class="sample-card"><a class="sample-cover" href="editor.html"><img src="assets/covers/gallery-rocket.svg" alt="航天主题插画"></a><div class="sample-body"><h3>航天主题</h3><p class="sample-excerpt">封面与素材统一懒加载，作为文章视觉层的一部分。</p><div class="sample-meta"><span>图片留存</span></div></div></article>
-          <article class="sample-card"><a class="sample-cover" href="editor.html"><img src="assets/covers/gallery-qing.svg" alt="青字挂饰"></a><div class="sample-body"><h3>青字挂饰</h3><p class="sample-excerpt">封面与素材统一懒加载，作为文章视觉层的一部分。</p><div class="sample-meta"><span>图片留存</span></div></div></article>
-        </div>
       </main>
 
-      <aside class="sample-side">
-        <section class="sample-panel">
-          <h4>作者与系统</h4>
-          <div class="sample-about-mini"><div class="sample-avatar">T</div><div><div class="sample-name">TheOne</div><div class="sample-desc">个人博客，技术留存，分享 · 双站发布</div></div></div>
-          <a class="sample-publish" href="editor.html">发布文章</a>
-        </section>
-        <section class="sample-panel">
-          <h4>索引与订阅</h4>
-          <div class="sample-tagcloud"><a href="tech.html">技术架构</a><a href="assets/search-index.json">搜索索引</a><a href="feed.xml">RSS</a><a href="sitemap.xml">Sitemap</a><a href="archive.html">归档</a><a href="editor.html">发布工具</a></div>
-        </section>
-        <section class="sample-panel">
-          <h4>站点公告</h4>
-          <div class="sample-notice"><p>个人博客，技术留存，分享。</p></div>
-        </section>
-      </aside>
     </div>
   </div>
 
