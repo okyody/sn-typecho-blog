@@ -84,7 +84,7 @@ def page_entry(url: str, kind: str, label: str) -> dict:
 
 
 def main() -> int:
-    posts = [post_entry(path) for path in sorted((DOCS / "posts").glob("*.html"))]
+    posts = [post_entry(path) for path in sorted((DOCS / "posts").glob("*.html")) if "http-equiv=\"refresh\"" not in path.read_text(encoding="utf-8")]
     posts.sort(key=lambda item: item["date"], reverse=True)
     pages = [page_entry(url, kind, label) for url, kind, label in PAGES]
     index = {"generatedFrom": "tools/build_site_index.py", "site": SITE, "items": posts + pages}
