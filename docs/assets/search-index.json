@@ -3,114 +3,74 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
-      "title": "MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上",
+      "title": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first",
       "url": "posts/2026-12-05-minimax-m4-api-weights.html",
       "type": "post",
       "date": "2026-12-05",
-      "category": "AI 模型",
-      "excerpt": "MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。",
-      "readingMinutes": 4,
-      "keywords": "MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上 AI 模型 MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。 摘要 MiniMax 在 12 月 3 日至 4 日发布了新一代旗舰模型 M4。按官方说法，它是一个原生多模态的混合专家模型，总参数 2.74 万亿、每个词元激活约 660 亿参数，上下文窗口 100 万词元；目前通过 API、M Plan 订阅和 MiniMax Code 提供服务，API 价格为每百万输入词元 0.80 美元、每百万输出词元 3.10 美元、缓存输入 0.05 美元。最值得注意的是，权重还没有公开下载：MiniMax 表示要等内部与第三方安全评估完成后才继续开源，希望在未来几周内完成。所以 M4 现在是一个“能调用、还不能自己部署”的旗舰模型。 背景 把模型做大并不难，难的是在算力受限的条件下把大模型训出来、再便宜地跑起来。MiniMax 在官方文章里把这件事说得很直白：算力持续紧张时，训练超大模型会更难；而且强化学习和评测会吃掉总研发算力的三到四成，推理效率和训练效率同样重要。这也是 M4 把“算力约束下扩智能”写进标题的原因。 从发布节奏看，M4 不是孤立事件。12 月第一周已经连续出现多款新模型：面向软件工程的开源权重模型、实时语音模型，以及这次的超大参数多模态模型。竞争点正在从“参数多大”转向“每单位算力能换来多少可用能力”，以及“能不能在不同芯片上都跑得动”。 关键变化 架构上，M4 的 68 层注意力全部采用新的稀疏注意力机制 MSA2，并配有 MFlashKV 系统。MiniMax 称，MSA2 让每个词元的 KV 缓存需求降为上一代的四分之一，预填充与解码吞吐分别提升约 4.48 倍和 8 倍；MFlashKV 则把大部分 KV 缓存卸载到固态硬盘，只把热点块和索引留在高带宽内存里，以减少对高带宽内存容量的依赖。这些数字是 MiniMax 自报的工程结果，尚待独立复现。 芯片适配是另一条主线。MiniMax 表示，M4 能在华为昇腾 95"
+      "category": "AI Models",
+      "excerpt": "MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review.",
+      "readingMinutes": 3,
+      "keywords": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review. MiniMax M4: a 2.74-trillion-parameter model reaches the API first · The Only Blog The Only Blog · Archive · About · RSS MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models · 2026-12-05 · The One MiniMax has released M4, a multimodal model described as having 2.74 trillion parameters and a context window of about one million tokens. The first release path is an API. Open weights are expected later, after safety evaluation. Why it matters The order matters. API-first releases let a lab measure real workloads, cost, latency, and failure modes before weights spread everywhere. For users, the practical question is not only model size. It is whether long context stays reliable, whether tool use is stable, and whether the price per completed task is low enough to use every"
     },
     {
-      "title": "Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时",
+      "title": "Cloudflare moves its post-quantum deadline to 2027",
       "url": "posts/2026-12-04-cloudflare-post-quantum-2027.html",
       "type": "post",
       "date": "2026-12-04",
-      "category": "网络安全",
-      "excerpt": "Cloudflare 将全面后量子期限从 2029 年提前到 2027 年，证书、令牌、TLS 与 SSH 的认证迁移成为下一阶段重点。",
-      "readingMinutes": 5,
-      "keywords": "Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时 网络安全 Cloudflare 将全面后量子期限从 2029 年提前到 2027 年，证书、令牌、TLS 与 SSH 的认证迁移成为下一阶段重点。 摘要 Cloudflare 在 12 月 3 日宣布，把全面转向后量子密码的期限从 2029 年提前到 2027 年。变化来得很快：12 月 2 日，美国国家安全局、网络安全和基础设施安全局与国家网络总监办公室发布联合声明，称前沿 AI 模型在数学问题上的新进展已经影响到部分现行密码系统的安全性；同日，多家大型科技公司也发表联合声明，支持尽快迁移到美国国家标准与技术研究院的后量子密码标准。Cloudflare 随即把自家时间表提前两年，并把重点从已经广泛部署的后量子加密，扩展到证书、令牌、TLS、SSH 等认证环节。 背景 后量子密码原本主要是为未来量子计算机做准备。网站和应用今天使用的 RSA、椭圆曲线等经典密码，依赖的是经典计算机难以在合理时间内求解的数学问题；一旦足够强的量子计算机出现，攻击者可能回头解密今天被记录下来的流量。因此，安全行业常说的“先收集、后解密”风险，决定了加密迁移不能等到威胁真正落地才开始。 这次加速的直接背景，是 AI 辅助数学研究带来的不确定性。美国政府联合声明说，最新一代前沿模型已经能解决一些过去未解的复杂数学问题，相关公司披露的发现会影响部分现行密码的安全性；但同一声明也明确表示，当前评估认为这些进展尚未构成迫在眉睫的大规模威胁。也就是说，公开信息支持的是“加快迁移”，而不是“现有加密已经被普遍攻破”。具体发现尚未公开，实际风险仍待观察。 关键变化 Cloudflare 的新时间表很具体：到 2026 年底，内部证书颁发机构等关键系统组件要支持后量子密码；2027 年第一季度，准备签发后量子 Merkle Tree Certificates；2027 年第二季度，内部和面向客户的接口要支持后量子 JWT 令牌，以及同时具备后量子加密与认证的 TLS、SSH；到 2027 年内，所有产品和内部基础设施全面后量子化，并要求关键供应商也使用后量子"
+      "category": "Security",
+      "excerpt": "Cloudflare moved its full post-quantum target from 2029 to 2027. Certificates, tokens, TLS, and SSH authentication are now the hard part.",
+      "readingMinutes": 2,
+      "keywords": "Cloudflare moves its post-quantum deadline to 2027 Security Cloudflare moved its full post-quantum target from 2029 to 2027. Certificates, tokens, TLS, and SSH authentication are now the hard part. Cloudflare moves its post-quantum deadline to 2027 · The Only Blog The Only Blog · Archive · About · RSS Cloudflare moves its post-quantum deadline to 2027 Security · 2026-12-04 · The One Cloudflare has moved its full post-quantum deadline from 2029 to 2027. The change is a signal that cryptographic migration is leaving the research phase and entering operations. The hard part Key exchange is only one piece. Certificates, tokens, TLS handshakes, SSH authentication, embedded clients, and long-lived signatures all have to move without breaking the internet's long tail. What to watch Watch browser and server support, certificate sizes, handshake latency, and failure rates in real networks. Post-quantum migration will be won by boring compatibility work. The Only Blog. Notes on software, syste"
     },
     {
-      "title": "Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考",
+      "title": "Gemini 4 Live: voice systems start competing on uninterrupted thinking",
       "url": "posts/2026-12-03-gemini-4-live-realtime-voice.html",
       "type": "post",
       "date": "2026-12-03",
-      "category": "AI 模型",
-      "excerpt": "谷歌发布 Gemini 4 Live 与 Live Translate，首次开口只要 0.39 秒，实时翻译启动缩短近一半。",
-      "readingMinutes": 4,
-      "keywords": "Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考 AI 模型 谷歌发布 Gemini 4 Live 与 Live Translate，首次开口只要 0.39 秒，实时翻译启动缩短近一半。 摘要 谷歌在 12 月 2 日发布 Gemini 4 Live 与 Gemini 4 Live Translate 两款实时音频模型。前者把首次开口的等待时间压到 0.39 秒，官方称比上一代 Gemini 3.8 Live 快三倍以上；后者面向 70 多种语言的实时语音翻译，把翻译启动等待从三秒以上缩短到两秒以内。比起单纯刷新延迟数字，这次更新更值得看的是：模型试图在快速回应和多步思考之间不再二选一，而是边说话、边在后台调用工具完成任务。 背景 语音助手长期卡在一个尴尬的取舍里。反应快的模型往往处理不了复杂请求，需要查订单、核对政策或协调预订时容易出错；推理强的模型又会让用户在沉默里等待，或者只能用重复的填充语拖时间。对话一旦断掉节奏，用户对“自然”的感受就会迅速消失。实时翻译也有类似问题：启动太慢，听者就会跟不上说话人的节奏；启动太快但译错语序，同样会破坏理解。 因此，实时语音的竞争正在从“能不能说话”转向“能不能像人一样边听、边想、边回应”。这也是 Gemini 4 Live 把可调思考等级、并行工具调用和主动视频放在一起发布的原因：它想服务的不是一句问答，而是一段持续进行的对话。 关键变化 速度是官方最先强调的指标。谷歌称，Gemini 4 Live 的初始延迟为 0.39 秒，上一代为一秒以上；开发者还可以调整思考等级，简单轮次快速回应，难题则提高思考强度。在高思考模式下，其 Tau Voice v2 得分为 79.6%，高于 Gemini 3.8 Live 的 65.1%。当请求需要多步工具调用时，模型会先即时回应用户，同时在后台并行完成工作，尽量不让对话冷场。需要说明的是，这些基准来自官方披露的评测口径，真实场景中的完成率仍待观察。 交互方式也变宽了。新模型加入实时视觉回应、定制语音复制和面向开发者的主动视频能力：它可以分析实时摄像头或屏幕画面，在场景变化时主"
+      "category": "AI Models",
+      "excerpt": "Google's Gemini 4 Live emphasizes fast first response and lower-latency translation. The contest is shifting from speech quality to thinking while speaking.",
+      "readingMinutes": 2,
+      "keywords": "Gemini 4 Live: voice systems start competing on uninterrupted thinking AI Models Google's Gemini 4 Live emphasizes fast first response and lower-latency translation. The contest is shifting from speech quality to thinking while speaking. Gemini 4 Live: voice systems start competing on uninterrupted thinking · The Only Blog The Only Blog · Archive · About · RSS Gemini 4 Live: voice systems start competing on uninterrupted thinking AI Models · 2026-12-03 · The One Google's Gemini 4 Live focuses on realtime voice: fast first response, live translation, and conversation that does not freeze while the model thinks. Why latency is not enough A voice system can answer quickly and still feel bad. Interruptions, turn-taking, background noise, and recovery from mistakes decide whether people trust it. The important metric is not only time to first token. It is whether the system can keep a conversation coherent under real conditions. What to watch Watch interruption handling, multilingual switching, and whether the system can use to"
     },
     {
-      "title": "Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本",
+      "title": "Amazon Ergo: open weights compete on speed and cost",
       "url": "posts/2026-12-02-amazon-ergo-open-weights.html",
       "type": "post",
       "date": "2026-12-02",
-      "category": "AI 模型",
-      "excerpt": "亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有速度与单任务成本。",
-      "readingMinutes": 4,
-      "keywords": "Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本 AI 模型 亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有速度与单任务成本。 摘要 亚马逊在 12 月 1 日的 AWS re:Invent 期间推出 Amazon Ergo，一款面向软件工程与智能体工作流的开源权重模型。官方把卖点放在三件事上：能自主完成长链条多步任务、在 Amazon Bedrock 上的推理速度超过每秒 400 个输出 token、价格为每百万输入 token 1 美元和每百万输出 token 3 美元。相比只比拼榜单分数，这次发布更像是在提醒市场：智能体时代真正稀缺的，可能不只是模型上限，还有完成一项任务所需的时间与总成本。 背景 过去一段时间，企业采用大模型时经常在两条路线之间摇摆：闭源模型能力强、接入方便，但成本与数据控制权受制于服务商；开源权重模型可以自部署、微调和审查部署环境，却要自己承担算力、运维和安全责任。智能体应用又放大了这一矛盾，因为一次任务往往不是单轮问答，而是规划、查资料、调用工具、检查结果并反复修正。步骤越多，速度、价格和稳定性就越会直接决定它能不能进入日常工作流。 Ergo 正是冲着这个场景来的。亚马逊称它为“智能体推理模型”，举例包括把设计文档变成可运行功能、把想法做成交互演示、按政策核查文件等。也就是说，它的竞争对象不只是聊天模型，而是能被放进开发、分析与业务流程里连续干活的执行型模型。 关键变化 架构上，Ergo 是混合专家（MoE）Transformer，总参数 1.1 万亿，但每个 token 只激活约 550 亿参数。据 The Register 报道，它支持 100 万 token 上下文和最高 12.8 万 token 输出。MoE 的意义在于用较大的总容量换取更可控的单次推理成本，不过 1.1 万亿总参数也意味着自部署门槛并不低，“权重开放”不等于普通个人电脑就能轻松运行。 速度与价格是官方强调的重点。亚马逊表示，Ergo 在由 Trainium3 提供服务的 Bedrock 上可超过"
+      "category": "AI Models",
+      "excerpt": "Amazon's Ergo targets software engineering and agent workflows. The pitch is not only capability, but speed and cost per completed multi-step task.",
+      "readingMinutes": 2,
+      "keywords": "Amazon Ergo: open weights compete on speed and cost AI Models Amazon's Ergo targets software engineering and agent workflows. The pitch is not only capability, but speed and cost per completed multi-step task. Amazon Ergo: open weights compete on speed and cost · The Only Blog The Only Blog · Archive · About · RSS Amazon Ergo: open weights compete on speed and cost AI Models · 2026-12-02 · The One Amazon's Ergo is an open-weight model aimed at software engineering and agent workflows. The interesting claim is economic: faster completion of multi-step tasks at lower cost. Why cost per task matters Agent systems do not fail only because a model is weak. They fail because loops are slow, retries are expensive, and tool calls multiply. A model that finishes reliably with fewer tokens can beat a stronger model that is too slow to use. What to watch Watch task-completion benchmarks, tool-use reliability, and total cost per successful run rather than price per token alone. The Only Blog. Notes on softw"
     },
     {
-      "title": "Sn Handsome 主题安装说明",
-      "url": "posts/theme-install.html",
-      "type": "post",
-      "date": "2026-12-01",
-      "category": "Typecho",
-      "excerpt": "把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。",
-      "readingMinutes": 1,
-      "keywords": "Sn Handsome 主题安装说明 Typecho 把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。 把仓库中的 usr/themes/sn-handsome 目录复制到 Typecho 站点的 usr/themes 目录下，然后在 Typecho 后台启用主题。 主题提供首页卡片、侧边栏、分类、标签、归档、评论区和夜间模式。写文章时可以填写文章头图和摘要。"
-    },
-    {
-      "title": "Typecho 与 GitHub Pages 如何配合",
-      "url": "posts/typecho-github-pages.html",
-      "type": "post",
-      "date": "2026-12-01",
-      "category": "博客搭建",
-      "excerpt": "Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。",
-      "readingMinutes": 1,
-      "keywords": "Typecho 与 GitHub Pages 如何配合 博客搭建 Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。 Typecho 是一个 PHP 博客系统，适合在支持 PHP 和数据库的主机上运行。它提供后台、文章管理、评论和主题系统。 GitHub Pages 是静态站点托管服务，适合发布 HTML、CSS、JavaScript 和图片。它不能运行 PHP，也不能直接运行 Typecho 后台。 因此，本仓库采用双轨结构：Typecho 主题放在 usr/themes/sn-handsome ，GitHub Pages 静态站放在 docs 。前者用于真正的 Typecho 写作，后者用于免费静态展示或静态导出。"
-    },
-    {
-      "title": "唯一的博客 · 个人博客，技术留存，分享",
+      "title": "The Only Blog",
       "url": "",
       "type": "page",
       "date": "2026-12-05",
-      "category": "首页",
-      "excerpt": "个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。",
+      "category": "Home",
+      "excerpt": "Notes on software, systems, and tools.",
       "readingMinutes": 1,
-      "keywords": "唯一的博客 · 个人博客，技术留存，分享 首页 个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。 唯一的博客 · 个人博客，技术留存，分享 唯一的博客 首页 归档 关于 夜间 唯一的博客 个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。 搜索文章 AI 模型 网络安全 静态生成 搜索索引 离线缓存 交互式说明 文章 全部归档 → 搜索文章 全部 AI 模型 网络安全 博客搭建 Typecho MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上 MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。 AI 模型 2026-12-05 阅读时长计算中 Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时 Cloudflare 将全面后量子期限从 2029 年提前到 2027 年，证书、令牌、TLS 与 SSH 的认证迁移成为下一阶段重点。 网络安全 2026-12-04 阅读时长计算中 Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考 谷歌发布 Gemini 4 Live 与 Live Translate，首次开口只要 0.39 秒，实时翻译启动缩短近一半，语音竞争开始拼边说话边思考。 AI 模型 2026-12-03 阅读时长计算中 Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本 亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有完成多步任务的速度与单任务成本。 AI 模型 2026-12-02 阅读时长计算中 Typecho 与 GitHub Pages 如何配合 Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。 博客搭建 2026-12-01 静态托管 Sn Handsome 主题安装说明 把"
+      "keywords": "The Only Blog Home Notes on software, systems, and tools. The Only Blog The Only Blog · Archive · About · RSS The Only Blog Notes on software, systems, and tools. Posts 2026-12-05 · MiniMax M4: a 2.74-trillion-parameter model reaches the API first 2026-12-04 · Cloudflare moves its post-quantum deadline to 2027 2026-12-03 · Gemini 4 Live: voice systems start competing on uninterrupted thinking 2026-12-02 · Amazon Ergo: open weights compete on speed and cost The Only Blog. Notes on software, systems, and tools."
     },
     {
-      "title": "归档",
+      "title": "Archive",
       "url": "archive.html",
       "type": "page",
       "date": "2026-12-05",
-      "category": "归档",
-      "excerpt": "唯一的博客 文章归档，支持按关键词与分类查找。",
+      "category": "Archive",
+      "excerpt": "All posts on The Only Blog.",
       "readingMinutes": 1,
-      "keywords": "归档 归档 唯一的博客 文章归档，支持按关键词与分类查找。 归档 · 唯一的博客 唯一的博客 首页 归档 关于 夜间 归档 搜索归档 全部 AI 模型 网络安全 博客搭建 Typecho 图片 2026-12-05 MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上 AI 模型 · 多模态 2026-12-04 Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时 网络安全 · 后量子密码 2026-12-03 Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考 AI 模型 · 实时语音 2026-12-02 Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本 AI 模型 · 开源权重 2026-12-01 Typecho 与 GitHub Pages 如何配合 博客搭建 · GitHub Pages 2026-12-01 Sn Handsome 主题安装说明 Typecho · 主题 2026-12-01 文章图片即时传输：拖拽、粘贴、预览、上传 图片 · 发布 © 2026 唯一的博客 · 个人博客，技术留存，分享 · 回到顶部 ↑ ↑"
+      "keywords": "Archive Archive All posts on The Only Blog. Archive · The Only Blog The Only Blog · Archive · About · RSS Archive 2026-12-05 · MiniMax M4: a 2.74-trillion-parameter model reaches the API first 2026-12-04 · Cloudflare moves its post-quantum deadline to 2027 2026-12-03 · Gemini 4 Live: voice systems start competing on uninterrupted thinking 2026-12-02 · Amazon Ergo: open weights compete on speed and cost The Only Blog. Notes on software, systems, and tools."
     },
     {
-      "title": "技术架构",
-      "url": "tech.html",
-      "type": "page",
-      "date": "2026-12-05",
-      "category": "技术",
-      "excerpt": "唯一的博客 的双站架构、发布流程与质量校验。",
-      "readingMinutes": 1,
-      "keywords": "技术架构 技术 唯一的博客 的双站架构、发布流程与质量校验。 技术架构 · 唯一的博客 唯一的博客 首页 归档 关于 夜间 Architecture 双站发布，边界清楚 这个博客同时维护 GitHub Pages 静态站与 EC2 上的 Typecho 站。静态站负责稳定阅读和公开归档，Typecho 负责后台写作与动态管理；发布前用本地校验拦住坏链接、缺失元信息和脚本错误。 查看归档 查看仓库 01 静态阅读层 HTML、CSS 与原生 JavaScript 组成低依赖阅读层，支持夜间模式、命令面板搜索、阅读进度、自动目录、代码复制和离线缓存。 02 动态写作层 Typecho 主题提供后台发文、分类标签、评论与文章字段，适合长期维护个人博客。 03 质量门禁 构建脚本生成搜索索引、RSS 与 sitemap；校验脚本检查链接、图片说明、元信息、索引结构与 JavaScript 语法。 04 内容同步 每日技术文章同时发布到 Pages 与 Typecho；一侧失败时保留已备文章，补发缺失站点而不是重写内容。 交互架构图 点一个节点，看它在发布链路里负责什么。 内容源 构建索引 质量门禁 静态阅读 Typecho 动态层 内容源 文章 HTML 是静态站的事实源：标题、日期、分类、摘要和正文都在页面里，构建脚本从这些元信息生成搜索索引、RSS 与 sitemap。 搜索索引 命令面板使用 assets/search-index.json ，索引包含标题、分类、摘要、阅读时长和正文关键词。按 Ctrl + K 可打开，支持方向键与回车跳转。 离线缓存 sw.js 预缓存核心页面与样式脚本，并对同源 GET 请求使用 stale-while-revalidate：先给缓存，再后台更新，弱网时也能打开已读页面。 性能预算 静态站不引入前端框架；图片使用 SVG 与懒加载，脚本只做渐进增强。没有 JavaScript 时，文章、归档和导航仍"
-    },
-    {
-      "title": "关于",
+      "title": "About",
       "url": "about.html",
       "type": "page",
       "date": "2026-12-05",
-      "category": "关于",
-      "excerpt": "关于 唯一的博客：个人博客，技术留存，分享。",
+      "category": "About",
+      "excerpt": "About The Only Blog.",
       "readingMinutes": 1,
-      "keywords": "关于 关于 关于 唯一的博客：个人博客，技术留存，分享。 关于 · 唯一的博客 唯一的博客 首页 归档 关于 夜间 这是什么站 一个个人博客，用来留存折腾过的工具、部署过程和日常想法。个人博客，技术留存，分享。 这里同时放了一套可安装到 Typecho 的主题和一个 GitHub Pages 静态站：想用 Typecho 后台发文，就部署到支持 PHP 的主机；只想免费托管静态页面，可以直接使用静态站。 主要栏目 博客搭建 ：Typecho、GitHub Pages 与静态托管的配合方式。 主题留存 ：Sn Handsome 主题的安装、设置和文章头图。 图片发布 ：拖拽、粘贴图片并即时预览的编辑页。 图片留存 ：把喜欢的画面留在博客里，慢慢更新。 技术架构 ：双站发布、RSS/sitemap、自动校验与阅读体验优化。 联系与声明 本站为个人技术留存博客，内容以原创记录为主，欢迎交流。 站点数据 6 篇文章 6 个标签 2 个发布站 2026 建站年份 站点公告 个人博客，技术留存，分享。 © 2026 唯一的博客 · 个人博客，技术留存，分享 · 回到顶部 ↑ ↑"
-    },
-    {
-      "title": "发布文章",
-      "url": "editor.html",
-      "type": "tool",
-      "date": "2026-12-05",
-      "category": "发布工具",
-      "excerpt": "支持拖拽、粘贴图片并即时预览的静态博客编辑器",
-      "readingMinutes": 1,
-      "keywords": "发布文章 发布工具 支持拖拽、粘贴图片并即时预览的静态博客编辑器 发布文章 · 唯一的博客 唯一的博客 前端发布 首页 归档 发布 关于 返回首页 夜间 Frontend Editor 发布文章 把图片拖进来、粘贴进来，封面和正文会即时预览。需要把图片传到 GitHub 时，在右侧填入只限本仓库 Contents 写入的细粒度令牌。 写作 预览 发布 复制 HTML 导出文章 标题 分类 标签 摘要 在这里写一句摘要，首页卡片会立刻同步显示。 拖拽图片到这里，或点击选择 也可以在页面任意位置粘贴截图。图片会先在本机即时预览。 正文 ## 开始写作 把图片拖进来后，正文会自动插入图片标记，右侧预览会立刻更新。 你也可以继续在这里写 Markdown 风格的标题、段落和列表。 即时预览 本地预览 博客搭建 新的文章标题 在这里写一句摘要，首页卡片会立刻同步显示。 传图片到 GitHub GitHub Pages 本身不能接收上传。这里通过 GitHub Contents API 把图片写入仓库，令牌只在当前页面使用，不会发送给我。 Owner Repo Branch 目录 细粒度令牌 上传未传图片 尚未上传。 © 唯一的博客 · 图片先本地即时预览，上传后使用 GitHub Raw 地址 ↑"
+      "keywords": "About About About The Only Blog. About · The Only Blog The Only Blog · Archive · About · RSS About This is a personal blog about software, systems, and tools. It is a static site: plain HTML, one small stylesheet, RSS, and a sitemap. Contact: GitHub okyody . The Only Blog. Notes on software, systems, and tools."
     }
   ]
 }

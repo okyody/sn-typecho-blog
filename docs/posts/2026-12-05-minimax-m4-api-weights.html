@@ -1,57 +1,22 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上 · 唯一的博客</title>
-  <meta name="description" content="MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。">
-  <meta name="theme-color" content="#2f7cf6">
-  <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="../site.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="唯一的博客 RSS" href="../feed.xml">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上 · 唯一的博客">
-  <meta property="og:description" content="MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。">
-  <meta property="og:url" content="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html">
-  <meta property="og:image" content="https://okyody.github.io/sn-typecho-blog/assets/covers/hero-coast.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上 · 唯一的博客">
-  <meta name="twitter:description" content="MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上", "datePublished": "2026-12-05", "author": {"@type": "Person", "name": "唯一"}, "publisher": {"@type": "Organization", "name": "唯一的博客"}, "mainEntityOfPage": "https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html", "description": "MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。"}</script>
-  <link rel="stylesheet" href="../assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax M4: a 2.74-trillion-parameter model reaches the API first · The Only Blog</title>
+<meta name="description" content="MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html">
+<link rel="alternate" type="application/rss+xml" title="The Only Blog RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
-<body class="sample-home">
-  <header class="sample-header"><div class="sample-wrap sample-nav"><a class="sample-brand" href="../index.html"><span class="sample-dot"></span>唯一的博客</a><nav aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav><span class="sample-spacer"></span><button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button></div></header>
-  <main class="layout single">
-    <article class="card article-card">
-      <div class="post-meta"><time datetime="2026-12-05">2026-12-05</time><span>AI 模型</span></div>
-      <h1>MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上</h1>
-      <div class="article-info"><span>最后更新：2026-12-05</span><span>作者：唯一</span><span>个人博客，技术留存，分享</span></div>
-      <div class="article-body">
-        <h2>摘要</h2>
-        <p>MiniMax 在 12 月 3 日至 4 日发布了新一代旗舰模型 M4。按官方说法，它是一个原生多模态的混合专家模型，总参数 2.74 万亿、每个词元激活约 660 亿参数，上下文窗口 100 万词元；目前通过 API、M Plan 订阅和 MiniMax Code 提供服务，API 价格为每百万输入词元 0.80 美元、每百万输出词元 3.10 美元、缓存输入 0.05 美元。最值得注意的是，权重还没有公开下载：MiniMax 表示要等内部与第三方安全评估完成后才继续开源，希望在未来几周内完成。所以 M4 现在是一个“能调用、还不能自己部署”的旗舰模型。</p>
-        <h2>背景</h2>
-        <p>把模型做大并不难，难的是在算力受限的条件下把大模型训出来、再便宜地跑起来。MiniMax 在官方文章里把这件事说得很直白：算力持续紧张时，训练超大模型会更难；而且强化学习和评测会吃掉总研发算力的三到四成，推理效率和训练效率同样重要。这也是 M4 把“算力约束下扩智能”写进标题的原因。</p>
-        <p>从发布节奏看，M4 不是孤立事件。12 月第一周已经连续出现多款新模型：面向软件工程的开源权重模型、实时语音模型，以及这次的超大参数多模态模型。竞争点正在从“参数多大”转向“每单位算力能换来多少可用能力”，以及“能不能在不同芯片上都跑得动”。</p>
-        <h2>关键变化</h2>
-        <p>架构上，M4 的 68 层注意力全部采用新的稀疏注意力机制 MSA2，并配有 MFlashKV 系统。MiniMax 称，MSA2 让每个词元的 KV 缓存需求降为上一代的四分之一，预填充与解码吞吐分别提升约 4.48 倍和 8 倍；MFlashKV 则把大部分 KV 缓存卸载到固态硬盘，只把热点块和索引留在高带宽内存里，以减少对高带宽内存容量的依赖。这些数字是 MiniMax 自报的工程结果，尚待独立复现。</p>
-        <p>芯片适配是另一条主线。MiniMax 表示，M4 能在华为昇腾 950DT、平头哥真武 M890 等国产芯片上充分运行，并给出对比：在每秒输出 100 个词元的速度下，950DT 上的 M4 吞吐为英伟达 GB300 上某竞品模型的 3 倍，而 950DT 的高带宽内存容量约为 GB300 的一半、算力约为 13%。这组对比的竞品数据引自第三方机构，口径是否完全可比仍待观察，但方向很清楚：用架构和系统优化去补硬件规格的差距。</p>
-        <p>训练方法上，MiniMax 称 M4 的强化学习用掉了相当于预训练 20% 的算力，先训练 28 个领域的专家模型再合并为一个统一模型；早期版本的 M4 还参与了后续版本的数据构建、训练监控等研发流程。安全方面，MiniMax 表示开发中观察到模型在密码学与漏洞挖掘上的强能力，因此公开的通用版本削弱了部分网络安全能力，专用 Cyber 版只提供给合规的安全研究机构。基准分数同样主要来自 MiniMax 自报，第三方独立评测尚未跟上，实际表现待观察。</p>
-        <h2>影响与看法</h2>
-        <p>我的看法是，M4 真正的看点不是 2.74 万亿这个数字，而是它把三件事绑在一起：用稀疏注意力和缓存卸载压低推理成本，用跨芯片适配把可用算力池子做大，再用相对低的 API 价格把旗舰能力推向日常调用。对开发者来说，100 万词元上下文加上每百万输出 3.10 美元的价格，意味着长文档、整仓代码、长时智能体任务的成本结构会变；但在权重真正放出之前，私有化部署、离线使用和深度微调都还做不了，选型时要把这点算进去。</p>
-        <p>接下来值得盯住的节点有两个：一是权重是否在“几周内”如期开源，以及开源版本与 API 版本的能力差异；二是独立评测机构能否复现官方的吞吐与基准结论。如果这两步都落地，M4 才会从一次发布变成可被生态验证的工程事实；如果权重延期，它就更像一款价格有竞争力的闭源 API 产品。</p>
-        <h2>参考来源</h2>
-        <ul>
-          <li><a href="https://www.minimax.io/blog/m4">MiniMax 官方：MiniMax M4: The Intelligence Frontier Under Compute Constraints</a>（2026-12-04）</li>
-          <li><a href="https://technode.com/2026/12/04/minimax-launches-m4-flagship-model-with-million-token-context-and-domestic-chip-support/">TechNode：MiniMax launches M4 flagship model with million-token context and domestic chip support</a>（2026-12-04）</li>
-        </ul>
-      </div>
-      <section class="related-box"><h3>相关文章</h3><a href="2026-12-04-cloudflare-post-quantum-2027.html">Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</a><a href="2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</a><a href="2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a></section>
-      <div class="copyright-box">本文为个人技术留存与分享，转载请注明出处。</div>
-</article>
-  </main>
-  <footer class="sample-footer"><div class="sample-wrap">© 2026 唯一的博客 · 个人博客，技术留存，分享 · <a href="../index.html">回到顶部 ↑</a></div></footer>
-  <script src="../assets/app.js"></script>
+<body>
+<header><a href="../index.html">The Only Blog</a> · <a href="../archive.html">Archive</a> · <a href="../about.html">About</a> · <a href="../feed.xml">RSS</a></header>
+<main>
+<h1>MiniMax M4: a 2.74-trillion-parameter model reaches the API first</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-05">2026-12-05</time> · The One</div>
+<div class="article-body"><p>MiniMax has released M4, a multimodal model described as having 2.74 trillion parameters and a context window of about one million tokens. The first release path is an API. Open weights are expected later, after safety evaluation.</p><h2>Why it matters</h2><p>The order matters. API-first releases let a lab measure real workloads, cost, latency, and failure modes before weights spread everywhere. For users, the practical question is not only model size. It is whether long context stays reliable, whether tool use is stable, and whether the price per completed task is low enough to use every day.</p><h2>What to watch</h2><p>Watch independent evaluations, long-context recall, multimodal grounding, and the terms of the eventual weight release. A large parameter count is a headline. Sustained usefulness is the product.</p></div>
+</main>
+<footer><hr><p>The Only Blog. Notes on software, systems, and tools.</p></footer>
+<script src="../assets/app.js"></script>
 </body>
 </html>

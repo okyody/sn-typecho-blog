@@ -18,11 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SITE = "https://okyody.github.io/sn-typecho-blog"
 PAGES = [
-    ("index.html", "page", "首页"),
-    ("archive.html", "page", "归档"),
-    ("tech.html", "page", "技术"),
-    ("about.html", "page", "关于"),
-    ("editor.html", "tool", "发布工具"),
+    ("index.html", "page", "Home"),
+    ("archive.html", "page", "Archive"),
+    ("about.html", "page", "About"),
 ]
 
 
@@ -46,7 +44,7 @@ def meta_description(source: str) -> str:
 def post_entry(path: Path) -> dict:
     source = path.read_text(encoding="utf-8")
     title = first(r"<h1[^>]*>(.*?)</h1>", source) or first(r"<title[^>]*>(.*?)</title>", source)
-    title = title.replace(" · 唯一的博客", "").strip()
+    title = title.replace(" · The Only Blog", "").strip()
     date_match = re.search(r'<time[^>]+datetime="(\d{4}-\d{2}-\d{2})"', source)
     date = date_match.group(1) if date_match else path.name[:10]
     category = first(r'<div class="post-meta">.*?<span>(.*?)</span>', source, "技术")
@@ -71,7 +69,7 @@ def post_entry(path: Path) -> dict:
 def page_entry(url: str, kind: str, label: str) -> dict:
     path = DOCS / url
     source = path.read_text(encoding="utf-8")
-    title = first(r"<title[^>]*>(.*?)</title>", source).replace(" · 唯一的博客", "") or label
+    title = first(r"<title[^>]*>(.*?)</title>", source).replace(" · The Only Blog", "") or label
     excerpt = meta_description(source)
     return {
         "title": title,
@@ -107,10 +105,10 @@ def main() -> int:
         f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>唯一的博客</title>
+    <title>The Only Blog</title>
     <link>{SITE}/</link>
-    <description>个人博客，技术留存，分享</description>
-    <language>zh-CN</language>
+    <description>Notes on software, systems, and tools</description>
+    <language>en</language>
 {items}
   </channel>
 </rss>

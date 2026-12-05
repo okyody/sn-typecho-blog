@@ -1,113 +1,28 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>唯一的博客 · 个人博客，技术留存，分享</title>
-    <meta name="description" content="个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。">
-  <meta name="theme-color" content="#2f7cf6">
-  <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="唯一的博客 RSS" href="feed.xml">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="唯一的博客 · 个人博客，技术留存，分享">
-  <meta property="og:description" content="个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。">
-  <meta property="og:url" content="https://okyody.github.io/sn-typecho-blog/">
-  <meta property="og:image" content="https://okyody.github.io/sn-typecho-blog/assets/covers/hero-coast.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="唯一的博客 · 个人博客，技术留存，分享">
-  <meta name="twitter:description" content="个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "唯一的博客", "url": "https://okyody.github.io/sn-typecho-blog/", "description": "个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。"}</script>
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Only Blog</title>
+<meta name="description" content="Notes on software, systems, and tools.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/">
+<link rel="alternate" type="application/rss+xml" title="The Only Blog RSS" href="feed.xml">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="sample-home essay-home">
-  <header class="sample-header">
-    <div class="sample-wrap sample-nav">
-      <a class="sample-brand" href="index.html"><span class="sample-dot"></span>唯一的博客</a>
-      <nav aria-label="主导航">
-        <a class="on" href="index.html">首页</a>
-        <a href="archive.html">归档</a>
-        <a href="about.html">关于</a>
-      </nav>
-      <span class="sample-spacer"></span>
-      <button class="sample-theme-btn" type="button" data-theme-toggle aria-label="切换夜间模式">夜间</button>
-    </div>
-  </header>
-
-  <div class="sample-wrap">
-    <section class="sample-hero hero-lab">
-      <div class="hero-copy-block">
-        <h1>唯一的博客</h1>
-        <p class="sample-sub">个人博客，技术留存，分享。记录 AI、开发工具、部署过程与日常想法。</p>
-        <div class="hero-actions"><button class="btn btn-ghost" type="button" data-open-palette>搜索文章</button></div>
-        <div class="sample-tags"><span>AI 模型</span><span>网络安全</span><span>静态生成</span><span>搜索索引</span><span>离线缓存</span><span>交互式说明</span></div>
-      </div>
-    </section>
-
-    <div class="sample-cols">
-      <main>
-        <div class="sample-sec-title"><h2>文章</h2><a href="archive.html">全部归档 →</a></div>
-        <form class="post-tools" data-search-form role="search"><label><span>搜索文章</span><input type="search" data-search-input placeholder="搜索标题、分类或关键词" autocomplete="off"></label><div class="filter-chips" aria-label="分类筛选"><button type="button" class="active" data-category-filter="all">全部</button><button type="button" data-category-filter="AI 模型">AI 模型</button><button type="button" data-category-filter="网络安全">网络安全</button><button type="button" data-category-filter="博客搭建">博客搭建</button><button type="button" data-category-filter="Typecho">Typecho</button></div></form>
-        <div class="sample-cards">
-          <article class="sample-card" data-search-item data-url="posts/2026-12-05-minimax-m4-api-weights.html" data-category="AI 模型" data-date="2026-12-05">
-            <a class="sample-cover" href="posts/2026-12-05-minimax-m4-api-weights.html"><img src="assets/covers/cover-typecho.svg" alt="智能芯片与电路"></a>
-            <div class="sample-body">
-              <h3><a href="posts/2026-12-05-minimax-m4-api-weights.html">MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上</a></h3>
-              <p class="sample-excerpt">MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。</p>
-              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-05</span><span data-reading-slot>阅读时长计算中</span></div>
-            </div>
-          </article>
-          <article class="sample-card" data-search-item data-category="网络安全" data-date="2026-12-04">
-            <a class="sample-cover" href="posts/2026-12-04-cloudflare-post-quantum-2027.html"><img src="assets/covers/cover-image.svg" alt="太空主题插画"></a>
-            <div class="sample-body">
-              <h3><a href="posts/2026-12-04-cloudflare-post-quantum-2027.html">Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</a></h3>
-              <p class="sample-excerpt">Cloudflare 将全面后量子期限从 2029 年提前到 2027 年，证书、令牌、TLS 与 SSH 的认证迁移成为下一阶段重点。</p>
-              <div class="sample-meta"><span class="sample-cat">网络安全</span><span>2026-12-04</span><span data-reading-slot>阅读时长计算中</span></div>
-            </div>
-          </article>
-          <article class="sample-card" data-search-item data-category="AI 模型" data-date="2026-12-03">
-            <a class="sample-cover" href="posts/2026-12-03-gemini-4-live-realtime-voice.html"><img src="assets/covers/cover-theme.svg" alt="虚拟现实主题插画"></a>
-            <div class="sample-body">
-              <h3><a href="posts/2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</a></h3>
-              <p class="sample-excerpt">谷歌发布 Gemini 4 Live 与 Live Translate，首次开口只要 0.39 秒，实时翻译启动缩短近一半，语音竞争开始拼边说话边思考。</p>
-              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-03</span><span data-reading-slot>阅读时长计算中</span></div>
-            </div>
-          </article>
-          <article class="sample-card" data-search-item data-category="AI 模型" data-date="2026-12-02">
-            <a class="sample-cover" href="posts/2026-12-02-amazon-ergo-open-weights.html"><img src="assets/covers/cover-typecho.svg" alt="智能芯片与电路"></a>
-            <div class="sample-body">
-              <h3><a href="posts/2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</a></h3>
-              <p class="sample-excerpt">亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有完成多步任务的速度与单任务成本。</p>
-              <div class="sample-meta"><span class="sample-cat">AI 模型</span><span>2026-12-02</span><span data-reading-slot>阅读时长计算中</span></div>
-            </div>
-          </article>
-          <article class="sample-card" data-search-item data-category="博客搭建" data-date="2026-12-01">
-            <a class="sample-cover" href="posts/typecho-github-pages.html"><img src="assets/covers/cover-typecho.svg" alt="智能芯片与电路"></a>
-            <div class="sample-body">
-              <h3><a href="posts/typecho-github-pages.html">Typecho 与 GitHub Pages 如何配合</a></h3>
-              <p class="sample-excerpt">Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</p>
-              <div class="sample-meta"><span class="sample-cat">博客搭建</span><span>2026-12-01</span><span>静态托管</span></div>
-            </div>
-          </article>
-          <article class="sample-card" data-search-item data-category="Typecho" data-date="2026-12-01">
-            <a class="sample-cover" href="posts/theme-install.html"><img src="assets/covers/cover-theme.svg" alt="虚拟现实主题插画"></a>
-            <div class="sample-body">
-              <h3><a href="posts/theme-install.html">Sn Handsome 主题安装说明</a></h3>
-              <p class="sample-excerpt">把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</p>
-              <div class="sample-meta"><span class="sample-cat">Typecho</span><span>2026-12-01</span><span>主题安装</span></div>
-            </div>
-          </article>
-        </div>
-
-
-      </main>
-
-    </div>
-  </div>
-
-  <footer class="sample-footer"><div class="sample-wrap">© 2026 唯一的博客 · 个人博客，技术留存，分享 · <a href="index.html">回到顶部 ↑</a></div></footer>
-  <button class="back-top" type="button" data-back-top aria-label="回到顶部">↑</button>
-  <script src="assets/app.js"></script>
+<body>
+<header><a href="index.html">The Only Blog</a> · <a href="archive.html">Archive</a> · <a href="about.html">About</a> · <a href="feed.xml">RSS</a></header>
+<main>
+<h1>The Only Blog</h1>
+<p>Notes on software, systems, and tools.</p>
+<h2>Posts</h2>
+<ul>
+<li>2026-12-05 · <a href="posts/2026-12-05-minimax-m4-api-weights.html">MiniMax M4: a 2.74-trillion-parameter model reaches the API first</a></li>
+<li>2026-12-04 · <a href="posts/2026-12-04-cloudflare-post-quantum-2027.html">Cloudflare moves its post-quantum deadline to 2027</a></li>
+<li>2026-12-03 · <a href="posts/2026-12-03-gemini-4-live-realtime-voice.html">Gemini 4 Live: voice systems start competing on uninterrupted thinking</a></li>
+<li>2026-12-02 · <a href="posts/2026-12-02-amazon-ergo-open-weights.html">Amazon Ergo: open weights compete on speed and cost</a></li>
+</ul>
+</main>
+<footer><hr><p>The Only Blog. Notes on software, systems, and tools.</p></footer>
+<script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,57 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>唯一的博客</title>
+    <title>The Only Blog</title>
     <link>https://okyody.github.io/sn-typecho-blog/</link>
-    <description>个人博客，技术留存，分享</description>
-    <language>zh-CN</language>
+    <description>Notes on software, systems, and tools</description>
+    <language>en</language>
     <item>
-      <title>MiniMax M4 发布：2.74 万亿参数先上 API，权重还在安全评估路上</title>
+      <title>MiniMax M4: a 2.74-trillion-parameter model reaches the API first</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-minimax-m4-api-weights.html</guid>
       <pubDate>2026-12-05T09:00:00+08:00</pubDate>
-      <category>AI 模型</category>
-      <description>MiniMax 发布 2.74 万亿参数多模态模型 M4，100 万词元上下文先上 API，权重待安全评估后开源。</description>
+      <category>AI Models</category>
+      <description>MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review.</description>
     </item>
     <item>
-      <title>Cloudflare 把全面后量子期限提前到 2027：加密迁移开始倒计时</title>
+      <title>Cloudflare moves its post-quantum deadline to 2027</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-04-cloudflare-post-quantum-2027.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-04-cloudflare-post-quantum-2027.html</guid>
       <pubDate>2026-12-04T09:00:00+08:00</pubDate>
-      <category>网络安全</category>
-      <description>Cloudflare 将全面后量子期限从 2029 年提前到 2027 年，证书、令牌、TLS 与 SSH 的认证迁移成为下一阶段重点。</description>
+      <category>Security</category>
+      <description>Cloudflare moved its full post-quantum target from 2029 to 2027. Certificates, tokens, TLS, and SSH authentication are now the hard part.</description>
     </item>
     <item>
-      <title>Gemini 4 Live 发布：0.39 秒开口，实时语音开始拼不打断思考</title>
+      <title>Gemini 4 Live: voice systems start competing on uninterrupted thinking</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-03-gemini-4-live-realtime-voice.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-03-gemini-4-live-realtime-voice.html</guid>
       <pubDate>2026-12-03T09:00:00+08:00</pubDate>
-      <category>AI 模型</category>
-      <description>谷歌发布 Gemini 4 Live 与 Live Translate，首次开口只要 0.39 秒，实时翻译启动缩短近一半。</description>
+      <category>AI Models</category>
+      <description>Google&#x27;s Gemini 4 Live emphasizes fast first response and lower-latency translation. The contest is shifting from speech quality to thinking while speaking.</description>
     </item>
     <item>
-      <title>Amazon Ergo 发布：开源权重模型把竞争拉回速度与成本</title>
+      <title>Amazon Ergo: open weights compete on speed and cost</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-02-amazon-ergo-open-weights.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-02-amazon-ergo-open-weights.html</guid>
       <pubDate>2026-12-02T09:00:00+08:00</pubDate>
-      <category>AI 模型</category>
-      <description>亚马逊推出面向软件工程与智能体工作流的开源权重模型 Ergo，卖点不只是能力，还有速度与单任务成本。</description>
-    </item>
-    <item>
-      <title>Sn Handsome 主题安装说明</title>
-      <link>https://okyody.github.io/sn-typecho-blog/posts/theme-install.html</link>
-      <guid>https://okyody.github.io/sn-typecho-blog/posts/theme-install.html</guid>
-      <pubDate>2026-12-01T09:00:00+08:00</pubDate>
-      <category>Typecho</category>
-      <description>把主题目录复制到 Typecho 的 usr/themes 后启用，即可获得卡片式首页、侧边栏、夜间模式和文章头图。</description>
-    </item>
-    <item>
-      <title>Typecho 与 GitHub Pages 如何配合</title>
-      <link>https://okyody.github.io/sn-typecho-blog/posts/typecho-github-pages.html</link>
-      <guid>https://okyody.github.io/sn-typecho-blog/posts/typecho-github-pages.html</guid>
-      <pubDate>2026-12-01T09:00:00+08:00</pubDate>
-      <category>博客搭建</category>
-      <description>Typecho 负责动态写作和后台管理，GitHub Pages 负责静态托管。把两者边界分清，博客就能既好写又好部署。</description>
+      <category>AI Models</category>
+      <description>Amazon&#x27;s Ergo targets software engineering and agent workflows. The pitch is not only capability, but speed and cost per completed multi-step task.</description>
     </item>
   </channel>
 </rss>
