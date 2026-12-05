@@ -1,14 +1,21 @@
-body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55}
-a{color:#000}
-.topband{background:#000;color:#fff;padding:18px 0 14px}
-.topband .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-.topband a{color:#fff;text-decoration:none}
-main{max-width:760px;margin:28px auto;padding:0 16px}
+body{margin:0;background:#202020;color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+a{color:#f2f2f2;text-decoration:none}
+a:hover{text-decoration:underline}
+.topband,main,footer{max-width:780px;margin:0 auto;background:#111}
+.topband{padding:10px 0 0}
+.topband .wrap{display:flex;justify-content:space-between;align-items:flex-start;padding:0 28px 8px 54px}
+.brand{font-size:54px;line-height:1;font-weight:700;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00c853,#00b0ff,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topband nav{text-align:right;font-size:13px;font-weight:700;line-height:1.35}
+.topband nav a{display:block;color:#fff}
+.ribbon{margin:4px 0 0 28px;padding:7px 18px;text-align:right;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00c853,#00b0ff,#7c4dff)}
+main{padding:22px 54px 30px;border-right:26px solid;border-image:repeating-linear-gradient(45deg,#ff004c 0 8px,#ff8a00 8px 16px,#ffee00 16px 24px,#00c853 24px 32px,#00b0ff 32px 40px,#7c4dff 40px 48px) 1;box-sizing:border-box}
 h1{font-size:28px;line-height:1.25}
-h2{font-size:20px;margin-top:28px}
-li{margin:8px 0}
-.post-meta{margin-bottom:20px}
-footer{max-width:760px;margin:40px auto;padding:0 16px}
-pre{overflow:auto;border:1px solid #000;padding:12px}
+h2{font-size:24px;margin:26px 0 10px}
+.row{display:flex;gap:18px;margin:5px 0}
+.date{flex:0 0 92px;color:#bbb;font-size:13px;padding-top:2px}
+.post-meta{margin-bottom:20px;color:#ddd}
+footer{padding:0 54px 30px;border-right:26px solid;border-image:repeating-linear-gradient(45deg,#ff004c 0 8px,#ff8a00 8px 16px,#ffee00 16px 24px,#00c853 24px 32px,#00b0ff 32px 40px,#7c4dff 40px 48px) 1;box-sizing:border-box}
+pre{overflow:auto;border:1px solid #555;padding:12px}
 code{font-family:Consolas,Menlo,monospace}
-.reading-progress{position:fixed;top:0;left:0;height:2px;background:#000;width:0}
+.reading-progress{position:fixed;top:0;left:0;height:2px;background:#fff;width:0}
+@media(max-width:640px){.brand{font-size:38px}.topband .wrap{padding-left:20px}main,footer{padding-left:20px;padding-right:20px}.row{gap:10px}.date{flex-basis:76px}}
