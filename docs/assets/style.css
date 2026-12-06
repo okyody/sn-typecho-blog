@@ -1,22 +1,40 @@
-body{margin:0;background:#202020;color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
-a{color:#f2f2f2;text-decoration:none}
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap');
+
+/* The One — warm cream theme, borrowed from the AI 实战对戏训练营 Space.
+   Palette: page #f7f3ec, surface #fffdf8, surface-2 #efe8db,
+   text #221e17, dim #7d7466, border #e0d7c6, accent #e85d26,
+   error #d64545 / #fbecec, ok #2f9e6e / #e9f6ef. No gradients. */
+body{margin:0;background:#f7f3ec;color:#221e17;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
+h1,h2,h3,.brand{font-family:Archivo,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:800}
+a{color:#e85d26;text-decoration:none}
 a:hover{text-decoration:underline}
-.topband,main,footer{max-width:780px;margin:0 auto;background:#111}
-.topband{padding:10px 0 0}
+.topband,main,footer{max-width:780px;margin:0 auto;background:#fffdf8}
+.topband{padding:10px 0 0;border-bottom:1px solid #e0d7c6}
 .topband .wrap{display:flex;justify-content:space-between;align-items:flex-start;padding:0 28px 8px 54px}
-.brand{font-size:54px;line-height:1;font-weight:700;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00c853,#00b0ff,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-size:54px;line-height:1;font-weight:900;color:#221e17}
 .topband nav{text-align:right;font-size:13px;font-weight:700;line-height:1.35}
-.topband nav a{display:block;color:#fff}
-.ribbon{margin:4px 0 0 28px;padding:7px 18px;text-align:right;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00c853,#00b0ff,#7c4dff)}
+.topband nav a{display:block;color:#221e17}
+.ribbon{margin:4px 0 0 28px;padding:7px 18px;text-align:right;font-size:14px;font-weight:700;color:#fff;background:#e85d26}
+.ribbon a{color:#fff}
 main{padding:22px 54px 30px;box-sizing:border-box}
+main p a{text-decoration:underline;text-underline-offset:2px}
 h1{font-size:28px;line-height:1.25}
 h2{font-size:24px;margin:26px 0 10px}
+h2 a{color:#221e17}
+h2 a:hover{color:#e85d26}
 .row{display:flex;gap:18px;margin:5px 0}
-.date{flex:0 0 92px;color:#bbb;font-size:13px;padding-top:2px}
-.post-meta{margin-bottom:20px;color:#ddd}
-footer{padding:0 54px 30px;box-sizing:border-box}
-pre{overflow:auto;border:1px solid #555;padding:12px}
+.row a{color:#221e17}
+.row a:hover{color:#e85d26}
+.date{flex:0 0 92px;color:#7d7466;font-size:13px;padding-top:2px}
+.post-meta{margin-bottom:20px;color:#7d7466}
+footer{padding:0 54px 30px;box-sizing:border-box;color:#7d7466}
+footer hr{border:none;border-top:1px solid #e0d7c6}
+pre{overflow:auto;border:1px solid #e0d7c6;background:#efe8db;padding:12px;border-radius:12px}
 code{font-family:Consolas,Menlo,monospace}
-.reading-progress{position:fixed;top:0;left:0;height:2px;background:#fff;width:0}
+p code{background:#efe8db;padding:1px 5px;border-radius:6px}
+.reading-progress{position:fixed;top:0;left:0;height:2px;background:#e85d26;width:0}
 @media(max-width:640px){.brand{font-size:38px}.topband .wrap{padding-left:20px}main,footer{padding-left:20px;padding-right:20px}.row{gap:10px}.date{flex-basis:76px}}
-.pagination{margin-top:22px;font-size:14px}.pagination a{margin-right:10px}.pagination .current{font-weight:700}
+.pagination{margin-top:22px;font-size:14px}
+.pagination a{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:12px;background:#efe8db;color:#221e17;font-weight:700}
+.pagination a:hover{background:#e85d26;color:#fff;text-decoration:none}
+.pagination .current{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:12px;background:#e85d26;color:#fff;font-weight:700}
