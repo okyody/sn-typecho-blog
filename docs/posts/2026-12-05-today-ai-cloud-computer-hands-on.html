@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Today AI hands-on: the cloud computer is the product · The One</title>
+<title>Today AI hands-on: the cloud computer is the product · 0xPoet</title>
 <meta name="description" content="A gentle hands-on look at Today AI's cloud computer: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and the kinds of tasks it seems suited for.">
 <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-today-ai-cloud-computer-hands-on.html">
-<link rel="alternate" type="application/rss+xml" title="The One RSS" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="topband"><div class="wrap"><a class="brand" href="../index.html">The One</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
 <main>
 <h1>Today AI hands-on: the cloud computer is the product</h1>
-<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-05">2026-12-05</time> · The One</div>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-05">2026-12-05</time> · 0xPoet</div>
 <div class="article-body"><p>Today AI has been getting a lot of attention as a more proactive kind of personal assistant, with long-term memory, cross-device help, and a small cloud computer that can work with a browser, files, and code. I was curious what that cloud computer feels like in practice, so this note simply records what I could observe. In this hands-on check, it reported Debian 12 on kernel 5.10, 2 Intel Xeon cores, about 1.9 GB of memory, a 9.9 GB root disk with 5.5 GB available, Node v24.22.1, npm 11.19.1, and Python 3.11.2. The npm registry was reachable. Networking appeared to be outbound-only: the machine could reach the internet, while outside traffic could not reach it directly.</p>
 <h2>What the configuration suggests</h2>
 <p>It feels closer to a helpful task space than a general-purpose server, which may be exactly the intention. Two cores and a little under 2 GB of memory can comfortably cover many everyday jobs: small scripts, document processing, browser-assisted research, API calls, and light builds. Heavier local model work or very large projects would probably be happier elsewhere. The available disk space is similar: enough for focused tasks, with a little care around caches, datasets, and repeated package installs.</p>
@@ -31,7 +31,7 @@
 <h2>A gentle takeaway</h2>
 <p>Overall, Today AI's cloud computer feels intentionally modest, and that does not have to be a drawback. For a personal assistant, much of the value may come from continuity: remembering context, having the right permissions, reaching the right tools, and quietly keeping work moving. Seen in that light, the measured setup seems well matched to the promise, especially when it is understood as a helpful outbound task space rather than a tiny public server.</p></div>
 </main>
-<footer><hr><p>The One — notes on software, systems, and tools.</p></footer>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
 <script src="../assets/app.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>The One</title>
+    <title>0xPoet</title>
     <link>https://okyody.github.io/sn-typecho-blog/</link>
-    <description>Notes on software, systems, and tools</description>
+    <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
       <title>Qwen4-35B-A3B: open weights with a million-token window</title>

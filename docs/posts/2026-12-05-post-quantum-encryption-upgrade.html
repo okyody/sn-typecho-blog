@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upgrading encryption to post-quantum: SSH, TLS, and backups · The One</title>
+<title>Upgrading encryption to post-quantum: SSH, TLS, and backups · 0xPoet</title>
 <meta name="description" content="A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups.">
 <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-post-quantum-encryption-upgrade.html">
-<link rel="alternate" type="application/rss+xml" title="The One RSS" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="topband"><div class="wrap"><a class="brand" href="../index.html">The One</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
 <main>
 <h1>Upgrading encryption to post-quantum: SSH, TLS, and backups</h1>
-<div class="post-meta"><span>Security</span> · <time datetime="2026-12-05">2026-12-05</time> · The One</div>
+<div class="post-meta"><span>Security</span> · <time datetime="2026-12-05">2026-12-05</time> · 0xPoet</div>
 <div class="article-body"><p>Post-quantum migration is often discussed as a future rewrite. In practice, much of it is already a configuration and version problem. The goal is not to replace every key you own. The goal is to make sure the key exchange that protects data in transit uses a hybrid post-quantum algorithm, and to be honest about the parts that are still classical.</p>
 <h2>SSH: upgrade both ends, keep your login keys</h2>
 <p>For SSH, upgrade the server and the client to OpenSSH 9.0 or newer. With modern defaults, negotiation can select a hybrid post-quantum key exchange without changing your login key. An Ed25519 or RSA-4096 key does not need to be regenerated for this step, because the key exchange and the authentication signature are different jobs.</p>
@@ -36,7 +36,7 @@ ssl_protocols TLSv1.2 TLSv1.3;</code></pre>
 <h2>A practical order of operations</h2>
 <p>First, upgrade SSH and verify the negotiated kex. Second, upgrade TLS stacks and verify with a browser and with your own clients. Third, inventory long-lived encrypted backups and decide whether they need re-encryption, a new tool, or a shorter retention window. Post-quantum readiness is mostly this: modern versions, explicit verification, and no comforting labels where the cryptography is still classical.</p></div>
 </main>
-<footer><hr><p>The One — notes on software, systems, and tools.</p></footer>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
 <script src="../assets/app.js"></script>
 </body>
 </html>

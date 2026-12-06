@@ -10,7 +10,7 @@
       "category": "AI Models",
       "excerpt": "Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight Qwen 4 model: 35 billion parameters with about 3 billion active per token, native text, image, and video input, and a one-million-token context window under Apache 2.0.",
       "readingMinutes": 11,
-      "keywords": "Qwen4-35B-A3B: open weights with a million-token window AI Models Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight Qwen 4 model: 35 billion parameters with about 3 billion active per token, native text, image, and video input, and a one-million-token context window under Apache 2.0. Qwen4-35B-A3B: open weights with a million-token window · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Qwen4-35B-A3B: open weights with a million-token window AI Models · 2026-12-06 · The One On December 4, Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight model of the Qwen 4 generation. It is a mixture-of-experts model with about 35 billion parameters, of which roughly 3 billion are active for each token. It accepts text, images, and video, answers in text, and supports a native context window of 1,048,576 tokens. It is licensed under Apache 2.0, so anyone can download the weights, modify them, and use them commercially. Background Qwen has been one of the most consistent open-weight model families, and the Qwen 4 generation arrived this week with"
+      "keywords": "Qwen4-35B-A3B: open weights with a million-token window AI Models Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight Qwen 4 model: 35 billion parameters with about 3 billion active per token, native text, image, and video input, and a one-million-token context window under Apache 2.0. Qwen4-35B-A3B: open weights with a million-token window · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Qwen4-35B-A3B: open weights with a million-token window AI Models · 2026-12-06 · 0xPoet On December 4, Alibaba's Qwen team released Qwen4-35B-A3B, the first open-weight model of the Qwen 4 generation. It is a mixture-of-experts model with about 35 billion parameters, of which roughly 3 billion are active for each token. It accepts text, images, and video, answers in text, and supports a native context window of 1,048,576 tokens. It is licensed under Apache 2.0, so anyone can download the weights, modify them, and use them commercially. Background Qwen has been one of the most consistent open-weight model families, and the Qwen 4 generation arrived this week with a "
     },
     {
       "title": "After the AI encryption scare, agents need calmer security",
@@ -20,7 +20,7 @@
       "category": "AI Models",
       "excerpt": "A calm 24-hour roundup of AI, encryption, and agent security: what changed, what did not, and the practical checks worth doing now.",
       "readingMinutes": 9,
-      "keywords": "After the AI encryption scare, agents need calmer security AI Models A calm 24-hour roundup of AI, encryption, and agent security: what changed, what did not, and the practical checks worth doing now. After the AI encryption scare, agents need calmer security · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS After the AI encryption scare, agents need calmer security AI Models · 2026-12-05 · The One The last day of coverage around AI and encryption has been loud, and understandably so. Headlines have moved quickly from “AI may threaten cryptography” to browser makers planning changes and security teams being urged to migrate sooner. A calmer reading is more useful: no deployed encryption standard has been publicly broken, but the pace of AI-assisted research is making old migration timelines feel less comfortable. What happened in the last day Reports published on December 5 described eight large technology companies backing a faster move to post-quantum cryptograp"
+      "keywords": "After the AI encryption scare, agents need calmer security AI Models A calm 24-hour roundup of AI, encryption, and agent security: what changed, what did not, and the practical checks worth doing now. After the AI encryption scare, agents need calmer security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS After the AI encryption scare, agents need calmer security AI Models · 2026-12-05 · 0xPoet The last day of coverage around AI and encryption has been loud, and understandably so. Headlines have moved quickly from “AI may threaten cryptography” to browser makers planning changes and security teams being urged to migrate sooner. A calmer reading is more useful: no deployed encryption standard has been publicly broken, but the pace of AI-assisted research is making old migration timelines feel less comfortable. What happened in the last day Reports published on December 5 described eight large technology companies backing a faster move to post-quantum cryptography "
     },
     {
       "title": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first",
@@ -30,7 +30,7 @@
       "category": "AI Models",
       "excerpt": "MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review.",
       "readingMinutes": 3,
-      "keywords": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review. MiniMax M4: a 2.74-trillion-parameter model reaches the API first · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models · 2026-12-05 · The One MiniMax has released M4, a multimodal model described as having 2.74 trillion parameters and a context window of about one million tokens. The first release path is an API. Open weights are expected later, after safety evaluation. Why it matters The order matters. API-first releases let a lab measure real workloads, cost, latency, and failure modes before weights spread everywhere. For users, the practical question is not only model size. It is whether long context stays reliable, whether tool use is stable, and whether the price per completed task is low "
+      "keywords": "MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models MiniMax released M4, a multimodal model with a one-million-token context window. The API is available first; open weights are still waiting on safety review. MiniMax M4: a 2.74-trillion-parameter model reaches the API first · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS MiniMax M4: a 2.74-trillion-parameter model reaches the API first AI Models · 2026-12-05 · 0xPoet MiniMax has released M4, a multimodal model described as having 2.74 trillion parameters and a context window of about one million tokens. The first release path is an API. Open weights are expected later, after safety evaluation. Why it matters The order matters. API-first releases let a lab measure real workloads, cost, latency, and failure modes before weights spread everywhere. For users, the practical question is not only model size. It is whether long context stays reliable, whether tool use is stable, and whether the price per completed task is low eno"
     },
     {
       "title": "Upgrading encryption to post-quantum: SSH, TLS, and backups",
@@ -40,7 +40,7 @@
       "category": "Security",
       "excerpt": "A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups.",
       "readingMinutes": 9,
-      "keywords": "Upgrading encryption to post-quantum: SSH, TLS, and backups Security A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups. Upgrading encryption to post-quantum: SSH, TLS, and backups · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Upgrading encryption to post-quantum: SSH, TLS, and backups Security · 2026-12-05 · The One Post-quantum migration is often discussed as a future rewrite. In practice, much of it is already a configuration and version problem. The goal is not to replace every key you own. The goal is to make sure the key exchange that protects data in transit uses a hybrid post-quantum algorithm, and to be honest about the parts that are still classical. SSH: upgrade both ends, keep your login keys For SSH, upgrade the server and the client to OpenSSH 9.0 or newer. With modern defaults, negotiation can select a hybrid post-quantum key exchange without changing your login key."
+      "keywords": "Upgrading encryption to post-quantum: SSH, TLS, and backups Security A practical post-quantum upgrade path: OpenSSH key exchange, TLS 1.3 with ML-KEM, Go clients, and what to do about PGP backups. Upgrading encryption to post-quantum: SSH, TLS, and backups · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Upgrading encryption to post-quantum: SSH, TLS, and backups Security · 2026-12-05 · 0xPoet Post-quantum migration is often discussed as a future rewrite. In practice, much of it is already a configuration and version problem. The goal is not to replace every key you own. The goal is to make sure the key exchange that protects data in transit uses a hybrid post-quantum algorithm, and to be honest about the parts that are still classical. SSH: upgrade both ends, keep your login keys For SSH, upgrade the server and the client to OpenSSH 9.0 or newer. With modern defaults, negotiation can select a hybrid post-quantum key exchange without changing your login key. An"
     },
     {
       "title": "Today AI hands-on: the cloud computer is the product",
@@ -50,7 +50,7 @@
       "category": "AI Models",
       "excerpt": "A gentle hands-on look at Today AI's cloud computer: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and the kinds of tasks it seems suited for.",
       "readingMinutes": 12,
-      "keywords": "Today AI hands-on: the cloud computer is the product AI Models A gentle hands-on look at Today AI's cloud computer: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and the kinds of tasks it seems suited for. Today AI hands-on: the cloud computer is the product · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Today AI hands-on: the cloud computer is the product AI Models · 2026-12-05 · The One Today AI has been getting a lot of attention as a more proactive kind of personal assistant, with long-term memory, cross-device help, and a small cloud computer that can work with a browser, files, and code. I was curious what that cloud computer feels like in practice, so this note simply records what I could observe. In this hands-on check, it reported Debian 12 on kernel 5.10, 2 Intel Xeon cores, about 1.9 GB of memory, a 9.9 GB root disk with 5.5 GB available, Node v24.22.1, npm 11.19.1, and Python 3.11.2. The npm registry was reachable. Networking appeared to be outbound-only"
+      "keywords": "Today AI hands-on: the cloud computer is the product AI Models A gentle hands-on look at Today AI's cloud computer: Debian 12, 2 vCPUs, about 1.9 GB RAM, outbound-only networking, and the kinds of tasks it seems suited for. Today AI hands-on: the cloud computer is the product · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Today AI hands-on: the cloud computer is the product AI Models · 2026-12-05 · 0xPoet Today AI has been getting a lot of attention as a more proactive kind of personal assistant, with long-term memory, cross-device help, and a small cloud computer that can work with a browser, files, and code. I was curious what that cloud computer feels like in practice, so this note simply records what I could observe. In this hands-on check, it reported Debian 12 on kernel 5.10, 2 Intel Xeon cores, about 1.9 GB of memory, a 9.9 GB root disk with 5.5 GB available, Node v24.22.1, npm 11.19.1, and Python 3.11.2. The npm registry was reachable. Networking appeared to be outbound-only: t"
     },
     {
       "title": "Cloudflare moves its post-quantum deadline to 2027",
@@ -60,7 +60,7 @@
       "category": "Security",
       "excerpt": "Cloudflare moved its full post-quantum target from 2029 to 2027. Certificates, tokens, TLS, and SSH authentication are now the hard part.",
       "readingMinutes": 2,
-      "keywords": "Cloudflare moves its post-quantum deadline to 2027 Security Cloudflare moved its full post-quantum target from 2029 to 2027. Certificates, tokens, TLS, and SSH authentication are now the hard part. Cloudflare moves its post-quantum deadline to 2027 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Cloudflare moves its post-quantum deadline to 2027 Security · 2026-12-04 · The One Cloudflare has moved its full post-quantum deadline from 2029 to 2027. The change is a signal that cryptographic migration is leaving the research phase and entering operations. The hard part Key exchange is only one piece. Certificates, tokens, TLS handshakes, SSH authentication, embedded clients, and long-lived signatures all have to move without breaking the internet's long tail. What to watch Watch browser and server support, certificate sizes, handshake latency, and failure rates in real networks. Post-quantum migration will be won by boring compatibility work. The One — notes on s"
+      "keywords": "Cloudflare moves its post-quantum deadline to 2027 Security Cloudflare moved its full post-quantum target from 2029 to 2027. Certificates, tokens, TLS, and SSH authentication are now the hard part. Cloudflare moves its post-quantum deadline to 2027 · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Cloudflare moves its post-quantum deadline to 2027 Security · 2026-12-04 · 0xPoet Cloudflare has moved its full post-quantum deadline from 2029 to 2027. The change is a signal that cryptographic migration is leaving the research phase and entering operations. The hard part Key exchange is only one piece. Certificates, tokens, TLS handshakes, SSH authentication, embedded clients, and long-lived signatures all have to move without breaking the internet's long tail. What to watch Watch browser and server support, certificate sizes, handshake latency, and failure rates in real networks. Post-quantum migration will be won by boring compatibility work. 0xPoet — bits, papers, "
     },
     {
       "title": "Gemini 4 Live: voice systems start competing on uninterrupted thinking",
@@ -70,7 +70,7 @@
       "category": "AI Models",
       "excerpt": "Google's Gemini 4 Live emphasizes fast first response and lower-latency translation. The contest is shifting from speech quality to thinking while speaking.",
       "readingMinutes": 2,
-      "keywords": "Gemini 4 Live: voice systems start competing on uninterrupted thinking AI Models Google's Gemini 4 Live emphasizes fast first response and lower-latency translation. The contest is shifting from speech quality to thinking while speaking. Gemini 4 Live: voice systems start competing on uninterrupted thinking · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Gemini 4 Live: voice systems start competing on uninterrupted thinking AI Models · 2026-12-03 · The One Google's Gemini 4 Live focuses on realtime voice: fast first response, live translation, and conversation that does not freeze while the model thinks. Why latency is not enough A voice system can answer quickly and still feel bad. Interruptions, turn-taking, background noise, and recovery from mistakes decide whether people trust it. The important metric is not only time to first token. It is whether the system can keep a conversation coherent under real conditions. What to watch Watch interruption handling, multilingual switching, and whether th"
+      "keywords": "Gemini 4 Live: voice systems start competing on uninterrupted thinking AI Models Google's Gemini 4 Live emphasizes fast first response and lower-latency translation. The contest is shifting from speech quality to thinking while speaking. Gemini 4 Live: voice systems start competing on uninterrupted thinking · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Gemini 4 Live: voice systems start competing on uninterrupted thinking AI Models · 2026-12-03 · 0xPoet Google's Gemini 4 Live focuses on realtime voice: fast first response, live translation, and conversation that does not freeze while the model thinks. Why latency is not enough A voice system can answer quickly and still feel bad. Interruptions, turn-taking, background noise, and recovery from mistakes decide whether people trust it. The important metric is not only time to first token. It is whether the system can keep a conversation coherent under real conditions. What to watch Watch interruption handling, multilingual switching, and whether the s"
     },
     {
       "title": "Amazon Ergo: open weights compete on speed and cost",
@@ -80,17 +80,17 @@
       "category": "AI Models",
       "excerpt": "Amazon's Ergo targets software engineering and agent workflows. The pitch is not only capability, but speed and cost per completed multi-step task.",
       "readingMinutes": 2,
-      "keywords": "Amazon Ergo: open weights compete on speed and cost AI Models Amazon's Ergo targets software engineering and agent workflows. The pitch is not only capability, but speed and cost per completed multi-step task. Amazon Ergo: open weights compete on speed and cost · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Amazon Ergo: open weights compete on speed and cost AI Models · 2026-12-02 · The One Amazon's Ergo is an open-weight model aimed at software engineering and agent workflows. The interesting claim is economic: faster completion of multi-step tasks at lower cost. Why cost per task matters Agent systems do not fail only because a model is weak. They fail because loops are slow, retries are expensive, and tool calls multiply. A model that finishes reliably with fewer tokens can beat a stronger model that is too slow to use. What to watch Watch task-completion benchmarks, tool-use reliability, and total cost per successful run rather than price per token alone. The One — "
+      "keywords": "Amazon Ergo: open weights compete on speed and cost AI Models Amazon's Ergo targets software engineering and agent workflows. The pitch is not only capability, but speed and cost per completed multi-step task. Amazon Ergo: open weights compete on speed and cost · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Amazon Ergo: open weights compete on speed and cost AI Models · 2026-12-02 · 0xPoet Amazon's Ergo is an open-weight model aimed at software engineering and agent workflows. The interesting claim is economic: faster completion of multi-step tasks at lower cost. Why cost per task matters Agent systems do not fail only because a model is weak. They fail because loops are slow, retries are expensive, and tool calls multiply. A model that finishes reliably with fewer tokens can beat a stronger model that is too slow to use. What to watch Watch task-completion benchmarks, tool-use reliability, and total cost per successful run rather than price per token alone. 0xPoet — bits"
     },
     {
-      "title": "The One",
+      "title": "0xPoet",
       "url": "",
       "type": "page",
       "date": "2026-12-05",
       "category": "Home",
-      "excerpt": "Notes on software, systems, and tools.",
+      "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "The One Home Notes on software, systems, and tools. The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm The One. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost AI Models Dec 6 2026 Qwen4-35B-A3B: open"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost AI Models Dec 6 2026 Qwen4-35B-A3B: open we"
     },
     {
       "title": "Archive",
@@ -98,9 +98,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "Archive",
-      "excerpt": "All posts on The One.",
+      "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on The One. Archive · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost The One — notes on software, systems, and tools."
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
     },
     {
       "title": "About",
@@ -108,9 +108,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "About",
-      "excerpt": "About The One.",
+      "excerpt": "About 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "About About About The One. About · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS About This is a personal blog about software, systems, and tools. It is a static site: plain HTML, one small stylesheet, RSS, and a sitemap. Contact: GitHub okyody . The One — notes on software, systems, and tools."
+      "keywords": "About About About 0xPoet. About · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS About This is a personal blog about bits, papers, and verse. It is a static site: plain HTML, one small stylesheet, RSS, and a sitemap. Contact: GitHub okyody . 0xPoet — bits, papers, and verse."
     },
     {
       "title": "AI Models",
@@ -118,9 +118,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "AI Models",
-      "excerpt": "All posts in the AI Models category on The One.",
+      "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on The One. AI Models · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost The One — notes on software, systems, and tools."
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Security",
@@ -128,9 +128,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "Security",
-      "excerpt": "All posts in the Security category on The One.",
+      "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on The One. Security · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 The One — notes on software, systems, and tools."
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",
@@ -138,9 +138,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "Page 2",
-      "excerpt": "Notes on software, systems, and tools.",
+      "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "Page 2 Page 2 Notes on software, systems, and tools. Page 2 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups ← Previous 1 2 3 4 Next → The One — notes on software, systems, and tools."
+      "keywords": "Page 2 Page 2 Bits, papers, and verse. Page 2 · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups ← Previous 1 2 3 4 Next → 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 3",
@@ -148,9 +148,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "Page 3",
-      "excerpt": "Notes on software, systems, and tools.",
+      "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "Page 3 Page 3 Notes on software, systems, and tools. Page 3 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 ← Previous 1 2 3 4 Next → The One — notes on software, systems, and tools."
+      "keywords": "Page 3 Page 3 Bits, papers, and verse. Page 3 · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 ← Previous 1 2 3 4 Next → 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 3",
@@ -158,9 +158,9 @@
       "type": "page",
       "date": "2026-12-05",
       "category": "Page 4",
-      "excerpt": "Notes on software, systems, and tools.",
+      "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "Page 3 Page 4 Notes on software, systems, and tools. Page 3 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost ← Previous 1 2 3 4 The One — notes on software, systems, and tools."
+      "keywords": "Page 3 Page 4 Bits, papers, and verse. Page 3 · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost ← Previous 1 2 3 4 0xPoet — bits, papers, and verse."
     }
   ]
 }
