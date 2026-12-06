@@ -6,6 +6,14 @@
     <description>Notes on software, systems, and tools</description>
     <language>en</language>
     <item>
+      <title>Qwen4-35B-A3B: open weights with a million-token window</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-qwen4-open-weights-million-context.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-qwen4-open-weights-million-context.html</guid>
+      <pubDate>2026-12-06T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>Alibaba&#x27;s Qwen team released Qwen4-35B-A3B, the first open-weight Qwen 4 model: 35 billion parameters with about 3 billion active per token, native text, image, and video input, and a one-million-token context window under Apache 2.0.</description>
+    </item>
+    <item>
       <title>After the AI encryption scare, agents need calmer security</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-ai-encryption-agents-calmer-security.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-05-ai-encryption-agents-calmer-security.html</guid>
