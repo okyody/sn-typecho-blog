@@ -21,8 +21,11 @@ PAGES = [
     ("index.html", "page", "Home"),
     ("archive.html", "page", "Archive"),
     ("about.html", "page", "About"),
+    ("categories/ai-models.html", "page", "AI Models"),
+    ("categories/security.html", "page", "Security"),
     ("page2.html", "page", "Page 2"),
     ("page3.html", "page", "Page 3"),
+    ("page4.html", "page", "Page 4"),
 ]
 
 

@@ -90,7 +90,7 @@
       "category": "Home",
       "excerpt": "Notes on software, systems, and tools.",
       "readingMinutes": 1,
-      "keywords": "The One Home Notes on software, systems, and tools. The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm The One. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security 1 2 3 4 Next → AI Models Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost Security De"
+      "keywords": "The One Home Notes on software, systems, and tools. The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm The One. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost AI Models Dec 6 2026 Qwen4-35B-A3B: open"
     },
     {
       "title": "Archive",
@@ -113,6 +113,26 @@
       "keywords": "About About About The One. About · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS About This is a personal blog about software, systems, and tools. It is a static site: plain HTML, one small stylesheet, RSS, and a sitemap. Contact: GitHub okyody . The One — notes on software, systems, and tools."
     },
     {
+      "title": "AI Models",
+      "url": "categories/ai-models.html",
+      "type": "page",
+      "date": "2026-12-05",
+      "category": "AI Models",
+      "excerpt": "All posts in the AI Models category on The One.",
+      "readingMinutes": 1,
+      "keywords": "AI Models AI Models All posts in the AI Models category on The One. AI Models · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost The One — notes on software, systems, and tools."
+    },
+    {
+      "title": "Security",
+      "url": "categories/security.html",
+      "type": "page",
+      "date": "2026-12-05",
+      "category": "Security",
+      "excerpt": "All posts in the Security category on The One.",
+      "readingMinutes": 1,
+      "keywords": "Security Security All posts in the Security category on The One. Security · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 The One — notes on software, systems, and tools."
+    },
+    {
       "title": "Page 2",
       "url": "page2.html",
       "type": "page",
@@ -131,6 +151,16 @@
       "excerpt": "Notes on software, systems, and tools.",
       "readingMinutes": 1,
       "keywords": "Page 3 Page 3 Notes on software, systems, and tools. Page 3 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 ← Previous 1 2 3 4 Next → The One — notes on software, systems, and tools."
+    },
+    {
+      "title": "Page 3",
+      "url": "page4.html",
+      "type": "page",
+      "date": "2026-12-05",
+      "category": "Page 4",
+      "excerpt": "Notes on software, systems, and tools.",
+      "readingMinutes": 1,
+      "keywords": "Page 3 Page 4 Notes on software, systems, and tools. Page 3 · The One The One ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Most recent posts Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost ← Previous 1 2 3 4 The One — notes on software, systems, and tools."
     }
   ]
 }
