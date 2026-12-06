@@ -3,14 +3,14 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
-      "title": "Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置",
+      "title": "Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config",
       "url": "posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html",
       "type": "post",
       "date": "2026-12-06",
       "category": "Security",
-      "excerpt": "以 V2EX 与 itswincer 的两篇链式代理教程为底，给出一套可直接导入的 Quantumult X 链式代理配置：机场做中转、自有 VPS 做落地，双重加密，附验证方法。",
-      "readingMinutes": 23,
-      "keywords": "Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 Security 以 V2EX 与 itswincer 的两篇链式代理教程为底，给出一套可直接导入的 Quantumult X 链式代理配置：机场做中转、自有 VPS 做落地，双重加密，附验证方法。 Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 Security · 2026-12-06 · 0xPoet 这是一篇中文特稿。链式代理是 Quantumult X 里最值得配一次的功能：成本是一台境外 VPS 和一次配置，换来的是机场看不到你访问了什么、以及被机场审计墙挡住的网站重新打通。本文以两篇中文社区教程为底——V2EX 的《圈 x 简单实现链式代理》和 itswincer 的《Quantumult X 的链式代理配置》——把两篇教程里分散的步骤和容易踩的坑合并成一套方案，文末附完整配置，可直接导入后只改占位符使用。 一、为什么需要链式代理 先说结论：链式代理解决的不是“能不能上网”，而是“上网这件事被谁看穿”。 多数中转机场的国内入口跑在公有云上，机场主为了合规会在中转机上做审计：某些域名在中转机这一跳就被丢弃，根本到不了海外落地机。更关键的是，中转机跑的是 Shadowsocks 服务端，它能直接看到你请求的域名——也就是说你的浏览记录以明文域名的形式躺在机场的日志里。机场被黑、被要求配合，记录都可能外流。 链式代理的做法是再加一层：把整条机场线路当成“中转”，让自己的境外 VPS 做真正的“落地”。流量被加密两次：第一次是到机场中转的加密，第二次是到 VPS 的加密。中转机只能看到“你在连一台 VPS”，看不到具体域名；只有你自己的 VPS 能看到真实请求。代价是多一跳转发，浏览网页基本无感，跑测速会差一点。 链路对比： 直连机场：设备 → 机场国内中转（SS 服务端，可见域名、可审计）→ IPLC/IEPL 专线 → 海"
+      "excerpt": "Built from two Chinese community tutorials on Quantumult X chain proxying, this guide explains how it works and gives a complete lazy config you can import directly: the airport acts as relay, your own VPS as the final hop, double encryption, with verification steps included.",
+      "readingMinutes": 37,
+      "keywords": "Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Security Built from two Chinese community tutorials on Quantumult X chain proxying, this guide explains how it works and gives a complete lazy config you can import directly: the airport acts as relay, your own VPS as the final hop, double encryption, with verification steps included. Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Security · 2026-12-06 · 0xPoet Chain proxying is the single most worthwhile feature to set up once in Quantumult X: the cost is one overseas VPS and one configuration session, and in return the airport can no longer see what you visit, and sites blocked by the airport's audit rules start working again. This guide builds on two Chinese community tutorials — the V2EX post \"圈 x 简单实现链式代理\" and itswincer's \"Quantumult X 的链式代理配置\" — merging their scattered steps and common pitfalls into one solution, with the complete config at the end. Import it, replace the p"
     },
     {
       "title": "Qwen4-35B-A3B: open weights with a million-token window",
@@ -100,7 +100,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and "
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026"
     },
     {
       "title": "Archive",
@@ -110,7 +110,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 6 2026 Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
     },
     {
       "title": "About",
@@ -140,7 +140,7 @@
       "category": "Security",
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 6 2026 Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",

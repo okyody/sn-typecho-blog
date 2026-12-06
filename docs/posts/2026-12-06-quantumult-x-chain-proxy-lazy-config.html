@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置 · 0xPoet</title>
-<meta name="description" content="以 V2EX 与 itswincer 的两篇链式代理教程为底，给出一套可直接导入的 Quantumult X 链式代理配置：机场做中转、自有 VPS 做落地，双重加密，附验证方法。">
+<title>Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config · 0xPoet</title>
+<meta name="description" content="Built from two Chinese community tutorials on Quantumult X chain proxying, this guide explains how it works and gives a complete lazy config you can import directly: the airport acts as relay, your own VPS as the final hop, double encryption, with verification steps included.">
 <link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html">
 <link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -12,20 +12,22 @@
 <body>
 <header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
 <main>
-<h1>Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置</h1>
+<h1>Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config</h1>
 <div class="post-meta"><span>Security</span> · <time datetime="2026-12-06">2026-12-06</time> · 0xPoet</div>
-<div class="article-body"><p>这是一篇中文特稿。链式代理是 Quantumult X 里最值得配一次的功能：成本是一台境外 VPS 和一次配置，换来的是机场看不到你访问了什么、以及被机场审计墙挡住的网站重新打通。本文以两篇中文社区教程为底——V2EX 的《圈 x 简单实现链式代理》和 itswincer 的《Quantumult X 的链式代理配置》——把两篇教程里分散的步骤和容易踩的坑合并成一套方案，文末附完整配置，可直接导入后只改占位符使用。</p>
-<h2>一、为什么需要链式代理</h2><p>先说结论：链式代理解决的不是“能不能上网”，而是“上网这件事被谁看穿”。</p><p>多数中转机场的国内入口跑在公有云上，机场主为了合规会在中转机上做审计：某些域名在中转机这一跳就被丢弃，根本到不了海外落地机。更关键的是，中转机跑的是 Shadowsocks 服务端，它能直接看到你请求的域名——也就是说你的浏览记录以明文域名的形式躺在机场的日志里。机场被黑、被要求配合，记录都可能外流。</p><p>链式代理的做法是再加一层：把整条机场线路当成“中转”，让自己的境外 VPS 做真正的“落地”。流量被加密两次：第一次是到机场中转的加密，第二次是到 VPS 的加密。中转机只能看到“你在连一台 VPS”，看不到具体域名；只有你自己的 VPS 能看到真实请求。代价是多一跳转发，浏览网页基本无感，跑测速会差一点。</p><p>链路对比：</p><p>直连机场：设备 → 机场国内中转（SS 服务端，可见域名、可审计）→ IPLC/IEPL 专线 → 海外落地 → 目标网站。</p><p>链式代理：设备 → 机场国内中转（只能看到加密流量去往 VPS）→ 海外落地 → 你的 VPS（SS 服务端，可见域名）→ 目标网站。</p>
-<h2>二、两篇教程的方法对比</h2><p>两篇教程说的是同一件事，落点不同，合起来看才完整。</p><p>V2EX 版（whqijy，2024-10）：重心在“用订阅规则批量接管”。先在 [general] 配好 resource_parser_url（KOP-XIAO 的 resource-parser.js），再建两个策略组——一个是机场中转组（如 PHongKong），一个是只含自有 VPS 的最终组（如 PFinalHK）。关键的两条规则是：[filter_local] 里用 ip-cidr 把 VPS 的 IP 指给中转组；资源规则订阅 URL 后面拼 #via=%TUN%，并 force-policy 到最终组。它的优点是规则可以订阅维护，缺点是步骤散、要反复进界面点，第一次配容易把两个组搞混。</p><p>itswincer 版（2023-11，更新于 2025-06）：重心在“原理讲透 + 最小改动”。VPS 上只装 Shadowsocks，不需要任何伪装混淆，因为 VPS 与机场节点之间不过墙。配置只有三行：ip-cidr 把 VPS 的 /32 指给中转策略组；然后要么 final 直接加 via-interface=%TUN%，要么针对域名加 host-suffix, xxx, hh-jp, via-interface=%TUN%。作者更推荐后者：final 应该留给离你最近、延迟最低的节点，而不是全量走链式。验证方法也很实在：看 QuanX 网络活动的两条记录，或在 VPS 上用 lsof 看建连的 relay_ip 是不是机场 IP、而不是你家宽带 IP。</p><p>两篇共同的要点：VPS 节点本身必须走机场中转（ip-cidr 规则），否则你的设备会直连 VPS，链式就不成立；via-interface=%TUN% 是让“去 VPS 的流量”再套一层隧道的关键参数；中转组最好只放与 VPS 同地区的节点，延迟最低。</p>
-<h2>三、部署步骤（按顺序做，十分钟）</h2><p>1. 准备一台境外 VPS，在上面装好 Shadowsocks 服务端。加密方法选 aes-256-gcm，密码用 20 位以上随机字符。不需要额外装伪装或混淆插件。</p><p>2. 把文末完整配置保存为 QuantumultX.conf，通过 QuanX 的“配置文件 → 下载/导入”导进去。</p><p>3. 全文搜索并替换三个占位符：VPS_IP（你的 VPS 公网 IP）、SS 端口、SS 密码；把 server_remote 里那行机场订阅占位换成你自己的真实订阅链接，并把 enabled=false 改成 true。</p><p>4. 在 QuanX 里确认三个策略组存在：♾️ Relay、🚀 Final，以及原来的各业务组。Relay 组建议用 server-tag-regex 自动收纳同地区节点，例如 VPS 在日本就收纳日本节点。</p><p>5. 开启 QuanX 的 VPN（TUN）开关。via-interface=%TUN% 依赖 TUN 虚拟网卡；不开 VPN，链式规则不会生效。</p><p>6. 信任 MITM 证书（只有需要 rewrite 去广告才要做）。设置 → MITM → 生成证书并在 iOS 设置里信任。</p><p>7. 回到首页，下拉刷新一次资源，等规则订阅更新完成。</p><p>8. 打开 github.com，确认能正常加载；再打开一个不在链式名单里的国外网站，确认走正常分流。</p><p>9. 按第四节验证两条流量记录。</p><p>10. 把这份配置导出备份一份到 iCloud 或电脑。以后换机场只改订阅链接，换 VPS 只改三个占位符。</p>
-<h2>四、如何确认配置成功</h2><p>方法一，看 QuanX 网络活动。打开一个链式名单里的域名（例如 github.com），应该出现两条记录：一条目标是你的 VPS 节点（hh-jp），另一条目标是机场节点（例如 JAPAN 17）。只有一条、或者目标是你家宽带 IP，说明链式没生效。</p><p>方法二，在 VPS 上查建连来源。登录 VPS 执行 lsof -i:你的SS端口，输出里 ssserver 的 ESTABLISHED 连接对端 relay_ip 应该是机场节点的 IP，不能是你家宽带的 IP。</p><p>方法三，查出口 IP。浏览器访问 ip-api.com（已放在 direct 组，走直连时显示真实 IP 做对照）与 dnsleaktest.com（走代理），两者归属地与 ASN 应分别对应你的宽带与 VPS 所在的机房。</p>
-<h2>五、常见问题与调优</h2><p>速度变慢了。链式多一跳，延迟增加 10–40ms 正常。优先检查 Relay 组：中转节点必须与 VPS 同地区（日本 VPS 配日本中转），跨区中转是最大的减速来源。其次把 SS 节点的 fast-open 与 udp-relay 保持开启。</p><p>某个网站打不开了。先确认它是否在链式名单里：是则临时把它改回普通策略组，看是否恢复；再看是不是该网站屏蔽了你 VPS 所在机房的 IP 段，换一台 VPS 或换一个地区的 VPS 是最快的解法。</p><p>Git 拉代码特别慢或 22 端口不通。很多机场屏蔽 22 端口，这正是 V2EX 原帖拿 GitHub 举例的原因：把 github.com 与 raw.githubusercontent.com 放进链式名单，让 SSH/HTTPS 走 VPS 出口。</p><p>UDP 应用异常（QUIC 网站、语音通话）。先确认 fallback_udp_policy=proxy 已生效；若机场节点本身不支持 UDP 中继，关掉浏览器的 QUIC（或在 QuanX 里把对应域名 force 到 TCP 策略）比改回 direct 更安全。</p><p>规则订阅更新后链式失效。资源订阅 URL 后面的 #via=%TUN% 是跟随订阅走的，更新不会丢；但如果你在 QuanX 界面里手动改过 force-policy，更新后可能被重置，优先用配置文件里的 [filter_local] 写死关键域名。</p><p>合规提醒。链式代理讨论的是隐私保护技术：不要用它访问任何违反当地法律或服务条款的内容；机场的审计规则本质上是机场主的合规选择，绕过审计不等于获得授权，风险自担。</p>
-<h2>六、完整懒人配置（可直接导入）</h2><p>下面就是完整配置。占位符只有四处：VPS_IP、SS 端口、SS 密码、机场订阅链接。导入后替换即可使用。注意：配置里不含任何真实节点与密码，请勿把替换后的文件公开分享。</p>
+<div class="article-body"><p>Chain proxying is the single most worthwhile feature to set up once in Quantumult X: the cost is one overseas VPS and one configuration session, and in return the airport can no longer see what you visit, and sites blocked by the airport's audit rules start working again. This guide builds on two Chinese community tutorials — the V2EX post "圈 x 简单实现链式代理" and itswincer's "Quantumult X 的链式代理配置" — merging their scattered steps and common pitfalls into one solution, with the complete config at the end. Import it, replace the placeholders, and it works.</p>
+<h2>1. Why Chain Proxying</h2><p>The short answer: chain proxying is not about whether you can get online, but about who can see that you are online.</p><p>Most relay airports run their China entry points on public clouds, and the operator audits traffic on the relay for compliance: some domains are dropped at the relay and never reach the overseas exit. More importantly, the relay runs the Shadowsocks server, so it sees the domain you request in the clear — your browsing history sits in the airport's logs in plain domain form. If the airport is hacked or compelled to cooperate, those records can leak.</p><p>Chain proxying adds one more layer: treat the entire airport route as a relay, and let your own overseas VPS be the real exit. Traffic is encrypted twice — once to the airport relay, once to the VPS. The relay can only see that you are connecting to a VPS, not which domains you visit; only your own VPS sees the real requests. The price is one extra hop: unnoticeable while browsing, slightly visible in speed tests.</p><p>The two routes side by side:</p><p>Airport only: device → airport relay in China (SS server, sees domains, can audit) → IPLC/IEPL dedicated line → overseas exit → target site.</p><p>Chain proxy: device → airport relay in China (sees only encrypted traffic to a VPS) → overseas exit → your VPS (SS server, sees domains) → target site.</p>
+<h2>2. Comparing the Two Tutorials</h2><p>Both tutorials describe the same thing with different emphasis; together they are complete.</p><p>The V2EX version (whqijy, Oct 2024) focuses on taking over rules in bulk via subscriptions. First set resource_parser_url in [general] (KOP-XIAO's resource-parser.js), then create two policy groups — an airport relay group (e.g. PHongKong) and a final group containing only your own VPS (e.g. PFinalHK). The two key rules: in [filter_local], use ip-cidr to point your VPS IP at the relay group; append #via=%TUN% to the resource rule subscription URL and force-policy it to the final group. Its strength is that rules stay maintained by subscription; its weakness is that the steps are scattered across many screens, and it is easy to mix up the two groups on the first attempt.</p><p>The itswincer version (Nov 2023, updated Jun 2025) focuses on explaining the principle and making the smallest possible change. The VPS only needs Shadowsocks, with no obfuscation or disguise plugins, because traffic between the VPS and the airport node never crosses the firewall. The config is just three lines: an ip-cidr rule pointing the VPS /32 at the relay policy group; then either add via-interface=%TUN% to final directly, or add per-domain rules like host-suffix, xxx, hh-jp, via-interface=%TUN%. The author recommends the latter: final should stay on the nearest, lowest-latency node, not on the chain. Verification is practical too: look for two records in QuanX's network activity, or run lsof on the VPS and check that the relay_ip connecting to it is an airport IP, not your home broadband IP.</p><p>What both agree on: the VPS node itself must go through the airport relay (the ip-cidr rule); otherwise your device connects to the VPS directly and there is no chain. via-interface=%TUN% is the key parameter that wraps traffic to the VPS in another tunnel. And the relay group should only contain nodes in the same region as the VPS, for the lowest latency.</p>
+<h2>3. Deployment Steps (Ten Minutes, In Order)</h2><p>1. Prepare an overseas VPS and install a Shadowsocks server on it. Use aes-256-gcm and a random password of 20 characters or more. No extra obfuscation or disguise plugins are needed.</p><p>2. Save the complete config at the end of this article as QuantumultX.conf and import it via QuanX's "Config → Download / Import".</p><p>3. Search and replace the three placeholders: VPS_IP (your VPS public IP), the SS port, and the SS password. Replace the airport subscription placeholder in server_remote with your real subscription link, and change enabled=false to true.</p><p>4. In QuanX, confirm the three policy groups exist: ♾️ Relay, 🚀 Final, plus your original service groups. The Relay group should auto-collect same-region nodes with server-tag-regex — for a VPS in Japan, collect Japan nodes.</p><p>5. Turn on QuanX's VPN (TUN) switch. via-interface=%TUN% depends on the TUN virtual network interface; without VPN enabled, chain rules do nothing.</p><p>6. Trust the MITM certificate (only needed if you use rewrite rules for ad blocking). Go to Settings → MITM, generate the certificate, and trust it in iOS Settings.</p><p>7. Go back to the home screen, pull down to refresh resources, and wait for the rule subscriptions to update.</p><p>8. Open github.com and confirm it loads; then open a foreign site that is not on the chain list and confirm it follows normal split routing.</p><p>9. Verify the two traffic records as described in Section 4.</p><p>10. Export a backup of this config to iCloud or your computer. Changing airports later means only changing the subscription link; changing VPS means only changing the three placeholders.</p>
+<h2>4. How to Confirm It Works</h2><p>Method one: check QuanX's network activity. Open a domain on the chain list (e.g. github.com) and you should see two records: one targeting your VPS node (hh-jp), the other targeting the airport node (e.g. JAPAN 17). A single record, or a target that is your home broadband IP, means the chain is not working.</p><p>Method two: check the connection source on the VPS. Log in to the VPS and run lsof -i:your-SS-port. In the output, the ESTABLISHED connection to ssserver should come from an airport node IP as relay_ip — never from your home broadband IP.</p><p>Method three: check the exit IP. Visit ip-api.com in a browser (it is in the direct group, so it shows your real IP as a control) and dnsleaktest.com (which goes through the proxy). Their locations and ASNs should correspond to your broadband provider and to your VPS datacenter respectively.</p>
+<h2>5. Common Problems and Tuning</h2><p>It got slower. One extra hop normally adds 10–40ms of latency. Check the Relay group first: relay nodes must be in the same region as the VPS (Japan VPS with Japan relay); cross-region relaying is the biggest source of slowdown. Also keep fast-open and udp-relay enabled on the SS node.</p><p>A site won't open. First check whether it is on the chain list: if so, temporarily move it back to a normal policy group and see if it recovers; then check whether the site blocks the IP range of your VPS datacenter — switching to another VPS or another region is the fastest fix.</p><p>Git pulls are slow or port 22 is unreachable. Many airports block port 22, which is exactly why the original V2EX post used GitHub as its example: put github.com and raw.githubusercontent.com on the chain list so SSH/HTTPS goes out through the VPS.</p><p>UDP apps misbehave (QUIC sites, voice calls). First confirm fallback_udp_policy=proxy is in effect; if the airport node itself does not support UDP relay, turning off QUIC in the browser (or forcing the domain to a TCP policy in QuanX) is safer than switching back to direct.</p><p>The chain broke after a rule subscription update. The #via=%TUN% suffix travels with the subscription URL, so updates do not lose it; but if you manually changed force-policy in the QuanX UI, an update may reset it — prefer pinning key domains in [filter_local] in the config file.</p><p>A note on compliance. Chain proxying is a privacy technique: do not use it to access anything that violates local law or a service's terms. An airport's audit rules are the operator's compliance choice; bypassing an audit is not the same as being authorized, and the risk is yours.</p>
+<h2>6. The Complete Lazy Config (Import Directly)</h2><p>Here is the complete config. There are only four placeholders: VPS_IP, the SS port, the SS password, and the airport subscription link. Import it and replace them. Note: the config contains no real nodes or passwords — never share the file publicly after replacing the placeholders.</p>
 <pre>// ============================================================
-// Quantumult X 链式代理 · 懒人配置 v2.0
-// 结构：机场做中转（Relay）→ 自有 VPS 做落地（Final）
-// 占位符：VPS_IP / 你的SS端口 / 你的SS密码 / 机场订阅链接
-// 导入后只改占位符；换机场只改订阅，换 VPS 只改三处
+// Quantumult X Chain Proxy · Lazy Config v2.0
+// Structure: airport as relay (Relay) -> your own VPS as exit (Final)
+// Placeholders: VPS_IP / your SS port / your SS password / airport subscription link
+// After importing, only replace the placeholders.
+// Changing airports later = change the subscription link only.
+// Changing VPS later = change the three placeholders only.
 // ============================================================
 
 [general]
@@ -42,50 +44,50 @@ doh-server=https://dns.alidns.com/dns-query
 doh-server=https://doh.pub/dns-query
 
 [task_local]
-event-interaction https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js, tag=流媒体 - 解锁查询, img-url=checkmark.seal.system, enabled=true
+event-interaction https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js, tag=Streaming - Unlock Check, img-url=checkmark.seal.system, enabled=true
 
 [policy]
 static=♾️ Relay, server-tag-regex=日本|🇯🇵|JP|Japan, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Relay.png
 static=🚀 Final, hh-jp, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Final.png
 static=💻 Ai, proxy, direct, img-url=https://raw.githubusercontent.com/lige47/lige_icon/refs/heads/main/icon/04ProxySoft/chatgpt(1).png
 static=✉️ Telegram, proxy, direct
-static=🍎 苹果服务, direct, proxy, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Apple.png
-static=💻 国外影视, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/ForeignMedia.png
+static=🍎 Apple Services, direct, proxy, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Apple.png
+static=💻 Foreign Media, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/ForeignMedia.png
 static=🎬 YouTube, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/YouTube.png
 static=📺 Netflix, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Netflix_Letter.png
-static=🌏 国外网站, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Global.png
-static=🕹 终极清单, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Final.png
+static=🌏 Foreign Sites, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Global.png
+static=🕹 Final List, proxy, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Final.png
 
 [server_remote]
-https://你的机场订阅链接, tag=✈️ 机场订阅, update-interval=86400, opt-parser=true, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Quantumult_X.png, enabled=false
+https://your-airport-subscription-link, tag=✈️ Airport Subscription, update-interval=86400, opt-parser=true, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Quantumult_X.png, enabled=false
 
 [filter_remote]
-https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Advertising.list, tag=🚦去广告, force-policy=reject, update-interval=86400, opt-parser=true, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Hijacking/Hijacking.list, tag=🚫 运营商劫持, force-policy=reject, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Advertising.list, tag=🚦 Ad Blocking, force-policy=reject, update-interval=86400, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Hijacking/Hijacking.list, tag=🚫 ISP Hijacking, force-policy=reject, update-interval=172800, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Telegram/Telegram.list, tag=✉️ Telegram, force-policy=✉️ Telegram, update-interval=172800, opt-parser=true, enabled=true
-https://gist.githubusercontent.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4/raw/Ai.yaml, tag=💻 Ai合集, force-policy=💻 Ai, update-interval=172800, opt-parser=true, enabled=true
+https://gist.githubusercontent.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4/raw/Ai.yaml, tag=💻 AI Collection, force-policy=💻 Ai, update-interval=172800, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Netflix/Netflix.list, tag=📺 Netflix, force-policy=📺 Netflix, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/YouTube/YouTube.list, tag=🎬 YouTube, force-policy=🎬 YouTube, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list, tag= Apple服务, force-policy=🍎 苹果服务, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/GlobalMedia/GlobalMedia.list, tag=💻 国外影视, force-policy=💻 国外影视, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list, tag=🌏 国外网站, force-policy=🌏 国外网站, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list, tag=🐼 国内网站, force-policy=direct, update-interval=172800, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/ChinaIPs/ChinaIPs.list, tag=🇨🇳️ 国内IP池, force-policy=direct, update-interval=172800, opt-parser=false, enabled=true
-// 链式代理专用：GitHub 全套规则走 VPS 落地（订阅后拼 via 参数）
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/GitHub/GitHub.list#via=%TUN%, tag=🐙 GitHub链式, force-policy=🚀 Final, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list, tag= Apple Services, force-policy=🍎 Apple Services, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/GlobalMedia/GlobalMedia.list, tag=💻 Foreign Media, force-policy=💻 Foreign Media, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list, tag=🌏 Foreign Sites, force-policy=🌏 Foreign Sites, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list, tag=🐼 China Sites, force-policy=direct, update-interval=172800, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/ChinaIPs/ChinaIPs.list, tag=🇨🇳️ China IPs, force-policy=direct, update-interval=172800, opt-parser=false, enabled=true
+// Chain proxy only: the full GitHub rule set exits through the VPS (via parameter appended to the subscription)
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/GitHub/GitHub.list#via=%TUN%, tag=🐙 GitHub Chain, force-policy=🚀 Final, update-interval=172800, opt-parser=true, enabled=true
 
 [rewrite_remote]
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/QuantumultX/AdvertisingLite/AdvertisingLite.conf, tag=去广告, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf, tag=Youtube去广告, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/QuantumultX/AdvertisingLite/AdvertisingLite.conf, tag=Ad Blocking, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf, tag=YouTube Ad Blocking, update-interval=172800, opt-parser=true, enabled=true
 
 [server_local]
-// 你的 VPS 落地节点（Shadowsocks，VPS 与机场节点之间不过墙，无需混淆）
-shadowsocks=VPS_IP:你的SS端口, method=aes-256-gcm, password=你的SS密码, fast-open=true, udp-relay=true, tag=hh-jp
+// Your VPS exit node (Shadowsocks; traffic between the VPS and airport nodes never crosses the firewall, so no obfuscation is needed)
+shadowsocks=VPS_IP:your-SS-port, method=aes-256-gcm, password=your-SS-password, fast-open=true, udp-relay=true, tag=hh-jp
 
 [filter_local]
-// ---- 链式代理核心：去 VPS 的流量一律先走机场中转 ----
+// ---- Chain proxy core: all traffic to the VPS goes through the airport relay first ----
 ip-cidr, VPS_IP/32, ♾️ Relay
-// ---- 链式名单：这些域名经 VPS 落地（按需增删） ----
+// ---- Chain list: these domains exit through the VPS (add or remove as needed) ----
 host-suffix, github.com, 🚀 Final, via-interface=%TUN%
 host-suffix, raw.githubusercontent.com, 🚀 Final, via-interface=%TUN%
 host-suffix, objects.githubusercontent.com, 🚀 Final, via-interface=%TUN%
@@ -94,7 +96,7 @@ host-suffix, openai.com, 🚀 Final, via-interface=%TUN%
 host-suffix, chatgpt.com, 🚀 Final, via-interface=%TUN%
 host-suffix, claude.ai, 🚀 Final, via-interface=%TUN%
 host-suffix, anthropic.com, 🚀 Final, via-interface=%TUN%
-// ---- 隐私检测类站点走代理，避免直连暴露 ----
+// ---- Privacy check sites go through the proxy to avoid leaking your direct connection ----
 host-suffix, astrill.com, PROXY
 host-suffix, dnsleaktest.com, PROXY
 host-suffix, dnsleak.com, PROXY
@@ -108,18 +110,18 @@ host-suffix, browserleaks.org, PROXY
 host-suffix, vpnunlimited.com, PROXY
 host-suffix, whoer.net, PROXY
 host-suffix, whrq.net, PROXY
-// 屏蔽 iOS 更新（不想禁请删除以下三条）
+// Block iOS updates (delete the three lines below if you don't want to block automatic iOS updates)
 host, mesu.apple.com, reject
 host, gdmf.apple.com, reject
 host, updates-http.cdn-apple.com, reject
-// 内网直连
+// LAN direct
 ip-cidr, 10.0.0.0/8, direct
 ip-cidr, 127.0.0.0/8, direct
 ip-cidr, 172.16.0.0/12, direct
 ip-cidr, 192.168.0.0/16, direct
 ip-cidr, 224.0.0.0/24, direct
 geoip, cn, direct
-final, 🕹 终极清单
+final, 🕹 Final List
 
 [rewrite_local]
 ^https?:\/\/(www.)?(g|google)\.cn url 302 https://www.google.com
@@ -128,7 +130,7 @@ final, 🕹 终极清单
 [mitm]
 hostname=www.google.cn
 </pre>
-<h2>来源</h2><p><a href="https://www.v2ex.com/t/1081206">V2EX：圈 x 简单实现链式代理</a> · <a href="https://blog.itswincer.com/posts/quantumult-x-chain-proxy-setup/">itswincer：Quantumult X 的链式代理配置</a> · 规则集来源：<a href="https://github.com/blackmatrix7/ios_rule_script">blackmatrix7/ios_rule_script</a>、<a href="https://github.com/KOP-XIAO/QuantumultX">KOP-XIAO/QuantumultX</a>（resource-parser）</p></div>
+<h2>Sources</h2><p><a href="https://www.v2ex.com/t/1081206">V2EX: 圈 x 简单实现链式代理</a> · <a href="https://blog.itswincer.com/posts/quantumult-x-chain-proxy-setup/">itswincer: Quantumult X 的链式代理配置</a> · Rule sources: <a href="https://github.com/blackmatrix7/ios_rule_script">blackmatrix7/ios_rule_script</a>, <a href="https://github.com/KOP-XIAO/QuantumultX">KOP-XIAO/QuantumultX</a> (resource-parser)</p></div>
 </main>
 <footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
 <script src="../assets/app.js"></script>

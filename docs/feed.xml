@@ -6,12 +6,12 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
-      <title>Quantumult X 链式代理完全指南：原理与一套开箱即用的懒人配置</title>
+      <title>Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html</guid>
       <pubDate>2026-12-06T09:00:00+08:00</pubDate>
       <category>Security</category>
-      <description>以 V2EX 与 itswincer 的两篇链式代理教程为底，给出一套可直接导入的 Quantumult X 链式代理配置：机场做中转、自有 VPS 做落地，双重加密，附验证方法。</description>
+      <description>Built from two Chinese community tutorials on Quantumult X chain proxying, this guide explains how it works and gives a complete lazy config you can import directly: the airport acts as relay, your own VPS as the final hop, double encryption, with verification steps included.</description>
     </item>
     <item>
       <title>Qwen4-35B-A3B: open weights with a million-token window</title>
