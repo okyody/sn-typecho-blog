@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>TRIP: pretraining that thinks before it predicts</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-07-trip-thoughtful-pretraining.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-07-trip-thoughtful-pretraining.html</guid>
+      <pubDate>2026-12-07T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>Stanford&#x27;s TRIP trains a language model to reason before predicting each span of text, using the model&#x27;s own likelihood as the reward. On a 40-million-token corpus it matches standard continued pretraining trained on 1.94 times more data — and 3 times more at 8 billion parameters.</description>
+    </item>
+    <item>
       <title>Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html</guid>

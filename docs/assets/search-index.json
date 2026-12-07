@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "TRIP: pretraining that thinks before it predicts",
+      "url": "posts/2026-12-07-trip-thoughtful-pretraining.html",
+      "type": "post",
+      "date": "2026-12-07",
+      "category": "AI Models",
+      "excerpt": "Stanford's TRIP trains a language model to reason before predicting each span of text, using the model's own likelihood as the reward. On a 40-million-token corpus it matches standard continued pretraining trained on 1.94 times more data — and 3 times more at 8 billion parameters.",
+      "readingMinutes": 13,
+      "keywords": "TRIP: pretraining that thinks before it predicts AI Models Stanford's TRIP trains a language model to reason before predicting each span of text, using the model's own likelihood as the reward. On a 40-million-token corpus it matches standard continued pretraining trained on 1.94 times more data — and 3 times more at 8 billion parameters. TRIP: pretraining that thinks before it predicts · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS TRIP: pretraining that thinks before it predicts AI Models · 2026-12-07 · 0xPoet A Stanford team has shown that a language model can learn more from the same text by thinking before it predicts. Their method, TRIP (Thoughtful ReInforcement Pretraining), lets the model write a short chain of thought about what comes next, then predict the next span of text conditioned on that thought. In data-constrained continued pretraining on machine-learning papers, a 4-billion-parameter model trained this way matched a standard model trained on 1.94 times more unique tokens — and at 8 billion parameters the multiplier reached 3 times. The paper, by Jack Hsieh, Neil Band, Tengyu Ma, an"
+    },
+    {
       "title": "Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config",
       "url": "posts/2026-12-06-quantumult-x-chain-proxy-lazy-config.html",
       "type": "post",
@@ -100,7 +110,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice "
     },
     {
       "title": "Archive",
@@ -110,7 +120,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0"
     },
     {
       "title": "About",
@@ -130,7 +140,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Security",
