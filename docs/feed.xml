@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>SealKV: compress the cache after it stops moving</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-08-sealkv-sealed-kv-cache-compression.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-08-sealkv-sealed-kv-cache-compression.html</guid>
+      <pubDate>2026-12-08T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>SealKV waits for a block of KV-cache tokens to fill, subtracts the block&#x27;s shared offset, and trellis-codes the residual. The authors report near-lossless 3-bit caches and 3.44x peak decode throughput at 2 bits and 64K context, with important single-request and prefill caveats.</description>
+    </item>
+    <item>
       <title>TRIP: pretraining that thinks before it predicts</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-07-trip-thoughtful-pretraining.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-07-trip-thoughtful-pretraining.html</guid>
