@@ -1,40 +1,43 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap');
 
-/* 0xPoet — warm dark theme, always dark (does not follow the system).
-   Palette: page #161310, surface #201b15, surface-2 #2b251c,
-   text #ede6d6, dim #a79b85, border #3a332a, accent #e85d26. No gradients. */
+/* 0xPoet — dark olive-brown theme, always dark (fixed palette, does not
+   follow the visitor's browser light/dark setting). Colors sampled from
+   the user's reference screenshot, 2026-12-08.
+   Palette: page #2f2514, surface #291e00, surface-2 #3d3013,
+   text #d6d2cd, dim #a0988c, border #4d3f22, accent #ea6b39,
+   ribbon #b03f13. No gradients. */
 :root{color-scheme:dark}
-body{margin:0;background:#161310;color:#ede6d6;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
+body{margin:0;background:#2f2514;color:#d6d2cd;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
 h1,h2,h3,.brand{font-family:Archivo,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:800}
-a{color:#e85d26;text-decoration:none}
+a{color:#ea6b39;text-decoration:none}
 a:hover{text-decoration:underline}
-.topband,main,footer{max-width:780px;margin:0 auto;background:#201b15}
-.topband{padding:10px 0 0;border-bottom:1px solid #3a332a}
+.topband,main,footer{max-width:780px;margin:0 auto;background:#291e00}
+.topband{padding:10px 0 0;border-bottom:1px solid #4d3f22}
 .topband .wrap{display:flex;justify-content:space-between;align-items:flex-start;padding:0 28px 8px 54px}
-.brand{font-size:54px;line-height:1;font-weight:900;color:#ede6d6}
+.brand{font-size:54px;line-height:1;font-weight:900;color:#d6d2cd}
 .topband nav{text-align:right;font-size:13px;font-weight:700;line-height:1.35}
-.topband nav a{display:block;color:#ede6d6}
-.ribbon{margin:4px 0 0 28px;padding:7px 18px;text-align:right;font-size:14px;font-weight:700;color:#fff;background:#e85d26}
-.ribbon a{color:#fff}
+.topband nav a{display:block;color:#d6d2cd}
+.ribbon{margin:4px 0 0 28px;padding:7px 18px;text-align:right;font-size:14px;font-weight:700;color:#f7f2e8;background:#b03f13}
+.ribbon a{color:#f7f2e8}
 main{padding:22px 54px 30px;box-sizing:border-box}
 main p a{text-decoration:underline;text-underline-offset:2px}
 h1{font-size:28px;line-height:1.25}
 h2{font-size:24px;margin:26px 0 10px}
-h2 a{color:#ede6d6}
-h2 a:hover{color:#e85d26}
+h2 a{color:#d6d2cd}
+h2 a:hover{color:#ea6b39}
 .row{display:flex;gap:18px;margin:5px 0}
-.row a{color:#ede6d6}
-.row a:hover{color:#e85d26}
-.date{flex:0 0 92px;color:#a79b85;font-size:13px;padding-top:2px}
-.post-meta{margin-bottom:20px;color:#a79b85}
-footer{padding:0 54px 30px;box-sizing:border-box;color:#a79b85}
-footer hr{border:none;border-top:1px solid #3a332a}
-pre{overflow:auto;border:1px solid #3a332a;background:#2b251c;padding:12px;border-radius:12px}
+.row a{color:#d6d2cd}
+.row a:hover{color:#ea6b39}
+.date{flex:0 0 92px;color:#a0988c;font-size:13px;padding-top:2px}
+.post-meta{margin-bottom:20px;color:#a0988c}
+footer{padding:0 54px 30px;box-sizing:border-box;color:#a0988c}
+footer hr{border:none;border-top:1px solid #4d3f22}
+pre{overflow:auto;border:1px solid #4d3f22;background:#3d3013;padding:12px;border-radius:12px}
 code{font-family:Consolas,Menlo,monospace}
-p code{background:#2b251c;padding:1px 5px;border-radius:6px}
-.reading-progress{position:fixed;top:0;left:0;height:2px;background:#e85d26;width:0}
+p code{background:#3d3013;padding:1px 5px;border-radius:6px}
+.reading-progress{position:fixed;top:0;left:0;height:2px;background:#ea6b39;width:0}
 @media(max-width:640px){.brand{font-size:38px}.topband .wrap{padding-left:20px}main,footer{padding-left:20px;padding-right:20px}.row{gap:10px}.date{flex-basis:76px}}
 .pagination{margin-top:22px;font-size:14px}
-.pagination a{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:12px;background:#2b251c;color:#ede6d6;font-weight:700}
-.pagination a:hover{background:#e85d26;color:#fff;text-decoration:none}
-.pagination .current{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:12px;background:#e85d26;color:#fff;font-weight:700}
+.pagination a{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:12px;background:#3d3013;color:#d6d2cd;font-weight:700}
+.pagination a:hover{background:#b03f13;color:#f7f2e8;text-decoration:none}
+.pagination .current{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:12px;background:#b03f13;color:#f7f2e8;font-weight:700}
