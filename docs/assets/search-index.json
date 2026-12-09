@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "ARIS: a dial for reasoning effort, hidden in the stop token",
+      "url": "posts/2026-12-09-aris-reasoning-effort-dial.html",
+      "type": "post",
+      "date": "2026-12-09",
+      "category": "AI Models",
+      "excerpt": "A December 7 arXiv paper reports that masking attention to a pre-inserted reasoning-termination boundary gives existing LLMs and MLLMs fine-grained effort control without parameter updates: mean token reductions of 32.9% (text) and 35.4% (multimodal), with small accuracy gains.",
+      "readingMinutes": 13,
+      "keywords": "ARIS: a dial for reasoning effort, hidden in the stop token AI Models A December 7 arXiv paper reports that masking attention to a pre-inserted reasoning-termination boundary gives existing LLMs and MLLMs fine-grained effort control without parameter updates: mean token reductions of 32.9% (text) and 35.4% (multimodal), with small accuracy gains. ARIS: a dial for reasoning effort, hidden in the stop token · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS ARIS: a dial for reasoning effort, hidden in the stop token AI Models · 2026-12-09 · 0xPoet Most reasoning models offer effort as a coarse switch: think, or do not; low, medium, high. A December 7 arXiv paper by Weiyang Huang and colleagues suggests the switch was never the natural interface. Inside existing LLMs and multimodal models, they report, there is already a finer dial — attention to a pre-inserted reasoning-termination boundary. Mask that attention selectively and the model reasons for a shorter or longer stretch, with no parameter updates at all. Across 13 model configurations and 8 benchmarks, the authors report up to 77.6% fewer tokens than native "
+    },
+    {
       "title": "SealKV: compress the cache after it stops moving",
       "url": "posts/2026-12-08-sealkv-sealed-kv-cache-compression.html",
       "type": "post",
@@ -120,7 +130,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its po"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-p"
     },
     {
       "title": "Archive",
@@ -130,7 +140,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec "
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 Dec 3 2026 Gemi"
     },
     {
       "title": "About",
@@ -150,7 +160,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Security",

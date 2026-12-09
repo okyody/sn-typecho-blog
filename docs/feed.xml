@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>ARIS: a dial for reasoning effort, hidden in the stop token</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-09-aris-reasoning-effort-dial.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-09-aris-reasoning-effort-dial.html</guid>
+      <pubDate>2026-12-09T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>A December 7 arXiv paper reports that masking attention to a pre-inserted reasoning-termination boundary gives existing LLMs and MLLMs fine-grained effort control without parameter updates: mean token reductions of 32.9% (text) and 35.4% (multimodal), with small accuracy gains.</description>
+    </item>
+    <item>
       <title>SealKV: compress the cache after it stops moving</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-08-sealkv-sealed-kv-cache-compression.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-08-sealkv-sealed-kv-cache-compression.html</guid>
