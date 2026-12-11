@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "SALT: say no once, at the door, and the server survives the rush",
+      "url": "posts/2026-12-11-salt-fail-fast-session-admission.html",
+      "type": "post",
+      "date": "2026-12-11",
+      "category": "AI Models",
+      "excerpt": "A December 7 arXiv paper proposes SALT, session admission via life tables: decide once, at a session's first request, whether a prefix-cached vLLM node can afford it — and never reject a turn of an admitted session. In 23 overload runs it never collapsed; vLLM's default scheduler collapsed in 22.",
+      "readingMinutes": 14,
+      "keywords": "SALT: say no once, at the door, and the server survives the rush AI Models A December 7 arXiv paper proposes SALT, session admission via life tables: decide once, at a session's first request, whether a prefix-cached vLLM node can afford it — and never reject a turn of an admitted session. In 23 overload runs it never collapsed; vLLM's default scheduler collapsed in 22. SALT: say no once, at the door, and the server survives the rush · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS SALT: say no once, at the door, and the server survives the rush AI Models · 2026-12-11 · 0xPoet Every serving stack has a load level past which it stops degrading gracefully and starts failing completely. A December 7 arXiv paper by Jie Dai and colleagues names the version of that cliff that now haunts LLM serving: a node running prefix-cached inference is metastable. A short burst of overload can collapse it — cache hits and goodput fall to zero and stay there long after the load has subsided. Their fix, SALT (Session Admission via Life Tables), is deliberately boring in the best sense: decide once, at a session's first request, whether the node can affo"
+    },
+    {
       "title": "Bi-SSD: the draft model was inside the model all along",
       "url": "posts/2026-12-10-bi-ssd-self-speculative-decoding.html",
       "type": "post",
@@ -140,7 +150,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quan"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: t"
     },
     {
       "title": "Archive",
@@ -150,7 +160,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 4 2026"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026"
     },
     {
       "title": "About",
@@ -170,7 +180,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Amazon Ergo: open weights compete on speed and cost 0xPoet — bits, papers, and v"
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Ama"
     },
     {
       "title": "Security",
