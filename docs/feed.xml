@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>Sound first, style second: an agent-run pipeline for one-minute AI video</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-antigravity-agent-video-pipeline.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-antigravity-agent-video-pipeline.html</guid>
+      <pubDate>2026-12-13T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>A paid one-minute poetry film, produced end to end by an agent orchestrating free tools: voice and music locked before a single frame, one style chosen before the storyboard, 19 shots across five acts, and FFmpeg as the editor. A reusable method, with the real credit math.</description>
+    </item>
+    <item>
       <title>The loopback trick: how iOS sideloading survived LocalDevVPN&#x27;s removal</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-localdevvpn-loopback-alternatives.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-localdevvpn-loopback-alternatives.html</guid>

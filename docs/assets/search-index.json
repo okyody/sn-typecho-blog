@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "Sound first, style second: an agent-run pipeline for one-minute AI video",
+      "url": "posts/2026-12-13-antigravity-agent-video-pipeline.html",
+      "type": "post",
+      "date": "2026-12-13",
+      "category": "AI Models",
+      "excerpt": "A paid one-minute poetry film, produced end to end by an agent orchestrating free tools: voice and music locked before a single frame, one style chosen before the storyboard, 19 shots across five acts, and FFmpeg as the editor. A reusable method, with the real credit math.",
+      "readingMinutes": 14,
+      "keywords": "Sound first, style second: an agent-run pipeline for one-minute AI video AI Models A paid one-minute poetry film, produced end to end by an agent orchestrating free tools: voice and music locked before a single frame, one style chosen before the storyboard, 19 shots across five acts, and FFmpeg as the editor. A reusable method, with the real credit math. Sound first, style second: an agent-run pipeline for one-minute AI video · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Sound first, style second: an agent-run pipeline for one-minute AI video AI Models · 2026-12-13 · 0xPoet Most AI-video tutorials start with a prompt and a prayer. A more useful specimen is a paid job: a teacher commissioned a roughly one-minute opening film for a public class on classical Chinese poetry — five lines from five poems (《春晓》, 《无题》, 《月夜忆舍弟》, 《雨霖铃》, 《虞美人》), mood imagery only, with the verse itself on screen. The producer, 图图 Elle (@Elleelledu), documented the whole build in a post titled 《Antigravity 全自动做视频超小白教程》 (\"a complete-beginner tutorial for fully automated video with Antigravity\"). No editing software was opened at any point. What"
+    },
+    {
       "title": "The loopback trick: how iOS sideloading survived LocalDevVPN's removal",
       "url": "posts/2026-12-13-localdevvpn-loopback-alternatives.html",
       "type": "post",
@@ -180,7 +190,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How "
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining th"
     },
     {
       "title": "Archive",
@@ -190,7 +200,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use L"
     },
     {
       "title": "About",
@@ -210,7 +220,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice"
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: "
     },
     {
       "title": "Security",
