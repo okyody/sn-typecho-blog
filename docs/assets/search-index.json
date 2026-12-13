@@ -3,6 +3,36 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "The loopback trick: how iOS sideloading survived LocalDevVPN's removal",
+      "url": "posts/2026-12-13-localdevvpn-loopback-alternatives.html",
+      "type": "post",
+      "date": "2026-12-13",
+      "category": "Security",
+      "excerpt": "LocalDevVPN was pulled from the App Store worldwide, and sideloading it back does not work. The packet-reflection trick it pioneered does: six replacement setups, from the free sing-box MT to reflected routes in Shadowrocket, Surge, Quantumult X, Loon, and Egern.",
+      "readingMinutes": 14,
+      "keywords": "The loopback trick: how iOS sideloading survived LocalDevVPN's removal Security LocalDevVPN was pulled from the App Store worldwide, and sideloading it back does not work. The packet-reflection trick it pioneered does: six replacement setups, from the free sing-box MT to reflected routes in Shadowrocket, Surge, Quantumult X, Loon, and Egern. The loopback trick: how iOS sideloading survived LocalDevVPN's removal · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS The loopback trick: how iOS sideloading survived LocalDevVPN's removal Security · 2026-12-13 · 0xPoet LocalDevVPN was removed from the App Store worldwide this month, and the obvious workaround — sideload the .ipa back onto the phone — does not work. A free personal Apple ID cannot grant the NetworkExtension entitlement, so a self-signed copy cannot raise its virtual network interface at all; the app installs and then does nothing. That sounds like the end of computer-free sideloading refreshes. It is not, because LocalDevVPN was never the clever part. The clever part is a packet-reflection trick, and any tool that can run a packet tunnel on iOS can "
+    },
+    {
+      "title": "SnapClaw: permissions that expire at every step",
+      "url": "posts/2026-12-13-snapclaw-stepwise-least-privilege.html",
+      "type": "post",
+      "date": "2026-12-13",
+      "category": "Security",
+      "excerpt": "A December 10 arXiv paper introduces SnapClaw, a framework that gives tool-using LLM agents only the permissions each workflow step needs, then revokes all of them before the next step: defense success rises from 43.6% to 96.4% on 140 adversarial tasks, with 97.5% benign-task success.",
+      "readingMinutes": 13,
+      "keywords": "SnapClaw: permissions that expire at every step Security A December 10 arXiv paper introduces SnapClaw, a framework that gives tool-using LLM agents only the permissions each workflow step needs, then revokes all of them before the next step: defense success rises from 43.6% to 96.4% on 140 adversarial tasks, with 97.5% benign-task success. SnapClaw: permissions that expire at every step · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS SnapClaw: permissions that expire at every step Security · 2026-12-13 · 0xPoet Most agent platforms hand the model a keyring at the start of a task and take it back at the end. For the whole run, the agent can read the files, call the APIs, and touch the network services the task might need at any point — including the points that have already passed. That is convenient, and it is exactly what an indirect prompt injection wants: a poisoned web page read in step five can spend permissions that were granted for step one. A December 10 arXiv paper by Yifei Wang and colleagues at Shanghai Jiao Tong University and Ant Group proposes the opposite discipline. SnapClaw grants each"
+    },
+    {
+      "title": "StateCake: fork the beam, keep one copy of the state",
+      "url": "posts/2026-12-12-statecake-versioned-recurrent-state.html",
+      "type": "post",
+      "date": "2026-12-12",
+      "category": "AI Models",
+      "excerpt": "A December 9 arXiv paper introduces StateCake, a runtime and compiler that lets branched inference share recurrent model state instead of copying it at every fork: up to 152x less peak branch-state memory in beam search with Sparse Delta Memory, and 32.5x in parallel sampling.",
+      "readingMinutes": 13,
+      "keywords": "StateCake: fork the beam, keep one copy of the state AI Models A December 9 arXiv paper introduces StateCake, a runtime and compiler that lets branched inference share recurrent model state instead of copying it at every fork: up to 152x less peak branch-state memory in beam search with Sparse Delta Memory, and 32.5x in parallel sampling. StateCake: fork the beam, keep one copy of the state · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS StateCake: fork the beam, keep one copy of the state AI Models · 2026-12-12 · 0xPoet Beam search and parallel sampling both do the same thing: grow several candidate continuations from one shared prefix, then keep the best. On a Transformer this is cheap, because the KV cache is append-only — branches share the prefix's cache and only their own new tokens cost memory. Recurrent models have no such luck. Their state is a fixed-size vector that gets updated in place with every token, so forking a branch means copying the whole state first. Fork often enough and the copies eat the GPU. A December 9 arXiv paper by Feiyang Wu, Zhuohang Bian, and Youwei Zhuo offers a way ou"
+    },
+    {
       "title": "SALT: say no once, at the door, and the server survives the rush",
       "url": "posts/2026-12-11-salt-fail-fast-session-admission.html",
       "type": "post",
@@ -150,7 +180,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: t"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How "
     },
     {
       "title": "Archive",
@@ -160,7 +190,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 5 2026"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2"
     },
     {
       "title": "About",
@@ -180,7 +210,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice systems start competing on uninterrupted thinking Dec 2 2026 Ama"
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: a 2.74-trillion-parameter model reaches the API first Dec 3 2026 Gemini 4 Live: voice"
     },
     {
       "title": "Security",
@@ -190,7 +220,7 @@
       "category": "Security",
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",

@@ -6,6 +6,30 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>The loopback trick: how iOS sideloading survived LocalDevVPN&#x27;s removal</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-localdevvpn-loopback-alternatives.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-localdevvpn-loopback-alternatives.html</guid>
+      <pubDate>2026-12-13T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>LocalDevVPN was pulled from the App Store worldwide, and sideloading it back does not work. The packet-reflection trick it pioneered does: six replacement setups, from the free sing-box MT to reflected routes in Shadowrocket, Surge, Quantumult X, Loon, and Egern.</description>
+    </item>
+    <item>
+      <title>SnapClaw: permissions that expire at every step</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-snapclaw-stepwise-least-privilege.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-13-snapclaw-stepwise-least-privilege.html</guid>
+      <pubDate>2026-12-13T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>A December 10 arXiv paper introduces SnapClaw, a framework that gives tool-using LLM agents only the permissions each workflow step needs, then revokes all of them before the next step: defense success rises from 43.6% to 96.4% on 140 adversarial tasks, with 97.5% benign-task success.</description>
+    </item>
+    <item>
+      <title>StateCake: fork the beam, keep one copy of the state</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-12-statecake-versioned-recurrent-state.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-12-statecake-versioned-recurrent-state.html</guid>
+      <pubDate>2026-12-12T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>A December 9 arXiv paper introduces StateCake, a runtime and compiler that lets branched inference share recurrent model state instead of copying it at every fork: up to 152x less peak branch-state memory in beam search with Sparse Delta Memory, and 32.5x in parallel sampling.</description>
+    </item>
+    <item>
       <title>SALT: say no once, at the door, and the server survives the rush</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-11-salt-fail-fast-session-admission.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-11-salt-fail-fast-session-admission.html</guid>
