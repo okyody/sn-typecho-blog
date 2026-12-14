@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "The Mathematics of Impossible Geometry in Isometric Puzzle Games",
+      "url": "posts/2026-12-14-impossible-geometry-isometric-puzzle-games.html",
+      "type": "post",
+      "date": "2026-12-14",
+      "category": "Mathematics",
+      "excerpt": "Impossible architecture in isometric puzzle games is a designed mismatch between a two-dimensional image and a stateful movement graph: projection kernels hide depth, mechanisms choose which edges exist, and breadth-first search over the product state space checks whether a level is actually solvable.",
+      "readingMinutes": 44,
+      "keywords": "The Mathematics of Impossible Geometry in Isometric Puzzle Games Mathematics Impossible architecture in isometric puzzle games is a designed mismatch between a two-dimensional image and a stateful movement graph: projection kernels hide depth, mechanisms choose which edges exist, and breadth-first search over the product state space checks whether a level is actually solvable. The Mathematics of Impossible Geometry in Isometric Puzzle Games · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS The Mathematics of Impossible Geometry in Isometric Puzzle Games Mathematics · 2026-12-14 · 0xPoet I used to think the hard part of an isometric puzzle game was drawing a convincing world. You pick a projection, make some stairs, put a little person on them, and let the player find a route through the scene. Then you try to make a route that looks continuous but is only sometimes traversable. That changes the problem. The scene is no longer a picture of a fixed three-dimensional world. It is a picture of a system whose geometry depends on state. A staircase can connect two places when a switch is pressed and separate them when it is released. Two platforms"
+    },
+    {
       "title": "Sound first, style second: an agent-run pipeline for one-minute AI video",
       "url": "posts/2026-12-13-antigravity-agent-video-pipeline.html",
       "type": "post",
@@ -190,7 +200,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining th"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 Sea"
     },
     {
       "title": "Archive",
@@ -200,7 +210,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use L"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 20"
     },
     {
       "title": "About",
@@ -231,6 +241,16 @@
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
       "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
+    },
+    {
+      "title": "Mathematics",
+      "url": "categories/mathematics.html",
+      "type": "page",
+      "date": "2026-12-05",
+      "category": "Mathematics",
+      "excerpt": "All posts in the Mathematics category on 0xPoet.",
+      "readingMinutes": 1,
+      "keywords": "Mathematics Mathematics All posts in the Mathematics category on 0xPoet. Mathematics · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Mathematics Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",

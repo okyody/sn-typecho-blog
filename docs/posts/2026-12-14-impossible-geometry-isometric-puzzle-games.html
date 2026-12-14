@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mathematics of Impossible Geometry in Isometric Puzzle Games · 0xPoet</title>
+<meta name="description" content="Impossible architecture in isometric puzzle games is a designed mismatch between a two-dimensional image and a stateful movement graph: projection kernels hide depth, mechanisms choose which edges exist, and breadth-first search over the product state space checks whether a level is actually solvable.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-14-impossible-geometry-isometric-puzzle-games.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.math-display{overflow-x:auto;text-align:center;padding:4px 0}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>The Mathematics of Impossible Geometry in Isometric Puzzle Games</h1>
+<div class="post-meta"><span>Mathematics</span> · <time datetime="2026-12-14">2026-12-14</time> · 0xPoet</div>
+<div class="article-body">
+<p>I used to think the hard part of an isometric puzzle game was drawing a convincing world. You pick a projection, make some stairs, put a little person on them, and let the player find a route through the scene.</p>
+<p>Then you try to make a route that looks continuous but is only sometimes traversable.</p>
+<p>That changes the problem. The scene is no longer a picture of a fixed three-dimensional world. It is a picture of a system whose geometry depends on state. A staircase can connect two places when a switch is pressed and separate them when it is released. Two platforms can overlap on the screen while being nowhere near one another in the world. A character can appear to climb a tower while moving along a path that makes no sense in ordinary Euclidean space.</p>
+<p>I find it useful to separate three things that games often draw as one:</p>
+<ol><li>the <strong>world</strong>, where platforms and characters occupy positions;</li><li>the <strong>image</strong>, where the camera maps world positions to pixels;</li><li>the <strong>rules</strong>, which say which world positions are connected in the current state.</li></ol>
+<p>The interesting mathematics lives in the gaps between those three.</p>
+<h2>Projection has a kernel</h2>
+<p>Let the world use coordinates \((x,y,z)\). An isometric-looking projection is a linear map from three dimensions to two:</p>
+<p class="math-display">\[
+P:\mathbb{R}^3 \rightarrow \mathbb{R}^2.
+\]</p>
+<p>One common choice, ignoring scale, is</p>
+<p class="math-display">\[
+P(x,y,z) =
+\begin{bmatrix}
+1 &amp; -1 &amp; 0 \\
+1 &amp; 1 &amp; -2
+\end{bmatrix}
+\begin{bmatrix}
+x\\y\\z
+\end{bmatrix}
+=
+\begin{bmatrix}
+x-y\\
+x+y-2z
+\end{bmatrix}.
+\]</p>
+<p>The two columns for the horizontal axes have equal length and meet at a \(90^\circ\) angle in world space. On screen, the \(x\) and \(y\) axes appear as diagonal directions. The vertical axis appears vertical relative to them, though the exact coefficients vary with the chosen camera and pixel aspect ratio.</p>
+<p>The important fact is that \(P\) maps three coordinates to two. Unless the world is restricted to a surface, some information must disappear. In linear algebra terms, the map has a nontrivial <strong>kernel</strong>: the set of world displacements that project to zero.</p>
+<p>To find it, solve</p>
+<p class="math-display">\[
+P
+\begin{bmatrix}
+a\\b\\c
+\end{bmatrix}
+=
+\begin{bmatrix}
+0\\0
+\end{bmatrix}.
+\]</p>
+<p>The equations are</p>
+<p class="math-display">\[
+a-b=0
+\]</p>
+<p>and</p>
+<p class="math-display">\[
+a+b-2c=0.
+\]</p>
+<p>The first gives \(a=b\); substituting into the second gives \(c=a\). So</p>
+<p class="math-display">\[
+\ker(P)=\operatorname{span}\{(1,1,1)\}.
+\]</p>
+<p>That is the camera’s viewing direction in this coordinate convention. Moving a point by \(\lambda(1,1,1)\) does not change its screen position:</p>
+<p class="math-display">\[
+P(x+\lambda,y+\lambda,z+\lambda)
+= P(x,y,z)+\lambda P(1,1,1)
+= P(x,y,z).
+\]</p>
+<p>The point has moved in the world, but it has not moved in the image.</p>
+<p>This is not a rendering bug. It is the defining ambiguity of the projection. Every pixel corresponds, in general, to a whole line of possible world positions:</p>
+<p class="math-display">\[
+P^{-1}(u,v) = p_0 + \lambda(1,1,1),
+\]</p>
+<p>where \(p_0\) is one point that projects to \((u,v)\). A player’s eye can interpret one object as being behind another, or above it, even when those configurations differ by a displacement the camera cannot show.</p>
+<p>The particular vector \((1,1,1)\) depends on the coordinate basis. In a more general camera model, the projection matrix may have a different kernel direction \(d\), but the principle is unchanged:</p>
+<p class="math-display">\[
+P d = 0.
+\]</p>
+<p>Any displacement parallel to \(d\) is invisible to the camera.</p>
+<p>That invisibility is the raw material for impossible architecture. It also means a screenshot cannot tell us whether two visible pieces of geometry touch.</p>
+<h2>A projected intersection is not a world intersection</h2>
+<p>Consider two points:</p>
+<p class="math-display">\[
+A=(1,1,1), \qquad B=(3,3,3).
+\]</p>
+<p>Their difference is</p>
+<p class="math-display">\[
+B-A=(2,2,2)=2(1,1,1),
+\]</p>
+<p>so</p>
+<p class="math-display">\[
+P(A)=P(B).
+\]</p>
+<p>They occupy exactly the same screen position. But in the world, they are two units apart along each axis. If a character stands at \(A\), that does not imply it can reach \(B\).</p>
+<p>More generally, two world points \(p\) and \(q\) project to the same screen position exactly when</p>
+<p class="math-display">\[
+P(p)=P(q)
+\iff p-q \in \ker(P).
+\]</p>
+<p>A projection can also make two <strong>segments</strong> cross in the image when their world points do not intersect. If the projected segments are</p>
+<p class="math-display">\[
+P(a+t(b-a)), \quad P(c+s(d-c))
+\]</p>
+<p>for \(t,s \in [0,1]\), a screen crossing means there are values \(t,s\) such that</p>
+<p class="math-display">\[
+P(a+t(b-a)) = P(c+s(d-c)).
+\]</p>
+<p>This implies</p>
+<p class="math-display">\[
+a+t(b-a)-c-s(d-c) \in \ker(P),
+\]</p>
+<p>not that the vector on the left is zero. The difference may be any multiple of the viewing direction. Screen-space intersection is therefore weaker than world-space intersection.</p>
+<p>This distinction matters even in a perfectly ordinary game. A character sprite may overlap a bridge that is actually behind it. A shadow may appear to touch a platform while sitting on a lower floor. If the game decides interaction from pixel overlap, it has mistaken a drawing for a world model.</p>
+<p>A robust game usually gives the character a logical position independent of its sprite. It might draw the character at \(P(p)\), but collision and movement use \(p\), or more commonly use a discrete node \(v\) associated with a platform. The rendered image is a projection of that model; it is not the model itself.</p>
+<h2>Penrose stairs are a graph with conditional edges</h2>
+<p>A normal level can be represented as a graph. Let</p>
+<p class="math-display">\[
+G=(V,E)
+\]</p>
+<p>where each vertex is a walkable location, such as a platform endpoint, stair landing, or room center. An edge says that a character can walk from one location to another.</p>
+<p>For a simple staircase, the graph might be:</p>
+<p class="math-display">\[
+A \longleftrightarrow B \longleftrightarrow C.
+\]</p>
+<p>If each edge is a physical connection, the graph should correspond to some consistent embedding of the level in three-dimensional space. For example, an edge from \(A\) to \(B\) can be a horizontal walkway, a ramp, or a staircase whose endpoint heights differ.</p>
+<p>A Penrose staircase creates a problem if we insist that all its visual joins are ordinary world-space joins. Each local segment can look plausible, while the loop as a whole demands a contradiction.</p>
+<p>Suppose a closed visual loop contains four stair segments. As we walk around it, each segment appears to rise by one unit. If height is a single-valued world coordinate \(z\), then the total height change around a closed loop must be zero:</p>
+<p class="math-display">\[
+\sum_{e \in C} \Delta z(e)=0.
+\]</p>
+<p>But the visual loop asks for</p>
+<p class="math-display">\[
+1+1+1+1=4.
+\]</p>
+<p>A real set of stairs cannot satisfy both conditions. The contradiction is not in any one staircase. It is in the loop constraint.</p>
+<p>Games can produce the visual effect by refusing to make every apparent join a fixed geometric connection. Instead, treat the picture as a graph whose edges are conditional.</p>
+<p>Let \(V\) be the set of logical platform locations, and let each possible connection \(e\) have a predicate \(g_e(s)\), where \(s\) is the current game state. Then the traversable graph is</p>
+<p class="math-display">\[
+G_s=(V,E_s), \qquad
+E_s=\{e \mid g_e(s)=\text{true}\}.
+\]</p>
+<p>The state may include a switch setting, a movable column’s position, the character’s location, or a mechanism mode. A bridge edge could be defined by</p>
+<p class="math-display">\[
+g_{\text{bridge}}(s) =
+\begin{cases}
+1 &amp; \text{if switch}=1\\
+0 &amp; \text{if switch}=0.
+\end{cases}
+\]</p>
+<p>The bridge is drawn in both states. It is traversable in only one.</p>
+<p>This is a convenient mathematical account of optical architecture. The image presents a stable scene, but the graph of movement changes with state. A game can even make a connection appear continuous in the image while its edge predicate is false.</p>
+<p>There are several ways to build that effect:</p>
+<ul><li>two regions can occupy different logical layers while projecting to the same place;</li><li>a segment can be a bridge only when a mechanism is in a particular mode;</li><li>an apparent join can lead to a different node depending on the side from which the character approaches;</li><li>a platform can be drawn as one connected object while the game model treats it as multiple walkable regions.</li></ul>
+<p>Each technique makes a different promise to the player. The art suggests a possible route; the rules decide whether it exists.</p>
+<h2>Visual connectivity and geometric connectivity are different relations</h2>
+<p>It helps to define connectivity in terms of relations rather than pictures.</p>
+<p>Let \(W\) be a set of points in the world and let \(Q \subseteq W\) be the walkable surface. Two points \(p,q \in Q\) are <strong>geometrically connected</strong> if there is a continuous path</p>
+<p class="math-display">\[
+\gamma:[0,1]\rightarrow Q
+\]</p>
+<p>such that</p>
+<p class="math-display">\[
+\gamma(0)=p,\qquad \gamma(1)=q.
+\]</p>
+<p>This is the usual topological notion of path connectivity, adapted to the walkable world.</p>
+<p>Now define a screen-space visual relation. Let \(R\) be the rendered walkable region, and let \(D\subseteq\mathbb{R}^2\) be the visible pixels classified as floor, bridge, or stair. A viewer might treat two pieces as visually connected when their rendered boundaries touch:</p>
+<p class="math-display">\[
+\partial D_1 \cap \partial D_2 \neq \varnothing.
+\]</p>
+<p>That is a deliberately weak definition. A stronger one might ask whether there is a continuous curve inside \(D\) between their projected locations. Either way, the relationship is about pixels.</p>
+<p>Let \(P(Q)\) be the projection of the walkable world. Because projection discards a dimension, the following implication is generally false:</p>
+<p class="math-display">\[
+P(p) \text{ and } P(q) \text{ are visually connected}
+\;\not\Rightarrow\;
+p \text{ and } q \text{ are geometrically connected}.
+\]</p>
+<p>The reverse implication can also fail in a useful way. Two world-connected points may be partially hidden, so the visible floor pixels do not show an unbroken route. Occlusion can interrupt the image of a valid path.</p>
+<p>The distinction becomes clearer with a discrete graph model. Let \(V\) be platform nodes. Define two adjacency matrices:</p>
+<p class="math-display">\[
+A^{\text{world}}_{ij}(s)=1
+\]</p>
+<p>when the game rules permit movement from node \(i\) to node \(j\) in state \(s\), and</p>
+<p class="math-display">\[
+A^{\text{image}}_{ij}=1
+\]</p>
+<p>when the rendered surfaces appear to meet.</p>
+<p>There is no requirement that these matrices be equal. A puzzle may intentionally have</p>
+<p class="math-display">\[
+A^{\text{image}}_{ij}=1,\qquad A^{\text{world}}_{ij}(s)=0
+\]</p>
+<p>for a misleading connection. A mechanism may later make the world adjacency turn on:</p>
+<p class="math-display">\[
+A^{\text{world}}_{ij}(s&#x27;)=1.
+\]</p>
+<p>That mismatch is a design tool. It gives the player a reason to form a hypothesis and test it.</p>
+<p>It is also a source of accidental unfairness. If every visible join is sometimes fake, the player cannot build a reliable mental model. A good level teaches a small set of rules and then lets the player use them. For example, perhaps blue stairs are conditional, while stone stairs always connect. Then the image has a grammar, and the player can reason about it.</p>
+<h2>Movement lives on a graph; the sprite lives in the image</h2>
+<p>A character does not need to move in continuous three-dimensional space to feel like it does. It can move between graph nodes and animate along a path chosen for presentation.</p>
+<p>Let a character’s logical state be a node \(v\in V\). For an edge \(e=(v_i,v_j)\), store a path curve</p>
+<p class="math-display">\[
+\gamma_e:[0,1]\rightarrow\mathbb{R}^3.
+\]</p>
+<p>During an animation of duration \(T\), use</p>
+<p class="math-display">\[
+p(t)=\gamma_e\left(\operatorname{ease}\left(\frac{t}{T}\right)\right)
+\]</p>
+<p>and draw the character at</p>
+<p class="math-display">\[
+u(t)=P(p(t)).
+\]</p>
+<p>The path curve can climb a staircase, hop a gap, or move behind a pillar. The logical transition is still just</p>
+<p class="math-display">\[
+v_i \rightarrow v_j.
+\]</p>
+<p>That separation makes it easier to control gameplay. The graph answers “can the character move?” The animation answers “what should that movement look like?”</p>
+<p>If there are moving objects or mechanisms, the character’s node alone is not enough to describe the game. The full state might be</p>
+<p class="math-display">\[
+s=(v,m_1,m_2,\ldots,m_k),
+\]</p>
+<p>where \(v\) is the character location and each \(m_i\) is a mechanism mode.</p>
+<p>Suppose there are two switches \(a,b\in\{0,1\}\). A bridge is open when exactly one switch is on:</p>
+<p class="math-display">\[
+g_{\text{bridge}}(a,b)=a\oplus b.
+\]</p>
+<p>The state is now</p>
+<p class="math-display">\[
+s=(v,a,b).
+\]</p>
+<p>A movement transition can be written as</p>
+<p class="math-display">\[
+(v,a,b)\rightarrow(v&#x27;,a,b)
+\]</p>
+<p>if the edge \((v,v&#x27;)\) is enabled by the current mechanism settings. A switch transition might be</p>
+<p class="math-display">\[
+(v,a,b)\rightarrow(v,1-a,b)
+\]</p>
+<p>if the character is standing on the switch at node \(v\).</p>
+<p>This is a finite-state machine. Its state graph may be much larger than the visible level graph, because every mechanism configuration creates a different movement graph.</p>
+<p>That is why “the level is a graph” is often too simple. The more accurate model is a graph of product states:</p>
+<p class="math-display">\[
+\mathcal{S}=V \times M,
+\]</p>
+<p>where \(M\) is the set of mechanism configurations. A state in \(\mathcal{S}\) records both where the character is and how the world is arranged.</p>
+<h2>A numeric example</h2>
+<p>Consider five platform nodes:</p>
+<p class="math-display">\[
+V=\{A,B,C,D,G\}.
+\]</p>
+<p>The goal is \(G\). The character starts at \(A\). There is a switch at \(B\), represented by a bit \(m\in\{0,1\}\).</p>
+<p>Fixed edges are:</p>
+<p class="math-display">\[
+A\leftrightarrow B,\quad
+B\leftrightarrow C,\quad
+C\leftrightarrow D,\quad
+D\leftrightarrow G.
+\]</p>
+<p>The edge \(C\leftrightarrow D\) is only usable when the switch is on. The image shows a staircase from \(C\) to \(D\) in both switch states, but the actual condition is</p>
+<p class="math-display">\[
+g_{CD}(m)=m.
+\]</p>
+<p>If movement is one edge at a time and pressing the switch toggles \(m\) while the character stands at \(B\), a state is \((v,m)\). There are at most</p>
+<p class="math-display">\[
+|V|\cdot|M|=5\cdot2=10
+\]</p>
+<p>states.</p>
+<p>The start is</p>
+<p class="math-display">\[
+(A,0)
+\]</p>
+<p>and the goal set is</p>
+<p class="math-display">\[
+\{(G,0),(G,1)\}.
+\]</p>
+<p>A valid route is</p>
+<p class="math-display">\[
+(A,0)\rightarrow(B,0)\rightarrow(B,1)\rightarrow(C,1)
+\rightarrow(D,1)\rightarrow(G,1).
+\]</p>
+<p>The route has five actions. The second action changes the switch without changing location.</p>
+<p>Notice that there is no edge \((C,0)\rightarrow(D,0)\), even though the screenshot looks the same in both cases. The visual graph has an apparent connection; the state-dependent movement graph does not.</p>
+<p>This toy level has only ten states, so we can inspect it by hand. Real levels quickly become larger. With \(n\) character positions and \(k\) binary mechanisms, the crude upper bound is</p>
+<p class="math-display">\[
+n2^k.
+\]</p>
+<p>With 30 nodes and 8 switches, that is</p>
+<p class="math-display">\[
+30\cdot256=7680
+\]</p>
+<p>states. Still small for a search algorithm.</p>
+<h2>Search the state space, not the picture</h2>
+<p>A straightforward way to check whether a level is solvable is breadth-first search over the product state graph.</p>
+<p>First define the state as a tuple. Then generate legal actions from that state:</p>
+<ul><li>move along each currently enabled edge;</li><li>activate any mechanism usable at the current node;</li><li>apply any other rule that changes the world configuration.</li></ul>
+<p>The search is ordinary BFS if every action has equal cost. If some actions have different costs, Dijkstra’s algorithm or A* may be more suitable.</p>
+<p>Here is the basic version:</p>
+<pre><code>function reachable(start, goal_test):
+    queue = [start]
+    parent = { start: NONE }
+
+    while queue is not empty:
+        state = queue.pop_front()
+
+        if goal_test(state):
+            return reconstruct_path(parent, state)
+
+        for next in successors(state):
+            if next not in parent:
+                parent[next] = state
+                queue.push_back(next)
+
+    return NO_PATH</code></pre>
+<p>The interesting part is <code>successors</code>:</p>
+<pre><code>function successors(state):
+    position, mechanisms = state
+    result = []
+
+    for edge in incident_edges(position):
+        if edge.enabled(mechanisms):
+            result.append((edge.other_end(position), mechanisms))
+
+    for mechanism in usable_mechanisms(position):
+        next_mechanisms = mechanism.apply(mechanisms)
+        result.append((position, next_mechanisms))
+
+    return result</code></pre>
+<p>The <code>parent</code> map serves two purposes. It prevents revisiting states, and it lets us reconstruct an actual solution rather than merely answer yes or no.</p>
+<p>For the numeric example, BFS explores states in increasing action count:</p>
+<pre><code>(A,0)
+(B,0)
+(B,1)
+(C,1)
+(D,1)
+(G,1)</code></pre>
+<p>If the switch cannot be activated at \(B\), the search exhausts the reachable states and returns no path. That can catch a subtle level-design bug: perhaps the bridge is drawn to look useful, but the switch is unreachable from the side where the player needs to use it.</p>
+<h2>Validate more than “a path exists”</h2>
+<p>A solvability check is necessary, but it does not tell us whether the puzzle behaves as intended. I usually want several properties.</p>
+<p><strong>Reachability:</strong> Is at least one goal state reachable from the start?</p>
+<p><strong>Softlocks:</strong> Can the player reach a state from which the goal is impossible, even though the level appears to let them make progress? This can be checked by finding reachable states that cannot reach any goal state, or by exploring strongly connected components in the state graph.</p>
+<p><strong>Mechanism relevance:</strong> Does every required mechanism matter? One useful check is to remove a mechanism’s transitions or freeze its value and see whether the goal remains reachable. If it does, the mechanism may be decorative.</p>
+<p><strong>State distinguishability:</strong> Do two visually indistinguishable states have meaningfully different legal moves? If so, the game needs a clear cue to help the player tell them apart. Otherwise the puzzle may depend on hidden state the player cannot infer.</p>
+<p><strong>Unintended shortcuts:</strong> Can the player reach the goal through a route that bypasses the intended puzzle? This is another graph query: find a path under constraints, such as “without activating switch \(a\)” or “without crossing edge \(e\).”</p>
+<p><strong>Dead transitions:</strong> Does a mechanism action change a bit but leave the reachable graph unchanged? That may be harmless, but it can also indicate that the player is toggling a switch with no consequence.</p>
+<p>A level can be modeled as a transition system</p>
+<p class="math-display">\[
+\mathcal{T}=(S,A,\rightarrow),
+\]</p>
+<p>where \(S\) is the state set, \(A\) is the action set, and \(\rightarrow\) is the transition relation. Once it is written that way, many design questions become graph queries instead of guesses.</p>
+<p>For example, “Can the goal be reached without ever setting \(m=1\)?” asks whether there is a path in the subgraph induced by states with \(m=0\). “Can the player switch \(m\) back after crossing the bridge?” asks whether a state with the corresponding location and value is reachable.</p>
+<p>This is especially useful for levels with state-dependent doors, rotating platforms, moving blocks, or portals. The scene may look like a complicated sculpture, but the player’s meaningful choices often form a modest finite graph.</p>
+<h2>The camera creates ambiguity; rules create a puzzle</h2>
+<p>The camera’s projection kernel explains why an isometric image can hide depth. For the example matrix,</p>
+<p class="math-display">\[
+\ker(P)=\operatorname{span}\{(1,1,1)\}.
+\]</p>
+<p>Movement along that direction disappears on screen. The same map also allows distinct world segments to overlap or cross in the image. That gives the artist a way to make spaces look connected when they are not.</p>
+<p>But projection alone does not make a puzzle. A puzzle needs rules that explain how the world behaves. The useful abstraction is a state-dependent graph:</p>
+<p class="math-display">\[
+G_s=(V,E_s).
+\]</p>
+<p>The scene supplies clues about the nodes and potential edges. Mechanisms choose which edges exist for movement. The character follows paths in the active graph while its sprite is rendered through the projection.</p>
+<p>Once I started thinking this way, impossible architecture became less mysterious. It was not a broken 3D model, and it did not need to be. It was a carefully designed mismatch between a two-dimensional image and a stateful movement graph. The player sees a world, forms a hypothesis about its connections, changes the state, and checks whether the route exists.</p>
+<p>That is a small mathematical machine disguised as a staircase.</p>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
