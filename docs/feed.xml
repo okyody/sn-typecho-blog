@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-15-scoped-credentials-automation.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-15-scoped-credentials-automation.html</guid>
+      <pubDate>2026-12-15T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>Deploy keys, personal access tokens, and OAuth tokens can all make git push succeed, but they authorize very different things. A practical model for scoping automation credentials, containing approval fatigue, and building a small publishing pipeline whose authority is bounded and revocable.</description>
+    </item>
+    <item>
       <title>The Mathematics of Impossible Geometry in Isometric Puzzle Games</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-14-impossible-geometry-isometric-puzzle-games.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-14-impossible-geometry-isometric-puzzle-games.html</guid>
