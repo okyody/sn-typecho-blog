@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "FLEx: learn from the failed attempt, then walk away from it",
+      "url": "posts/2026-12-16-flex-failure-logit-extrapolation.html",
+      "type": "post",
+      "date": "2026-12-16",
+      "category": "AI Models",
+      "excerpt": "Failure Logit Extrapolation combines independent and sequential sampling at the logit level: keep what prior failures teach, without inheriting their trap. A reading of the December 2026 paper and what it means for test-time search.",
+      "readingMinutes": 12,
+      "keywords": "FLEx: learn from the failed attempt, then walk away from it AI Models Failure Logit Extrapolation combines independent and sequential sampling at the logit level: keep what prior failures teach, without inheriting their trap. A reading of the December 2026 paper and what it means for test-time search. FLEx: learn from the failed attempt, then walk away from it · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS FLEx: learn from the failed attempt, then walk away from it AI Models · 2026-12-16 · 0xPoet When a language model fails a hard problem, the obvious move is to show it the failure and ask again. The less obvious finding, now documented carefully, is that this often makes things worse — and that the failure is still valuable, if you use it in the right place. A paper posted to arXiv on 14 December 2026, Thanks for Failing: Better Test-Time Search from Wrong Attempts , studies the two primitives behind most test-time scaling. Independent sampling draws several attempts from the same original context, none seeing the others. Sequential sampling conditions each new "
+    },
+    {
       "title": "Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure",
       "url": "posts/2026-12-15-scoped-credentials-automation.html",
       "type": "post",
@@ -210,7 +220,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no onc"
     },
     {
       "title": "Archive",
@@ -220,7 +230,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all alon"
     },
     {
       "title": "About",
@@ -240,7 +250,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Today AI hands-on: the cloud computer is the product Dec 5 2026 MiniMax M4: "
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million-token window Dec 5 2026 After the AI encryption scare, agents need calmer security Dec 5 2026 Toda"
     },
     {
       "title": "Security",

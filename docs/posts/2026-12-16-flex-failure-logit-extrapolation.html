@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEx: learn from the failed attempt, then walk away from it · 0xPoet</title>
+<meta name="description" content="Failure Logit Extrapolation combines independent and sequential sampling at the logit level: keep what prior failures teach, without inheriting their trap. A reading of the December 2026 paper and what it means for test-time search.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-16-flex-failure-logit-extrapolation.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>FLEx: learn from the failed attempt, then walk away from it</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-16">2026-12-16</time> · 0xPoet</div>
+<div class="article-body">
+<p>When a language model fails a hard problem, the obvious move is to show it the failure and ask again. The less obvious finding, now documented carefully, is that this often makes things worse — and that the failure is still valuable, if you use it in the right place.</p>
+<p>A paper posted to arXiv on 14 December 2026, <em>Thanks for Failing: Better Test-Time Search from Wrong Attempts</em>, studies the two primitives behind most test-time scaling. <strong>Independent sampling</strong> draws several attempts from the same original context, none seeing the others. <strong>Sequential sampling</strong> conditions each new attempt on the previous ones, usually so the model can revise. The authors' framing is that these primitives have competing strengths: independent attempts explore more diverse solutions but learn nothing from failure, while sequential revision knows what went wrong yet tends to get trapped by the failed reasoning it is staring at.</p>
+<h2>The trap is in the conditioning, not the information</h2>
+<p>Think about what a failed attempt does inside a context window. It is not a neutral record. It is a long, fluent, confident piece of text that ends in a wrong answer, and the model's next-token distribution is pulled toward continuing in its style, reusing its lemmas, and re-deriving its mistake with small variations. Anyone who has watched an agent retry a broken approach three times with cosmetic changes has seen the behavioral version of this.</p>
+<p>So the design question is: can we extract the <em>signal</em> — "this direction was tried and failed" — without importing the <em>gravity</em> of the failed text itself?</p>
+<h2>Subtract at the logit level</h2>
+<p>The paper's answer, Failure Logit Extrapolation (FLEx), is a training-free contrastive decoding rule. At each token step, run the model twice: once on the clean context (the independent view) and once on the context that includes prior failures (the sequential view). Then extrapolate the difference between the two logit vectors, schematically:</p>
+<pre><code>logits = logits_independent + alpha * (logits_independent - logits_sequential)</code></pre>
+<p>Read it as geometry. The difference vector points from "what the failure-conditioned model wants to say" toward "what the fresh model wants to say." FLEx steps further along that direction. Tokens that the failure context promotes — the vocabulary of the dead end — are pushed down; tokens the fresh context prefers are pushed up. The failure still shapes the distribution, but as a repulsion field rather than as a script to follow.</p>
+<p>This is the same family of trick as contrastive decoding against a weaker model, but here the "negative" model is the same network wearing a worse context. That makes the method cheap to adopt: no training, no verifier, no extra model — just a second forward pass per token, which serving stacks already know how to batch.</p>
+<h2>What the numbers say</h2>
+<p>Across six math, coding, and instruction-following benchmarks and eight models from 4B to 235B parameters, the authors report FLEx improves solve@8 by 3.3 percentage points over independent sampling and 11.5 points over sequential sampling, on average. Two secondary results matter as much as the headline. First, answer diversity on the four math benchmarks rises by 5.9 points (7.3 on problems all methods fail), which is exactly what a repulsion mechanism should produce. Second, gains grow as more failed attempts are retained and as the sampling budget increases — the method gets better precisely in the regime where naive sequential revision degrades. And because test-time search also feeds post-training, the authors check rejection sampling: trajectories collected with FLEx lead to higher downstream accuracy than independently sampled ones.</p>
+<h2>Implications beyond benchmarks</h2>
+<p>The practical lesson generalizes past pass@k. Agent loops, code-repair pipelines, and retry logic all face the same choice: paste the failure into the prompt and hope, or start clean and repeat the mistake. FLEx suggests a third option exists wherever you control decoding — treat history as a contrastive signal instead of as context. Where you only have an API, the approximation is cruder but related: summarize failures into terse negative constraints ("do not use approach X; it failed because Y") rather than replaying full transcripts, and keep at least some attempts failure-free so diversity survives.</p>
+<p>The caveats are the usual ones for a fresh preprint: results are the authors' own, the extra forward pass costs latency, and the right extrapolation strength is surely task-dependent. But the underlying observation — that a failed attempt is most useful as something to move <em>away</em> from, measurably, in logit space — is a clean idea worth stealing.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.21487v1">Thanks for Failing: Better Test-Time Search from Wrong Attempts — arXiv:2612.21487</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
