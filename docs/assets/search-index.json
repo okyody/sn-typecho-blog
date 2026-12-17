@@ -13,6 +13,16 @@
       "keywords": "Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state AI Models A December 2026 study of hybrid language models shows recurrent blocks compute during prefill, attention layers commit the result to the KV cache, and the query retrieves it there — so swapping the final recurrent state changes nothing. Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state AI Models · 2026-12-17 · 0xPoet Hybrid language models interleave two kinds of memory. Recurrent layers — Mamba-style blocks and their relatives — compress the past into a fixed-size state that is updated token by token. Attention layers keep a key-value (KV) cache: one entry per token, exact but growing with context. The sales pitch is that you get most of attention's recall at a fraction of its cache. The natural question, if you want to understand or edit such a model, is which memory actually holds a given fact when the model answers. A paper po"
     },
     {
+      "title": "WPA3 is not a spell: state machines, zero keys, and the closed driver in your router",
+      "url": "posts/2026-12-17-wpa3-is-not-a-spell.html",
+      "type": "post",
+      "date": "2026-12-17",
+      "category": "Security",
+      "excerpt": "The SAEnguine disclosure shows a WPA3 network joined without the password. The protocol was fine; the state machine, the zero-filled key, the home-made random generator, and the closed kernel driver were not.",
+      "readingMinutes": 23,
+      "keywords": "WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Security The SAEnguine disclosure shows a WPA3 network joined without the password. The protocol was fine; the state machine, the zero-filled key, the home-made random generator, and the closed kernel driver were not. WPA3 is not a spell: state machines, zero keys, and the closed driver in your router · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Security · 2026-12-17 · 0xPoet There is a comforting story we tell about home networking: WPA2 was the old lock, WPA3 is the new lock, and if the box on the shelf says WPA3 on it, the door is closed. A long disclosure published this month under the name SAEnguine is a good reminder that the lock is not the door, the door is not the frame, and in many routers the whole assembly was installed by a closed-source kernel driver that nobody outside one vendor has ever properly reviewed. The author tested a current GL.iNet router running MediaTek's proprietary"
+    },
+    {
       "title": "FLEx: learn from the failed attempt, then walk away from it",
       "url": "posts/2026-12-16-flex-failure-logit-extrapolation.html",
       "type": "post",
@@ -230,7 +240,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS "
     },
     {
       "title": "Archive",
@@ -240,7 +250,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door,"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026"
     },
     {
       "title": "About",
@@ -270,7 +280,7 @@
       "category": "Security",
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Mathematics",

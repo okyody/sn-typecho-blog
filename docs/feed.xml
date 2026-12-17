@@ -14,6 +14,14 @@
       <description>A December 2026 study of hybrid language models shows recurrent blocks compute during prefill, attention layers commit the result to the KV cache, and the query retrieves it there — so swapping the final recurrent state changes nothing.</description>
     </item>
     <item>
+      <title>WPA3 is not a spell: state machines, zero keys, and the closed driver in your router</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-17-wpa3-is-not-a-spell.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-17-wpa3-is-not-a-spell.html</guid>
+      <pubDate>2026-12-17T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>The SAEnguine disclosure shows a WPA3 network joined without the password. The protocol was fine; the state machine, the zero-filled key, the home-made random generator, and the closed kernel driver were not.</description>
+    </item>
+    <item>
       <title>FLEx: learn from the failed attempt, then walk away from it</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-16-flex-failure-logit-extrapolation.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-16-flex-failure-logit-extrapolation.html</guid>
