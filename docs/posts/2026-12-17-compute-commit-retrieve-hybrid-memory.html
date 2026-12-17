@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state · 0xPoet</title>
+<meta name="description" content="A December 2026 study of hybrid language models shows recurrent blocks compute during prefill, attention layers commit the result to the KV cache, and the query retrieves it there — so swapping the final recurrent state changes nothing.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-17-compute-commit-retrieve-hybrid-memory.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-17">2026-12-17</time> · 0xPoet</div>
+<div class="article-body">
+<p>Hybrid language models interleave two kinds of memory. Recurrent layers — Mamba-style blocks and their relatives — compress the past into a fixed-size state that is updated token by token. Attention layers keep a key-value (KV) cache: one entry per token, exact but growing with context. The sales pitch is that you get most of attention's recall at a fraction of its cache. The natural question, if you want to understand or edit such a model, is which memory actually holds a given fact when the model answers.</p>
+<p>A paper posted to arXiv on 15 December 2026, <em>Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models</em> by Yihao Liang and Niraj K. Jha, gives a surprisingly clean answer: often, neither memory holds it in the way you would guess — because the fact was moved.</p>
+<h2>The swap that changes nothing</h2>
+<p>The obvious experiment is a state swap. Run the model on a passage, take the final recurrent state, replace it with the state from a counterfactual passage, and ask the question. If the recurrent state is where the retrieved fact lives, the answer should flip. Across four hybrid models on exact-retrieval tasks, the authors report that swapping the final state flips <em>none</em> of the answers.</p>
+<p>That null result is easy to misread as "the recurrent layers do nothing." The second experiment forbids that reading. Replace the recurrent blocks' contributions <em>during prefill</em> — while the passage is being read, before the query arrives — and every answer flips. The recurrent computation matters enormously; it just does not matter at the moment, or in the place, where a query-time probe looks for it.</p>
+<h2>Compute, commit, retrieve</h2>
+<p>The authors' proposed pathway has three stages. During prefill, recurrent blocks <strong>compute</strong>: they process the incoming tokens and shape the representations that downstream layers see. Attention layers then <strong>commit</strong>: those shaped representations are written into the KV cache as keys and values. At query time, attention <strong>retrieves</strong> from the cache. By the time the question is asked, the recurrent state's contribution has already been transcribed into attention memory — so swapping the state afterwards is like editing a notebook after the letter has been mailed.</p>
+<p>To trace this, the authors replace recurrent contributions during prefill with counterfactual ones, recompute both memories, and then keep only one of the two modified memories before the query. Keeping only the modified KV cache preserves 70–93% of the shift in answer margin. Keeping only the modified recurrent state flips no answer at all. The causal traffic, in other words, runs through the cache.</p>
+<p>The localization gets finer. On exact retrieval, the KV-carried shift sits mainly at the evidence token itself, inside the value vectors of a few deep attention heads. Under competing facts, entity–label bindings sit at each name — or at the next token in the Mamba-2 model they studied — and are resolved at read time. The pattern reportedly extends to 8k-token contexts and to complete generated outputs across SQuAD, reasoning, dialogue, and biography tasks, which makes it harder to dismiss as an artifact of one toy probe.</p>
+<h2>Why this matters in practice</h2>
+<p>First, evaluation. Anyone ablating a hybrid model by zeroing or swapping its recurrent state at inference time may conclude the recurrent layers are decorative, when the correct conclusion is that the intervention came too late. In a multi-memory architecture, a memory must be evaluated by what it <em>writes</em> during prefill, not only by what it holds at query time. The same warning applies to cache-compression schemes: if attention entries are where recurrent computation gets committed, then evicting or quantizing the "wrong" few deep-head values at evidence tokens could cost far more accuracy than their share of the cache suggests.</p>
+<p>Second, editing. The authors show that overwriting only the KV entries of an edited SQuAD name and its next token recovers 84–93% of edited answers, while recomputing four tokens instead of about a hundred. That is a concrete recipe for cheap, targeted context surgery in hybrid serving stacks: when a fact in a long cached prompt changes, you may not need to re-prefill the passage — you need to find the handful of cache entries where the fact was committed, and rewrite those.</p>
+<p>The caveats are real. This is a fresh preprint, four models, and exact retrieval is the friendliest possible setting for a commit-to-cache story; fuzzier tasks may distribute the work differently. But the methodological lesson stands on its own, and it generalizes beyond hybrids: in any system with more than one memory — model, agent, or database pipeline — asking "what does this store contain now?" is weaker than asking "what did this store cause to be written elsewhere, and when?" The answer to the second question is where the causality lives.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.23920v1">Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models — arXiv:2612.23920</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

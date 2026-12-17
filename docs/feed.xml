@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-17-compute-commit-retrieve-hybrid-memory.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-17-compute-commit-retrieve-hybrid-memory.html</guid>
+      <pubDate>2026-12-17T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>A December 2026 study of hybrid language models shows recurrent blocks compute during prefill, attention layers commit the result to the KV cache, and the query retrieves it there — so swapping the final recurrent state changes nothing.</description>
+    </item>
+    <item>
       <title>FLEx: learn from the failed attempt, then walk away from it</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-16-flex-failure-logit-extrapolation.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-16-flex-failure-logit-extrapolation.html</guid>
