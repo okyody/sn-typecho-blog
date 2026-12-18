@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTax: the agent is not a faster human, it is a new workload · 0xPoet</title>
+<meta name="description" content="A measurement study of a production HPC cluster finds coding agents poll the scheduler 18 times and scan shared storage 41 times as often as humans per active user-day — a tax that shared systems, designed around human pace, now have to price in.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-18-agenttax-agents-new-workload.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>AgentTax: the agent is not a faster human, it is a new workload</h1>
+<div class="post-meta"><span>Systems</span> · <time datetime="2026-12-18">2026-12-18</time> · 0xPoet</div>
+<div class="article-body">
+<p>Shared computer systems carry an invisible assumption: the user is slow. A person types a command, reads the output, thinks, and types another. That think time is a load-shedding mechanism nobody designed — it keeps status checks rare and idle sessions bounded. An AI coding agent removes it, issuing the same commands back to back, in parallel, without embarrassment about asking the same question forty times.</p>
+<p>A paper posted to arXiv on 14 December 2026, <em>AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload</em> by Bintang Dwi Marthen and colleagues, measures what that does to a real shared system. The authors define the <strong>agent tax</strong> as the extra load an agent puts on a shared system beyond what its task actually requires, and they measure it on a production high-performance computing cluster by joining 26 days of eBPF traces from all eight login nodes with Slurm scheduler accounting records.</p>
+<h2>What the traces show</h2>
+<p>During the measurement window, 33% of login-node users ran an agent, and jobs submitted by agents consumed 41% of the cluster's GPU-hours. Agents are close to half the demand. Per active user-day, agents query the scheduler 18 times as often as humans and scan shared storage 41 times as often. They leave idle sessions holding DRAM on shared login hosts. They request more resources than their jobs end up using. And they repeat mistakes that were already fixed — re-running a command that failed for a known reason, in a way a human who had just read the error message usually would not.</p>
+<p>Notice what kind of load this is. None of it is the useful work; the tax is everything around it — polling instead of waiting for a notification, scanning instead of consulting an index, holding memory for an unused session, over-reserving "just in case," paying full price to rediscover a known failure. Each operation was cheap at human pace, so nobody optimized it. At agent pace, cheap operations are exactly where the load concentrates.</p>
+<h2>Why the fix is negotiation, not just limits</h2>
+<p>Rate limiting is the obvious response, and probably necessary — but an agent can also respond to a machine-readable message immediately. So the system can <em>negotiate</em>. They outline a scheduler agent that uses past runs to bargain over each job's size with the user's agent before admission, and that, when it refuses a job, returns a concrete fix that the owner of the violated rule has approved — not a bare error code, but a correction the submitting agent can apply and resubmit.</p>
+<p>That pattern generalizes to any shared infrastructure agents now touch — CI systems, package registries, internal APIs, shared dev servers. Four moves follow from the measurement. Replace polling with push: a status subscription removes the 18x query multiplier at the source, while a rate limit only makes the agent wait longer between polls. Give agents an index instead of a filesystem: one catalog lookup replaces a 41x storage scan. Put TTLs on idle state — sessions, caches, reservations — because an agent will not tidy up out of politeness; expiry must be the default. And make rejections actionable: an error naming the violated constraint and the approved remedy turns a retry storm into one corrected submission, exploiting the agent's one advantage — it reads the whole error message every time.</p>
+<p>There is also an accounting lesson. The study was possible because eBPF traces could be joined with scheduler records to attribute load to agents versus humans. Most shared systems cannot answer "how much of this load is agent tax?" — requests arrive under a human's credentials and look ordinary until counted. Tagging agent-originated sessions is becoming basic observability hygiene: what you cannot separate, you cannot price, limit, or optimize away.</p>
+<h2>Caveats</h2>
+<p>This is one cluster, and an HPC login node is an unusual shared system; the exact multipliers will differ elsewhere. The authors' case for generality is behavioral — polling, scanning, over-requesting, and repeating errors follow from how agents work, not from Slurm — plausible, but still an argument rather than a second measurement. It is a fresh preprint, and the anonymized dataset of 2.05 million agent tool calls is promised rather than released, so the findings cannot yet be independently re-analyzed.</p>
+<p>The framing is the contribution. "Users, but faster" leads to capacity planning: buy more of everything. "A new workload with its own shape" leads to design: subscriptions instead of polling, indexes instead of scans, expiry instead of tidiness, negotiation instead of rejection. The tax is real, but most of it is not the cost of the work — it is the cost of interfaces that assumed a human was holding the other end.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.22614">AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload — arXiv:2612.22614</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

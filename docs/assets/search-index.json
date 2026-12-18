@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "AgentTax: the agent is not a faster human, it is a new workload",
+      "url": "posts/2026-12-18-agenttax-agents-new-workload.html",
+      "type": "post",
+      "date": "2026-12-18",
+      "category": "Systems",
+      "excerpt": "A measurement study of a production HPC cluster finds coding agents poll the scheduler 18 times and scan shared storage 41 times as often as humans per active user-day — a tax that shared systems, designed around human pace, now have to price in.",
+      "readingMinutes": 12,
+      "keywords": "AgentTax: the agent is not a faster human, it is a new workload Systems A measurement study of a production HPC cluster finds coding agents poll the scheduler 18 times and scan shared storage 41 times as often as humans per active user-day — a tax that shared systems, designed around human pace, now have to price in. AgentTax: the agent is not a faster human, it is a new workload · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AgentTax: the agent is not a faster human, it is a new workload Systems · 2026-12-18 · 0xPoet Shared computer systems carry an invisible assumption: the user is slow. A person types a command, reads the output, thinks, and types another. That think time is a load-shedding mechanism nobody designed — it keeps status checks rare and idle sessions bounded. An AI coding agent removes it, issuing the same commands back to back, in parallel, without embarrassment about asking the same question forty times. A paper posted to arXiv on 14 December 2026, AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload by Bintang Dwi Marthen and colleagues, mea"
+    },
+    {
       "title": "Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state",
       "url": "posts/2026-12-17-compute-commit-retrieve-hybrid-memory.html",
       "type": "post",
@@ -240,7 +250,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS "
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-r"
     },
     {
       "title": "Archive",
@@ -250,7 +260,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 12 2026"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's rem"
     },
     {
       "title": "About",
@@ -291,6 +301,16 @@
       "excerpt": "All posts in the Mathematics category on 0xPoet.",
       "readingMinutes": 1,
       "keywords": "Mathematics Mathematics All posts in the Mathematics category on 0xPoet. Mathematics · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Mathematics Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games 0xPoet — bits, papers, and verse."
+    },
+    {
+      "title": "Systems",
+      "url": "categories/systems.html",
+      "type": "page",
+      "date": "2026-12-05",
+      "category": "Systems",
+      "excerpt": "All posts in the Systems category on 0xPoet.",
+      "readingMinutes": 1,
+      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",
