@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus: keep the local GPU busy, rent only the deadline you would miss · 0xPoet</title>
+<meta name="description" content="Nimbus treats local-plus-remote LLM serving as a scheduling problem: predict whether a request can finish locally before its latency deadline, and offload only the ones that cannot.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-19-nimbus-hybrid-inference-slo-offloading.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>Nimbus: keep the local GPU busy, rent only the deadline you would miss</h1>
+<div class="post-meta"><span>Systems</span> · <time datetime="2026-12-19">2026-12-19</time> · 0xPoet</div>
+<div class="article-body">
+<p>Anyone running an open-weight model on their own GPU knows the shape of the problem. Most of the day the card is more than enough, and every token is nearly free. Then an agent starts a burst of parallel calls, the queue deepens, and tail latency — not average latency — becomes the thing users feel. The two obvious escapes are both wasteful: buy more local hardware that idles most of the time, or send everything to a remote provider and pay per token for work your own machine could have done.</p>
+<p>A paper posted to arXiv on 16 December 2026, <em>Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading</em> by Glen Liu and colleagues, formalizes the middle path. The question is not <em>local or remote?</em> but, for each request, <em>will this one miss its deadline if it stays?</em> They call this the hybrid inference problem: choose when and what to offload so that remote cost is minimized while latency service-level objectives (SLOs) hold. They also show the exact problem is NP-hard, which is a useful honesty check — nobody is solving this optimally online; the game is a good policy under uncertainty.</p>
+<h2>Two strawmen, and why both lose</h2>
+<p>The authors name the intuitive policies. <strong>Eager</strong> offloads early, protecting latency but paying remote prices for requests the local GPU would have finished in time. <strong>Lazy</strong> waits, keeping work local until it is clear the deadline is in danger — by which point queueing has already eaten the slack, and the offloaded request starts remote execution late. Eager buys safety with money; Lazy saves money and spends the deadline. Any fixed threshold between them trades one failure for the other, because the right decision depends on the current queue, the request's expected length, and how much time is left — all of which move.</p>
+<p>Their system, <strong>Nimbus</strong>, is an SLO-aware router built on a calibrated timing model. Instead of a static rule, it predicts how long local service will take for a request given present conditions, keeps the local hardware saturated, and offloads only requests predicted to miss their SLO locally. The word <em>calibrated</em> is doing the work: a timing model that is systematically optimistic recreates Lazy, and one that is pessimistic recreates Eager. The router is only as good as its estimate of queueing plus execution time, so the estimate has to be measured against reality and corrected, not derived once from a benchmark.</p>
+<h2>What the numbers say</h2>
+<p>Across their configurations and production traces, Nimbus cut SLO violations from 50.3% of requests under all-local serving to 0.23%, while reducing remote cost by 87.3% compared with always offloading. Against Eager, the stronger strawman, it reduced remote cost by 55.3% with 5.4 times fewer SLO violations. The production deployment is the more interesting result: SLO violations fell 7.5-fold, end-to-end coding tasks finished 2.1 times faster, and only about 2% of requests were offloaded at all. That last figure is the lesson. The tail is small; you do not need to rent capacity for the average case, only for the few requests that would otherwise wait behind a burst.</p>
+<h2>Using the idea without the system</h2>
+<p>You can apply the pattern with far less machinery. First, define the SLO per request class, not globally — an interactive completion and a background summarization should not share a deadline. Second, log predicted versus actual local latency, including queue wait, and recalibrate on a schedule; drift in model, batch size, or prompt mix will silently move your threshold. Third, offload whole requests at admission time, before local prefill work is spent on a request you then abandon. Fourth, cap the offload fraction and alert when it climbs: a rising offload rate is a capacity signal, and an uncapped router will quietly convert a local outage into a remote bill. Finally, treat the remote path as a different model, not just a faster one — if outputs must match, pin the same weights and sampling settings, or accept and document the difference.</p>
+<h2>Caveats</h2>
+<p>This is a fresh preprint, and the headline comparisons depend on the traces and SLOs chosen; a workload with sustained overload, rather than bursts, leaves nothing for a router to save — the local GPU is simply too small. The approach also assumes a remote endpoint that is actually faster under load and priced so that 2% offloading stays cheap. Still, the framing travels well beyond LLM serving: keep the cheap, fixed resource saturated, predict deadline misses instead of reacting to them, and rent elasticity only for the tail. That is an old systems idea, but Nimbus shows how much money was hiding in applying it per request, with a calibrated clock.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.26123v1">Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading — arXiv:2612.26123</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
