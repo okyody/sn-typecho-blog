@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertMem: a memory that is allowed to say “not determined” · 0xPoet</title>
+<meta name="description" content="CertMem borrows certain answers from inconsistent-database theory: an agent memory should return a value only when it holds in every preferred repair of conflicting facts, and otherwise explain why it cannot decide.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-20-certmem-certain-answers-agent-memory.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>CertMem: a memory that is allowed to say “not determined”</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-20">2026-12-20</time> · 0xPoet</div>
+<div class="article-body">
+<p>Every long-term memory system for an LLM agent eventually faces the same awkward moment. In March the user said they live in Lisbon. In June a forwarded itinerary suggests Porto. Last week someone mentioned, without a date, that the move “finally happened.” What does the agent answer when asked where the user lives? Most memory designs force a winner: the newest entry overwrites the old, or a model reads the conflicting notes at query time and picks one. Either way the answer comes out fluent and confident, even when the evidence never actually settled the question.</p>
+<p>A paper posted to arXiv on 15 December 2026, <em>CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers</em> by Enhao Huang and colleagues, argues that this forced choice is the bug. The authors observe that existing memories assume every conflict has a single winner, and that the assumption breaks in ordinary situations: a fact recorded late but valid earlier, an unverified report, an undated statement, or a fact that depends on another fact which has since changed. In those cases the evidence only partially orders the versions, so any single answer is a guess wearing the costume of recall.</p>
+<h2>Certain answers, borrowed from databases</h2>
+<p>The fix comes from an older field. In the theory of inconsistent databases, a <em>certain answer</em> is one that holds in every acceptable repair of a contradictory database. You do not first clean the data into one consistent story and then query it; you ask what is true across all the stories the data still permits. CertMem applies that idea to agent memory. What the LLM extracts from each session is stored as versions, governed by key constraints (one current value per key), dependency rules, and deletions. Versions are ordered by a partial priority derived from their source and valid time — partial, because a trusted-but-old fact and a fresh-but-unverified one may genuinely be incomparable. A query returns a value only if that value holds in every preferred repair; otherwise the memory reports that the answer is not determined, and says why.</p>
+<p>Three properties make this more than a slogan. The answers are sound: a returned value is not an artifact of one arbitrary resolution. They are independent of write order, so replaying the same sessions in a different sequence does not change what the memory claims to know — a property overwrite-based stores conspicuously lack. And for rooted path queries, certain answers are computable in polynomial time, so the discipline does not require enumerating repairs in practice.</p>
+<h2>What the experiments show</h2>
+<p>Across three benchmarks, two agent harnesses, and three LLM backbones, the authors report that CertMem cuts wrong answers by a wide margin precisely in the hard regimes — dependency changes, deletions, and partially ordered evidence — while matching the strongest baselines on standard, cleanly ordered conflicts. It also reads several times fewer tokens per question than full-context reading, which matters because the usual alternative to structured memory is stuffing the whole history into the prompt and hoping the model adjudicates well. The pattern is telling: where a winner truly exists, CertMem finds it as well as anyone; where none exists, it declines instead of confabulating.</p>
+<h2>Using the idea in your own agent</h2>
+<p>You do not need the full formalism to benefit. Store facts as versions with source and valid-time metadata instead of overwriting in place; deletion should be a version too, not an erasure, so dependent facts can be re-evaluated. Give sources an explicit priority, but allow incomparability — “the user said so” and “a tool reported so” need not collapse into one score. At read time, if the top candidates are incomparable or a dependency has changed underneath a stored fact, surface that uncertainty to the model (or the user) rather than silently resolving it; an agent that asks one clarifying question is cheaper than one that acts on a confident falsehood. Finally, log “not determined” outcomes: they are a map of where your extraction or your sources are weak.</p>
+<h2>Caveats</h2>
+<p>This is a fresh preprint, and the guarantees are only as good as the extraction step that turns conversation into versions, keys, and dependencies — a mis-extracted fact can be certainly wrong. The priority scheme also encodes judgment calls that different deployments will make differently. But the reframing is the contribution worth keeping: memory reliability is not mainly about retrieving the right note, it is about knowing when the notes do not determine an answer. Databases learned that lesson decades ago. Agents are learning it now.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.24625">CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers — arXiv:2612.24625</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

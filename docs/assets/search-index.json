@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "CertMem: a memory that is allowed to say “not determined”",
+      "url": "posts/2026-12-20-certmem-certain-answers-agent-memory.html",
+      "type": "post",
+      "date": "2026-12-20",
+      "category": "AI Models",
+      "excerpt": "CertMem borrows certain answers from inconsistent-database theory: an agent memory should return a value only when it holds in every preferred repair of conflicting facts, and otherwise explain why it cannot decide.",
+      "readingMinutes": 12,
+      "keywords": "CertMem: a memory that is allowed to say “not determined” AI Models CertMem borrows certain answers from inconsistent-database theory: an agent memory should return a value only when it holds in every preferred repair of conflicting facts, and otherwise explain why it cannot decide. CertMem: a memory that is allowed to say “not determined” · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS CertMem: a memory that is allowed to say “not determined” AI Models · 2026-12-20 · 0xPoet Every long-term memory system for an LLM agent eventually faces the same awkward moment. In March the user said they live in Lisbon. In June a forwarded itinerary suggests Porto. Last week someone mentioned, without a date, that the move “finally happened.” What does the agent answer when asked where the user lives? Most memory designs force a winner: the newest entry overwrites the old, or a model reads the conflicting notes at query time and picks one. Either way the answer comes out fluent and confident, even when the evidence never actually settled the question. A paper "
+    },
+    {
       "title": "Nimbus: keep the local GPU busy, rent only the deadline you would miss",
       "url": "posts/2026-12-19-nimbus-hybrid-inference-slo-offloading.html",
       "type": "post",
@@ -260,7 +270,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible G"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege "
     },
     {
       "title": "Archive",
@@ -270,7 +280,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI v"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 202"
     },
     {
       "title": "About",
@@ -290,7 +300,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks before it predicts Dec 6 2026 Qwen4-35B-A3B: open weights with a million"
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks be"
     },
     {
       "title": "Security",

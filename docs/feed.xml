@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>CertMem: a memory that is allowed to say “not determined”</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-20-certmem-certain-answers-agent-memory.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-20-certmem-certain-answers-agent-memory.html</guid>
+      <pubDate>2026-12-20T09:00:00+08:00</pubDate>
+      <category>AI Models</category>
+      <description>CertMem borrows certain answers from inconsistent-database theory: an agent memory should return a value only when it holds in every preferred repair of conflicting facts, and otherwise explain why it cannot decide.</description>
+    </item>
+    <item>
       <title>Nimbus: keep the local GPU busy, rent only the deadline you would miss</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-19-nimbus-hybrid-inference-slo-offloading.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-19-nimbus-hybrid-inference-slo-offloading.html</guid>
