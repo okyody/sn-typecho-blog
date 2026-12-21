@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "Latent reasoning, minus the continuity: the silent tokens were saying the same thing",
+      "url": "posts/2026-12-21-latent-reasoning-token-continuity.html",
+      "type": "post",
+      "date": "2026-12-21",
+      "category": "AI Models",
+      "excerpt": "A December 2026 study forces latent-reasoning states through small codebooks and finds they collapse to one vector per position without losing accuracy — suggesting the rollout helps training, not inference, and yielding a faster prefix trick.",
+      "readingMinutes": 12,
+      "keywords": "Latent reasoning, minus the continuity: the silent tokens were saying the same thing AI Models A December 2026 study forces latent-reasoning states through small codebooks and finds they collapse to one vector per position without losing accuracy — suggesting the rollout helps training, not inference, and yielding a faster prefix trick. Latent reasoning, minus the continuity: the silent tokens were saying the same thing · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Latent reasoning, minus the continuity: the silent tokens were saying the same thing AI Models · 2026-12-21 · 0xPoet Chain-of-thought has an obvious inefficiency: the model must squeeze everything it is thinking into ordinary words, one discrete token at a time. Latent reasoning promises an escape. Methods such as Coconut and CODI let the model think in continuous hidden states instead, feeding its own last hidden vector back in as the next “token.” The pitch is seductive — a real-valued vector can in principle carry far more than a vocabulary choice, superposition included, so silent thought should be richer than spoken thought. A pape"
+    },
+    {
       "title": "CertMem: a memory that is allowed to say “not determined”",
       "url": "posts/2026-12-20-certmem-certain-answers-agent-memory.html",
       "type": "post",
@@ -270,7 +280,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege "
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 1"
     },
     {
       "title": "Archive",
@@ -280,7 +290,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 14 2026 The Mathematics of Impossible Geometry in Isometric Puzzle Games Dec 13 202"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infra"
     },
     {
       "title": "About",
@@ -300,7 +310,7 @@
       "category": "AI Models",
       "excerpt": "All posts in the AI Models category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 2026 SealKV: compress the cache after it stops moving Dec 7 2026 TRIP: pretraining that thinks be"
+      "keywords": "AI Models AI Models All posts in the AI Models category on 0xPoet. AI Models · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS AI Models Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 13 2026 Sound first, style second: an agent-run pipeline for one-minute AI video Dec 12 2026 StateCake: fork the beam, keep one copy of the state Dec 11 2026 SALT: say no once, at the door, and the server survives the rush Dec 10 2026 Bi-SSD: the draft model was inside the model all along Dec 9 2026 ARIS: a dial for reasoning effort, hidden in the stop token Dec 8 "
     },
     {
       "title": "Security",

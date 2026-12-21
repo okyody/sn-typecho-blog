@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent reasoning, minus the continuity: the silent tokens were saying the same thing · 0xPoet</title>
+<meta name="description" content="A December 2026 study forces latent-reasoning states through small codebooks and finds they collapse to one vector per position without losing accuracy — suggesting the rollout helps training, not inference, and yielding a faster prefix trick.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-21-latent-reasoning-token-continuity.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>Latent reasoning, minus the continuity: the silent tokens were saying the same thing</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-21">2026-12-21</time> · 0xPoet</div>
+<div class="article-body">
+<p>Chain-of-thought has an obvious inefficiency: the model must squeeze everything it is thinking into ordinary words, one discrete token at a time. Latent reasoning promises an escape. Methods such as Coconut and CODI let the model think in continuous hidden states instead, feeding its own last hidden vector back in as the next “token.” The pitch is seductive — a real-valued vector can in principle carry far more than a vocabulary choice, superposition included, so silent thought should be richer than spoken thought. A paper posted to arXiv on 16 December 2026 by Zhi Zheng, Wei Liu, and Wee Sun Lee asks a rude but necessary question: is any of that richness actually being used?</p>
+<h2>An intervention, not an inspection</h2>
+<p>Probing hidden states and finding structure would not answer the question, because structure can be present without being load-bearing. The authors instead intervene. They insert vector quantization into the latent interface of CODI, Coconut, and their SIM-CoT-supervised variants: each latent state must pass through a small, position-specific codebook before the next step can consume it. Training is otherwise matched. If input-dependent variation in the continuous states were doing real work, strangling that variation down to a handful of codebook entries should hurt. If accuracy survives, the continuity was decoration.</p>
+<p>Accuracy survives — and then some. The codebooks do not merely shrink; they collapse, rapidly, to a single active vector per position. Every input, whatever the problem, receives exactly the same sequence of latent tokens. Yet the quantized models retain most of their continuous counterparts’ performance: 41.56 versus 41.94 average accuracy for CODI on Llama-3.2-1B, and within 0.7 points on three other backbones. Standard anti-collapse remedies do not rescue diversity, and larger codebooks bring no monotonic benefit. Whatever these models learned to do with their silent slots, they did not learn to say different things to different problems.</p>
+<h2>So why does latent training help at all?</h2>
+<p>The controls point to a subtler story: the latent rollout matters during training rather than as an input-dependent channel at inference. Think of the latent steps as extra compute and a curriculum device. Forcing the network to pass through several recurrent steps before answering changes the optimization problem — more depth per token, gradients flowing through a compressed representation of the reasoning trace, a pressure to internalize what chain-of-thought would have spelled out. The benefit may be real while the advertised mechanism is wrong. The model is not whispering richer thoughts to itself; it is being trained in a way that makes its ordinary forward pass better, and the whisper, at test time, is a constant.</p>
+<p>That reframing has a practical dividend the authors call Q-Latent. If a checkpoint’s latent states have verifiably collapsed, there is no need to roll them out recurrently for each query. The learned constant states can be injected once as a deterministic prefix, reproducing rollout accuracy exactly while cutting end-to-end time to 0.67× on Llama-3.2-1B. A third of the latency was being spent computing, per input, a quantity that did not depend on the input.</p>
+<h2>How to use this, and how not to</h2>
+<p>Three lessons generalize beyond these particular methods. First, audit your own “continuous channel” claims with an intervention, not a visualization: quantize it, shuffle it across inputs, replace it with its mean, and see what breaks. If nothing breaks, you have a training trick, not a communication channel — which may still be worth keeping, priced correctly. Second, check for collapse before paying rollout costs in production; a constant prefix is cacheable in a way a recurrent rollout is not. Third, if you actually want latent states to carry input-dependent information, this result says the usual objectives do not get you there for free. You would need losses or architectures that penalize collapse by construction, and then the same quantization test to prove the channel is live.</p>
+<h2>Caveats</h2>
+<p>The authors are careful about scope: the tested objectives, six latent slots, and backbones up to 3B parameters. Larger models, longer latent horizons, or different supervision might genuinely exploit continuity — nothing here proves they cannot, only that current small-scale recipes do not. That is still a useful correction. A field can spend a lot of compute honoring a mechanism that its own training quietly bypassed. Sometimes the silent tokens are not thinking. They are just keeping time.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.26220">Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity — arXiv:2612.26220</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
