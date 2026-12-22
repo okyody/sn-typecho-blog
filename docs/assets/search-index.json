@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "BevoDB: ask a 16-terabyte database a question it cannot hear",
+      "url": "posts/2026-12-22-bevodb-private-information-retrieval.html",
+      "type": "post",
+      "date": "2026-12-22",
+      "category": "Security",
+      "excerpt": "BevoDB, a December 2026 private information retrieval system, answers queries over a 16 TB database in 952 ms with 914 KB of traffic on commodity CPUs — no client hints, GPUs, or non-colluding servers. The trick is folding before aggregating.",
+      "readingMinutes": 12,
+      "keywords": "BevoDB: ask a 16-terabyte database a question it cannot hear Security BevoDB, a December 2026 private information retrieval system, answers queries over a 16 TB database in 952 ms with 914 KB of traffic on commodity CPUs — no client hints, GPUs, or non-colluding servers. The trick is folding before aggregating. BevoDB: ask a 16-terabyte database a question it cannot hear · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS BevoDB: ask a 16-terabyte database a question it cannot hear Security · 2026-12-22 · 0xPoet Encryption in transit protects what you ask a server from everyone except the server. That last exception matters more than it first appears. A browser checking a certificate log or a client checking a breach corpus leaks, through the query itself, what it is worried about. Private information retrieval, or PIR, is the cryptographic answer: fetch a record from a database without revealing which record you fetched. PIR has been theoretically tidy and practically awkward for decades, and the awkwardness has a shape. To hide which record you want, the server cannot simply "
+    },
+    {
       "title": "Latent reasoning, minus the continuity: the silent tokens were saying the same thing",
       "url": "posts/2026-12-21-latent-reasoning-token-continuity.html",
       "type": "post",
@@ -280,7 +290,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 1"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec "
     },
     {
       "title": "Archive",
@@ -290,7 +300,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infra"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation:"
     },
     {
       "title": "About",
@@ -320,7 +330,7 @@
       "category": "Security",
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-quantum deadline to 2027 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Mathematics",

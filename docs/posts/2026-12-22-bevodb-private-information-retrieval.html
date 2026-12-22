@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BevoDB: ask a 16-terabyte database a question it cannot hear · 0xPoet</title>
+<meta name="description" content="BevoDB, a December 2026 private information retrieval system, answers queries over a 16 TB database in 952 ms with 914 KB of traffic on commodity CPUs — no client hints, GPUs, or non-colluding servers. The trick is folding before aggregating.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-22-bevodb-private-information-retrieval.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>BevoDB: ask a 16-terabyte database a question it cannot hear</h1>
+<div class="post-meta"><span>Security</span> · <time datetime="2026-12-22">2026-12-22</time> · 0xPoet</div>
+<div class="article-body">
+<p>Encryption in transit protects what you ask a server from everyone except the server. That last exception matters more than it first appears. A browser checking a certificate log or a client checking a breach corpus leaks, through the query itself, what it is worried about. Private information retrieval, or PIR, is the cryptographic answer: fetch a record from a database without revealing which record you fetched.</p>
+<p>PIR has been theoretically tidy and practically awkward for decades, and the awkwardness has a shape. To hide which record you want, the server cannot simply seek to it; in some form it must touch, or at least account for, the whole database on every query. That work has to go somewhere. Systems have historically paid in one of four currencies: heavy cryptographic computation, large client–server communication, client-side hints downloaded in advance and kept fresh, or trust assumptions — typically two servers assumed not to collude — sometimes with specialized hardware such as GPUs to make the arithmetic survivable. Each currency excludes a real deployment: hints burden lightweight clients, non-collusion is an organizational promise dressed as a protocol, GPUs make lookup a capital expense.</p>
+<h2>Fold first, aggregate second</h2>
+<p>BevoDB, posted to arXiv on 17 December 2026 by Nitin Mathai, Talia Q. Chen, David J. Wu, and Vijay Chidambaram, is an attempt to stop paying in those currencies. Its protocol, BevoPIR, combines three ingredients the authors name explicitly: bandwidth-efficient database scanning, ciphertext packing, and logarithmic-depth folding. The system-level move is the one worth internalizing. BevoDB shards the database across commodity CPU workers, and each worker folds its intermediate results locally before anything is aggregated under encryption. Folding here means progressively combining partial results in a tree of logarithmic depth, so the volume that must move through the expensive encrypted aggregation step shrinks early, near the data, rather than after everything has been shipped to one place.</p>
+<p>Reduce locally, then pay cryptography on the reduced result: it is map-side combining wearing cryptographic clothes. The constraint making it nontrivial is that intermediates must stay encrypted, and naive homomorphic operations accumulate noise and cost as they compose. The authors claim packing plus folding keeps communication and noise growth in check. Packing — many plaintext values per ciphertext, processed together — is what makes the scan bandwidth-efficient rather than merely parallel.</p>
+<h2>The numbers, and what they buy</h2>
+<p>On a 16 TB database spread across 32 CPU servers, BevoDB reports 952 ms end-to-end latency with 914 KB of client–server communication, with no client-side hints and no non-collusion assumption. Sub-second and under a megabyte is a qualitatively different regime from “download a hint, then query”: a client that has never contacted the service before can ask a private question immediately, which is precisely the certificate-log scenario. The authors demonstrate that application directly: against a 256 GB public security log, a browser can privately check whether a website's TLS certificate appears in it, completing two such lookups in under 120 ms. That is fast enough to sit inside a page-load budget rather than beside it as an optional audit.</p>
+<p>Any lookup where the query is sensitive and the database shared — breach corpora, blocklists, transparency logs — is a PIR candidate; the historical objection was cost structure, not desirability. Commodity CPUs let an operator use the fleet they have, and no hints removes a stateful client protocol to version and refresh on every device.</p>
+<h2>What to watch before believing it in production</h2>
+<p>This is a preprint, and the abstract's numbers describe the authors' setup, not yours. Thirty-two servers for a 16 TB database is still real infrastructure; the question for an operator is cost per query at their query rate, not latency alone. Updates are the other classic PIR pressure point: logs and corpora change, and how a system absorbs writes — re-sharding, re-folding, freshness guarantees — decides whether the demo survives contact with a living database. Finally, PIR hides which record was fetched; it does not hide that a query happened, when, or from where. Timing and traffic metadata still need their own treatment.</p>
+<p>None of that diminishes the direction. The interesting claim is not a single latency figure but a reallocation: put the reduction next to the data, keep the cryptography for the narrow remainder, and a problem that seemed to demand exotic hardware or trust assumptions becomes a distributed-systems exercise. That is usually how cryptographic tools enter production — not when they get faster in the abstract, but when their cost shape starts to resemble systems people already operate.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.27817">BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints — arXiv:2612.27817</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
