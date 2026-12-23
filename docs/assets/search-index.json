@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "IsoExec: same weights, same bits — numerics as a scheduling contract",
+      "url": "posts/2026-12-23-isoexec-training-inference-mismatch.html",
+      "type": "post",
+      "date": "2026-12-23",
+      "category": "Systems",
+      "excerpt": "IsoExec, a December 2026 system for LLM reinforcement learning, makes trainer and inference engine produce bitwise-identical log-probabilities by expressing a model's numerical requirements as scheduling constraints, at throughput comparable to native implementations.",
+      "readingMinutes": 13,
+      "keywords": "IsoExec: same weights, same bits — numerics as a scheduling contract Systems IsoExec, a December 2026 system for LLM reinforcement learning, makes trainer and inference engine produce bitwise-identical log-probabilities by expressing a model's numerical requirements as scheduling constraints, at throughput comparable to native implementations. IsoExec: same weights, same bits — numerics as a scheduling contract · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS IsoExec: same weights, same bits — numerics as a scheduling contract Systems · 2026-12-23 · 0xPoet Two programs load the same weights, read the same prompt, and score the same tokens. They disagree. Not because either is buggy in the usual sense, and not because of sampling — because floating-point addition is not associative, and a GPU kernel is free to add numbers in whatever order its tiling, batching, and sharding happen to produce. Change the batch size and a reduction tree changes shape; change the shape and the last bits of a sum change; run those bits through dozens of layers and a softmax, and the log-probability of a token drifts. Small, dete"
+    },
+    {
       "title": "BevoDB: ask a 16-terabyte database a question it cannot hear",
       "url": "posts/2026-12-22-bevodb-private-information-retrieval.html",
       "type": "post",
@@ -290,7 +300,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec "
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, c"
     },
     {
       "title": "Archive",
@@ -300,7 +310,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the failed attempt, then walk away from it Dec 15 2026 Scoped credentials for automation:"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 17 2026 Compute, commit, retrieve: hybrid models do not keep the answer in the recurrent state Dec 16 2026 FLEx: learn from the fail"
     },
     {
       "title": "About",
@@ -350,7 +360,7 @@
       "category": "Systems",
       "excerpt": "All posts in the Systems category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
+      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",

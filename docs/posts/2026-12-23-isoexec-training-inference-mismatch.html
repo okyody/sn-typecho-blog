@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IsoExec: same weights, same bits — numerics as a scheduling contract · 0xPoet</title>
+<meta name="description" content="IsoExec, a December 2026 system for LLM reinforcement learning, makes trainer and inference engine produce bitwise-identical log-probabilities by expressing a model's numerical requirements as scheduling constraints, at throughput comparable to native implementations.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-23-isoexec-training-inference-mismatch.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>IsoExec: same weights, same bits — numerics as a scheduling contract</h1>
+<div class="post-meta"><span>Systems</span> · <time datetime="2026-12-23">2026-12-23</time> · 0xPoet</div>
+<div class="article-body">
+<p>Two programs load the same weights, read the same prompt, and score the same tokens. They disagree. Not because either is buggy in the usual sense, and not because of sampling — because floating-point addition is not associative, and a GPU kernel is free to add numbers in whatever order its tiling, batching, and sharding happen to produce. Change the batch size and a reduction tree changes shape; change the shape and the last bits of a sum change; run those bits through dozens of layers and a softmax, and the log-probability of a token drifts. Small, deterministic-looking, and entirely capable of mattering.</p>
+<p>It matters most where two runtimes must agree about a probability. In reinforcement learning for large language models, an inference engine generates rollouts and a trainer later scores those same tokens to compute the update. The learning rule quietly assumes both sides are evaluating the same policy. If the trainer's log-probabilities differ from the inference engine's for purely numerical reasons, the update is correcting for a discrepancy that never came from the model — a phantom off-policy gap injected by arithmetic order. Prior work, the IsoExec authors note, shows that eliminating this training–inference mismatch improves training stability and model quality. The mismatch is not noise to be averaged away; it is a systems bug wearing a numerical disguise.</p>
+<h2>Contracts, not identical kernels</h2>
+<p>The obvious fix — make both sides run literally the same code — throws away what each runtime is for. Training and inference want different batching, different parallelism, different placement. IsoExec, posted to arXiv on 16 December 2026 by Alexander Jiang and colleagues including Tianqi Chen and Ion Stoica, takes a more surgical line: express the model's numerical requirements explicitly, as scheduling constraints, and let everything else stay free.</p>
+<p>The model is partitioned into regions. Each region carries contracts that specify its data types and require its outputs to be bitwise invariant to execution choices such as batching and sharding. Any compute schedule that satisfies the contracts preserves every output bit across executions; IsoExec then selects an efficient schedule for the target hardware and workload, while choices that do not affect numerics — placement, pipelining — remain each runtime's own business. It is implemented as a model library that enforces the contracts through a verified schedule shared by training and inference.</p>
+<p>The design move is worth naming, because it generalizes. Determinism is usually treated as a property you buy by freezing the whole execution: same kernels, same shapes, same hardware, and a throughput tax for the privilege. IsoExec instead separates the choices that change bits from the choices that merely change timing, constrains only the first kind, and verifies the constraint once, in the schedule, rather than hoping two independently optimized stacks coincide. That is the same instinct as a type system: state the invariant where it can be checked, then optimize freely inside it.</p>
+<h2>What was demonstrated</h2>
+<p>IsoExec is integrated into three RL frameworks — SkyRL, veRL, and Slime — and evaluated on Qwen3.5, Qwen3.8, DeepSeek-V4.1-Flash, and GLM-5.3-Flash. The reported result is zero mismatch with end-to-end throughput comparable to native implementations: the invariant, in these setups, does not have to be paid for in speed. With a shared numerical schedule, it also produces bitwise-identical log-probabilities for BF16 models across NVIDIA Hopper and Blackwell GPUs — the agreement survives a change of hardware generation, not just a change of runtime.</p>
+<p>That last point hints at uses beyond RL. Anywhere a probability computed in one place is audited, replayed, or compared in another — evaluation harnesses, regression tests for serving stacks, debugging a generation that will not reproduce — bitwise agreement turns “roughly the same model” into a checkable claim. Reproducibility stops being a hope about seeds and becomes a property of the schedule.</p>
+<h2>Caveats before generalizing</h2>
+<p>This is a preprint, and “comparable throughput” describes the authors' models, frameworks, and hardware; a different kernel mix may find the contract harder to satisfy cheaply. The approach also asks model authors to think in regions and contracts — the library enforces them, but someone must state them correctly, and a contract that misses a numerically sensitive operation silently reintroduces the mismatch it was meant to exclude. And bitwise identity is a strong, narrow guarantee: it says two executions agree, not that either is accurate. BF16 arithmetic faithfully reproduced is still BF16 arithmetic.</p>
+<p>None of that undercuts the idea. The lasting contribution is the reframing: numerical agreement between systems is a scheduling problem with a verifiable solution, not an emergent accident of running similar code. Once numerics are written down as contracts, “same weights” can finally mean what everyone already assumed it meant — same model, same bits, wherever it runs.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.27534">IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems — arXiv:2612.27534</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

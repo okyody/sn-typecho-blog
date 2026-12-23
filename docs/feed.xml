@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>IsoExec: same weights, same bits — numerics as a scheduling contract</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-23-isoexec-training-inference-mismatch.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-23-isoexec-training-inference-mismatch.html</guid>
+      <pubDate>2026-12-23T09:00:00+08:00</pubDate>
+      <category>Systems</category>
+      <description>IsoExec, a December 2026 system for LLM reinforcement learning, makes trainer and inference engine produce bitwise-identical log-probabilities by expressing a model&#x27;s numerical requirements as scheduling constraints, at throughput comparable to native implementations.</description>
+    </item>
+    <item>
       <title>BevoDB: ask a 16-terabyte database a question it cannot hear</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-22-bevodb-private-information-retrieval.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-22-bevodb-private-information-retrieval.html</guid>
