@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoServe: the serving stack tunes itself, but a human holds the baseline · 0xPoet</title>
+<meta name="description" content="EvoServe, a December 2026 framework for LLM inference serving, lets a coding agent propose, implement, and evaluate optimization rounds against an approved baseline, keeping a persistent record of evidence and failures; on two SGLang deployments it nearly doubled throughput on one GPU and raised it by about a fifth on another.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-24-evoserve-recursive-serving-optimization.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>EvoServe: the serving stack tunes itself, but a human holds the baseline</h1>
+<div class="post-meta"><span>Systems</span> · <time datetime="2026-12-24">2026-12-24</time> · 0xPoet</div>
+<div class="article-body">
+<p>Anyone who has tuned an LLM serving stack knows the shape of the work. You profile, find the bottleneck, change a batching policy or a kernel choice, and throughput improves — until the bottleneck moves somewhere else, the latency tail grows, or the change that helped at one load level quietly hurts at another. Worse, a configuration change can reverse an earlier gain, so the history of what was tried, under what conditions, and why it was kept or rejected is as valuable as the final settings. That history usually lives in a person's head and a scattering of benchmark logs.</p>
+<p>EvoServe, posted to arXiv on 16 December 2026 by Daili Hua and colleagues, treats this loop as the thing to automate. It is a human-guided recursive self-improvement framework for LLM inference serving: a coding agent does the iterating, but a researcher sets the goals and approves what becomes the new baseline.</p>
+<h2>Rounds against an approved baseline</h2>
+<p>The loop starts from the currently approved configuration. In each round, the coding agent reads profiling results and its accumulated prior experience, then implements and evaluates candidate changes — not just suggesting knobs, but writing and testing the change. Where a change could affect output, it checks generation quality as well as speed, because throughput bought with degraded answers is not a gain. Changes that pass review update the baseline, and the next round starts from there; the system being optimized is therefore always the deployed one, not a fork that drifted away from production.</p>
+<p>The second ingredient is memory with structure. A persistent skill retains the experimental evidence and the decision rationales from previous rounds, and that record guides future exploration. This matters more than it might sound. An optimizer without memory re-tries dead ends; an optimizer with only scores cannot tell a change that failed outright from one that failed at a particular load or in combination with a particular setting. Keeping the rationale — why a candidate was rejected, what it interacted with — turns failures into constraints on the next search instead of wasted compute. The authors' analysis leans on exactly this: configuration changes can reverse earlier optimization gains, and prior failures, properly recorded, shape better candidates.</p>
+<p>The human's role is deliberately narrow but load-bearing. The researcher sets stage goals, steers the search when it wanders, and reviews deployment proposals. The agent proposes and measures; it does not promote its own work into the baseline. That separation is the difference between an assistant that tunes and an autonomous process that can tune its way into a corner — optimizing the benchmark it can see while trading away latency, quality, or operability that it cannot.</p>
+<h2>What was demonstrated</h2>
+<p>Across two SGLang deployments, throughput rose from 1.14 to 2.14 queries per second on an RTX PRO 5000 — close to a doubling — and from 28.81 to 34.34 QPS on an H20, roughly a fifth higher, where mean time to first token also fell by 22.6% at the lower load. Read those numbers the right way: they measure how much headroom was sitting in two particular deployments and how effectively the loop found it, not a universal multiplier. A stack that is already well tuned by an expert team has less lying around to find.</p>
+<h2>Why the pattern generalizes</h2>
+<p>The transferable idea is not “let an agent edit your server.” It is the discipline around the agent: an explicit approved baseline that only reviewed changes can move, evaluation that checks quality alongside speed, and a persistent, structured record of evidence and rationale that survives between rounds. Those three pieces are what make iteration compound instead of churn. They apply equally to database tuning, compiler flags, or any system where the search space is large, interactions are non-obvious, and the cost of a bad promotion is real.</p>
+<p>Caveats apply. This is a preprint reporting two deployments of one serving framework; the quality checks, workload representativeness, and reviewer effort behind those rounds determine how far the results travel, and a benchmark the agent can overfit is a benchmark it eventually will. The honest summary is narrower and more useful than the headline: recursive self-improvement works here not because the agent is clever, but because the loop is governed — baseline, evidence, memory, and a human holding the promotion key.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.27311">EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement — arXiv:2612.27311</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
