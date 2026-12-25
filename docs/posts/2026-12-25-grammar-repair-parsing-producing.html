@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A grammar has two jobs: repair it in both directions · 0xPoet</title>
+<meta name="description" content="A December 2026 paper on automated grammar repair treats a grammar as both parser and producer: loosen it where valid inputs fail to parse, tighten it where generated inputs are rejected, and rank suspicious rules by spectrum-based fault localization. On real-world faults, repair closed 73% of the F1 gap to developers' fixed grammars.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-25-grammar-repair-parsing-producing.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>A grammar has two jobs: repair it in both directions</h1>
+<div class="post-meta"><span>Security</span> · <time datetime="2026-12-25">2026-12-25</time> · 0xPoet</div>
+<div class="article-body">
+<p>Grammar-based fuzzing has an awkward dependency: it works beautifully when someone has already written a good grammar for the input format, and that grammar is often the hardest artifact to obtain. Infer one from example inputs and it tends to under-approximate — it describes the examples it saw and misses valid corners of the format, so the fuzzer never generates them. Infer one from the parser's code and it tends to over-approximate, happily producing inputs the real system rejects at the door. Generate one from a natural-language specification and it may be incomplete or simply wrong in places. Each failure mode looks different, but they share a root: the grammar and the system disagree about what counts as a valid input.</p>
+<p>A paper posted to arXiv on 19 December 2026 by Laura Plein, Neev Nirav Mehta, and Alexi Turcotte starts from a clean observation about that disagreement. A grammar in a testing setup serves two roles at once. It must <em>parse</em>: accept the inputs the system accepts. And it must <em>produce</em>: generate inputs the system will accept. Those are two separate obligations, and a grammar can fail either one independently. An under-approximate grammar fails at parsing — valid inputs exist that it cannot recognize. An over-approximate grammar fails at producing — it generates inputs that die on contact with the real parser. Treating both kinds of violation as grammar faults, rather than as noise, is the paper's key move.</p>
+<h2>Loosen to parse, tighten to produce</h2>
+<p>The repair procedure follows the diagnosis. It runs in two phases: first loosen the grammar to improve parsing, then tighten it to restrict producing. Loosening means widening rules so that known-valid inputs the grammar currently rejects become derivable. Tightening means narrowing rules so that generated inputs stop falling outside what the system accepts. Doing only one phase is the trap: loosen alone and you generate more garbage; tighten alone and you wall off valid territory you never explored. The two directions keep each other honest, the same way precision and recall do in classification — and indeed the evaluation uses an F1-style measure of the gap to the developers' own fixed grammars.</p>
+<p>The other borrowed idea is how to find <em>where</em> to repair. A grammar can have hundreds of rules, and most of them are fine. The authors take inspiration from spectrum-based fault localization, a technique from program debugging: run many cases, record which components were involved in successes versus failures, and rank components by how suspiciously their involvement correlates with failure. Applied here, rules and nonterminals that show up disproportionately in parse failures or rejected generations get ranked as suspicious, so repair effort concentrates where the evidence points instead of rewriting the grammar wholesale.</p>
+<h2>What was demonstrated</h2>
+<p>On real-world grammar faults, the repair closed 73% of the F1 gap between the faulty grammars and the developers' fixed versions. That number deserves a careful reading: it does not mean the repaired grammar is 73% correct, but that most of the distance to the human-fixed grammar was recovered automatically. The more practical test is downstream. Used for grammar-based fuzzing under a fixed time budget — with the repair time itself counted inside that budget — the repaired grammars moved both input acceptance and coverage toward what the fixed grammars achieved. Counting repair inside the budget matters; a repair that eats the whole fuzzing session would be a Pyrrhic victory, and the authors do not let themselves that escape hatch.</p>
+<h2>The practical lesson</h2>
+<p>You do not need this exact system to use the idea. If you maintain a grammar for fuzzing, protocol testing, or input generation, measure it in both directions. Keep a corpus of known-valid inputs and check what fraction your grammar can parse; that is your under-approximation meter. Generate a batch of inputs from the grammar and check what fraction the real system accepts; that is your over-approximation meter. When either number disappoints, the failures are diagnostic: the rules involved in rejected valid inputs are candidates for loosening, and the rules involved in rejected generated inputs are candidates for tightening. That is spectrum-based localization reduced to a habit, and it beats staring at the grammar hoping the wrong rule reveals itself.</p>
+<p>Caveats apply. This is a preprint, evaluated on a particular set of real-world faults; grammars for formats with heavy semantic constraints — length fields, checksums, cross-references that context-free rules cannot express — will still need those constraints handled outside the grammar, and no repair of the syntactic layer fixes that. But the framing is the contribution worth keeping: a grammar is not one artifact with one quality score. It is a parser and a producer sharing a single definition, and it should be tested, measured, and repaired in both directions.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.32514">Repairing Grammars for Parsing and Producing — arXiv:2612.32514</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
