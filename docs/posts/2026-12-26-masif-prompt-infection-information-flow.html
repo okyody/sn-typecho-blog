@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASIF: a taint label must survive the handoff between agents · 0xPoet</title>
+<meta name="description" content="A December 2026 paper shows why single-agent information-flow control breaks when agents talk to each other: untrusted data loses its label at the boundary. MASIF passes opaque references instead of free-form text, tracks taint globally, and cuts attack success to at most 0.6% across three open-weight models.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-26-masif-prompt-infection-information-flow.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>MASIF: a taint label must survive the handoff between agents</h1>
+<div class="post-meta"><span>Security</span> · <time datetime="2026-12-26">2026-12-26</time> · 0xPoet</div>
+<div class="article-body">
+<p>Prompt injection is usually told as a story about one model and one poisoned input: a web page, an email, or a document contains instructions, and the agent that reads it obeys the wrong principal. Multi-agent systems change the geometry. Now the poisoned text does not need to reach the privileged agent directly. It only needs to reach <em>some</em> agent, be summarized, forwarded, or quoted in a routine inter-agent message, and arrive at the next agent wearing the uniform of a colleague. The literature calls this prompt infection.</p>
+<p>A paper posted to arXiv on 22 December 2026 by Marlena Flüh and co-authors asks what happens to the strongest architectural defense we have when the system grows a second agent. That defense is information-flow control (IFC), as implemented in systems such as FIDES and CaMeL: label data by where it came from, track how those labels propagate through the agent's computation, and refuse to let untrusted data steer privileged actions. Inside one agent, this works well because the runtime sees every value and its provenance. The paper's central finding is that the guarantee is local in a way nobody intended. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents, because when data crosses the boundary as message text, its untrusted label does not cross with it. The receiving agent sees a message from a peer, not a tainted value with a history.</p>
+<h2>The naive fix kills collaboration</h2>
+<p>The obvious repair is to treat every inter-agent message as untrusted. That does block the attack, and the authors are explicit about the price: it severely limits legitimate collaboration. If nothing a peer says can influence a privileged decision, then delegation becomes theater — the second agent can gather, draft, and summarize, but its work product can never actually be <em>used</em> where it matters. A boundary drawn at the wrong granularity either launders attacker text into trusted context or reduces the system to a single agent with expensive pen pals.</p>
+<h2>References, not text</h2>
+<p>MASIF, the system the paper proposes, resolves the dilemma by changing what crosses the boundary. It has three parts. First, a global variable store lets agents exchange untrusted content as opaque references rather than as free-form text: an agent can pass along a handle to a document without pasting the document's words into a peer's privileged context. Second, taint tracking becomes global rather than per-agent, paired with attribute-based access control, so a value's provenance and the conditions under which it may be used survive every handoff. Third, communication is trust-differentiated: trusted agents forward references, while untrusted agents interact only through a schema-enforcing boundary, so what they emit is structured data with declared fields rather than prose that can smuggle instructions.</p>
+<p>The principle underneath is older than LLMs — the capability-security move of letting a value travel as a checked handle, not as raw text whose authority is implied by arrival. The claimed consequence is model independence: because attacker-controlled free-form text never reaches a trusted agent's privileged context, the defense does not depend on the model spotting malicious instructions, a property no current model reliably has.</p>
+<h2>What was demonstrated</h2>
+<p>Evaluating this required a benchmark that did not exist, so the authors built Massette, which extends AgentDojo to multi-agent settings with three suites, including a clinical decision-support suite, and injection tasks that propagate across up to four agent boundaries. Across three open-weight models, MASIF reduced the attack-success rate to at most 0.6%, and to zero with an additional per-tool argument rule. Those are benchmark results, not proof about production systems — a benchmark built by the same team deserves the usual discount, and the paper is a preprint, albeit accepted at SaTML 2027. But the qualitative result, single-agent IFC failing at the seam, follows from where the labels live, not from the benchmark.</p>
+<h2>The practical lesson</h2>
+<p>If you are building anything with more than one agent, audit the seams, not just the agents. For every message between agents, ask what provenance information survives the trip. If the answer is "none — it is just text in a prompt," then your security model has a laundering step built into its plumbing, and adding a better injection filter to each agent will not remove it. The fixes generalize beyond MASIF: pass references or structured, schema-validated payloads instead of prose where the content is untrusted; keep taint metadata in the harness, outside the model, and check it at the moment a privileged tool is called; and decide explicitly which agents are trusted to originate instructions, rather than letting trust be inferred from the fact that a message arrived. An agent boundary is a security boundary only if the labels cross it too.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.37946v1">Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems — arXiv:2612.37946</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

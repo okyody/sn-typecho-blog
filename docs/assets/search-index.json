@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "MASIF: a taint label must survive the handoff between agents",
+      "url": "posts/2026-12-26-masif-prompt-infection-information-flow.html",
+      "type": "post",
+      "date": "2026-12-26",
+      "category": "Security",
+      "excerpt": "A December 2026 paper shows why single-agent information-flow control breaks when agents talk to each other: untrusted data loses its label at the boundary. MASIF passes opaque references instead of free-form text, tracks taint globally, and cuts attack success to at most 0.6% across three open-weight models.",
+      "readingMinutes": 12,
+      "keywords": "MASIF: a taint label must survive the handoff between agents Security A December 2026 paper shows why single-agent information-flow control breaks when agents talk to each other: untrusted data loses its label at the boundary. MASIF passes opaque references instead of free-form text, tracks taint globally, and cuts attack success to at most 0.6% across three open-weight models. MASIF: a taint label must survive the handoff between agents · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS MASIF: a taint label must survive the handoff between agents Security · 2026-12-26 · 0xPoet Prompt injection is usually told as a story about one model and one poisoned input: a web page, an email, or a document contains instructions, and the agent that reads it obeys the wrong principal. Multi-agent systems change the geometry. Now the poisoned text does not need to reach the privileged agent directly. It only needs to reach some agent, be summarized, forwarded, or quoted in a routine inter-agent message, and arrive at the next agent wearing the uniform of a colleague. The literature calls this prompt infection. A paper posted to arXiv on 22 December 2026 by "
+    },
+    {
       "title": "A grammar has two jobs: repair it in both directions",
       "url": "posts/2026-12-25-grammar-repair-parsing-producing.html",
       "type": "post",
@@ -320,7 +330,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a fast"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only "
     },
     {
       "title": "Archive",
@@ -330,7 +340,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver i"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload Dec 17 202"
     },
     {
       "title": "About",
@@ -360,7 +370,7 @@
       "category": "Security",
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to post-quantum: SSH, TLS, and backups Dec 4 2026 Cloudflare moves its post-"
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to "
     },
     {
       "title": "Mathematics",

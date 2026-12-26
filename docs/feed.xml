@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>MASIF: a taint label must survive the handoff between agents</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-26-masif-prompt-infection-information-flow.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-26-masif-prompt-infection-information-flow.html</guid>
+      <pubDate>2026-12-26T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>A December 2026 paper shows why single-agent information-flow control breaks when agents talk to each other: untrusted data loses its label at the boundary. MASIF passes opaque references instead of free-form text, tracks taint globally, and cuts attack success to at most 0.6% across three open-weight models.</description>
+    </item>
+    <item>
       <title>A grammar has two jobs: repair it in both directions</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-25-grammar-repair-parsing-producing.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-25-grammar-repair-parsing-producing.html</guid>
