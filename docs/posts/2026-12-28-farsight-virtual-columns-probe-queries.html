@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farsight: ask the database which cells are worth a model call · 0xPoet</title>
+<meta name="description" content="Farsight turns semantic operators into virtual columns over an unmodified SQL engine, then uses probe queries — ordinary SQL planned by the database itself — to find the few cells whose model-filled value can still change the answer. A DISTINCT over 361,822 dialogues resolves in 192 model calls, losslessly.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-28-farsight-virtual-columns-probe-queries.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>Farsight: ask the database which cells are worth a model call</h1>
+<div class="post-meta"><span>Systems</span> · <time datetime="2026-12-28">2026-12-28</time> · 0xPoet</div>
+<div class="article-body">
+<p>Analysts increasingly want to ask relational questions whose predicates live inside text and images: list the distinct outcomes across a corpus of dialogues, join reviews of opposite sentiment, flag pricey products whose photo shows a defect. The research response so far has bundled two inventions together — a language of semantic operators (<code>sem_filter</code>, <code>sem_map</code>, <code>sem_join</code>) and a custom engine that runs them without calling a model on every row. Farsight, by Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, and Sharad Mehrotra, posted to arXiv on 23 December 2026 as the extended version of a SIGMOD paper, keeps the operators and throws away the engine. That separation is the idea worth stealing: the expensive part of semantic querying is deciding <em>which</em> cells need a model at all, and a database already knows how to answer questions of exactly that shape.</p>
+<h2>Operators become columns, queries stay SQL</h2>
+<p>In Farsight, each semantic operator's output is declared once as a virtual column: a name, a domain of possible values, and an enrichment function — an LLM, an ML model, or an external API — that can fill a cell on demand. The analyst's query is then plain SQL over ordinary and virtual columns alike. There is no new query language to learn and no forked database to deploy; Farsight is middleware over an unmodified SQL engine. The declared domain does real work. Because the system knows the full set of values a cell could take, it can reason about uncomputed cells instead of treating them as opaque: a cell whose every possible value leads to the same final answer never needs to be computed, however interesting its true value might be.</p>
+<h2>The probe query: let the optimizer find the decisive cells</h2>
+<p>For every virtual column a query references, Farsight synthesizes a probe query — ordinary SQL that the database's own optimizer plans and executes — returning exactly the cells whose value can still change the answer. It enriches those cells by calling the model, stores the results, and re-probes, iterating until no decisive cell remains uncomputed. This is lazy evaluation with the database as the demand oracle. Relational structure does most of the pruning: joins eliminate rows before sentiment is ever classified, a <code>DISTINCT</code> stops caring about new rows once their outcome is already represented, a <code>LIMIT</code> or an aggregate bound can settle the result while most cells stay blank. The paper's headline example makes the scale concrete: a <code>DISTINCT</code> over 361,822 dialogues resolves in 192 model calls. The other 361,630 cells were not approximated or sampled away; they were provably irrelevant to the answer, because every value in their declared domain would have left the result unchanged.</p>
+<h2>Lossless, with the condition stated out loud</h2>
+<p>That word — provably — is what separates Farsight from the usual cost-saving tricks in LLM data processing, which trade accuracy for calls through sampling, cascading to cheaper models, or approximate predicates. Farsight is lossless: as long as every model output lies in its column's declared domain, the answer is identical to running the model on every cell the query touches, at a fraction of the calls. Note where the guarantee's weight rests. It is a guarantee about the <em>query processing</em>, not about the model: if the enrichment function mislabels a review's sentiment, Farsight faithfully propagates that error, exactly as the exhaustive computation would. And if the model returns a value outside the declared domain — a free-text label where an enum was promised — the premise breaks, so constraining model output to the domain (structured outputs, validation, retry) becomes part of the system's contract, not a prompt-engineering nicety. Enriched cells persist as ordinary data, so later queries reuse them; the virtual column gradually materializes where real workloads actually look, which is a cache whose admission policy is written by the queries themselves.</p>
+<h2>What to steal</h2>
+<p>You do not need Farsight to use its discipline. Before running a model over a table, write down the domain of the label you are extracting, then ask which rows could change the downstream answer under <em>any</em> value in that domain — usually a join, a filter on cheap columns, or a distinct-count structure eliminates most of them, and a single SQL query can enumerate the survivors. Materialize what you compute as a normal column with provenance, so the next query starts from data instead of from the model. And state your losslessness condition the way the paper does: identical to exhaustive evaluation <em>provided outputs stay in domain</em> — then enforce the proviso mechanically. The deeper lesson is architectural. Semantic operators did not need a new engine; they needed the old engine's optimizer pointed at a new question. When a workload feels like it demands a bespoke system, check whether the system you already run can be asked, in its own language, where the work actually is.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.38503v1">Farsight: A Database-Native Framework for LLM-Backed Query Processing — arXiv:2612.38503</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

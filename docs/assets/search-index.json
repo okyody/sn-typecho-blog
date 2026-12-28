@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "Farsight: ask the database which cells are worth a model call",
+      "url": "posts/2026-12-28-farsight-virtual-columns-probe-queries.html",
+      "type": "post",
+      "date": "2026-12-28",
+      "category": "Systems",
+      "excerpt": "Farsight turns semantic operators into virtual columns over an unmodified SQL engine, then uses probe queries — ordinary SQL planned by the database itself — to find the few cells whose model-filled value can still change the answer. A DISTINCT over 361,822 dialogues resolves in 192 model calls, losslessly.",
+      "readingMinutes": 12,
+      "keywords": "Farsight: ask the database which cells are worth a model call Systems Farsight turns semantic operators into virtual columns over an unmodified SQL engine, then uses probe queries — ordinary SQL planned by the database itself — to find the few cells whose model-filled value can still change the answer. A DISTINCT over 361,822 dialogues resolves in 192 model calls, losslessly. Farsight: ask the database which cells are worth a model call · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Farsight: ask the database which cells are worth a model call Systems · 2026-12-28 · 0xPoet Analysts increasingly want to ask relational questions whose predicates live inside text and images: list the distinct outcomes across a corpus of dialogues, join reviews of opposite sentiment, flag pricey products whose photo shows a defect. The research response so far has bundled two inventions together — a language of semantic operators ( sem_filter , sem_map , sem_join ) and a custom engine that runs them without calling a model on every row. Farsight, by Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, and Sharad Mehrotra, posted to arXiv on 23 December "
+    },
+    {
       "title": "ROCK: the agent sandbox is mostly idle, and that is the design problem",
       "url": "posts/2026-12-27-rock-agent-sandboxes-mostly-idle.html",
       "type": "post",
@@ -340,7 +350,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allo"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent to"
     },
     {
       "title": "Archive",
@@ -350,7 +360,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 "
     },
     {
       "title": "About",
@@ -400,7 +410,7 @@
       "category": "Systems",
       "excerpt": "All posts in the Systems category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
+      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",
