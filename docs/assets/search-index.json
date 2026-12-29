@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "The phone is already busy: contention-aware inference and the right to refuse compression",
+      "url": "posts/2026-12-29-contention-aware-on-device-llm-kv-cache.html",
+      "type": "post",
+      "date": "2026-12-29",
+      "category": "Systems",
+      "excerpt": "On-device LLM engines assume an empty machine. A December 2026 paper makes the runtime watch its co-runners, predict the quality cost of KV-cache compression before applying it, and refuse to compress when every policy would destroy the answer — keeping a co-running game at 95.6% of its standalone frame rate.",
+      "readingMinutes": 11,
+      "keywords": "The phone is already busy: contention-aware inference and the right to refuse compression Systems On-device LLM engines assume an empty machine. A December 2026 paper makes the runtime watch its co-runners, predict the quality cost of KV-cache compression before applying it, and refuse to compress when every policy would destroy the answer — keeping a co-running game at 95.6% of its standalone frame rate. The phone is already busy: contention-aware inference and the right to refuse compression · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS The phone is already busy: contention-aware inference and the right to refuse compression Systems · 2026-12-29 · 0xPoet Most inference benchmarks describe a machine that does not exist: one model, one GPU, nothing else running. A phone is the opposite. The camera pipeline, a game, a vision model, and the thermal budget all compete for the same silicon, and the operating system settles severe memory pressure by killing a process. A paper posted to arXiv on 17 December 2026 by Minyoung Go, Taehyeong Park, MinJae Suh, Soeun Uhm, Jinkyu Lee, and Yongjun Park measures what that competition actually costs. On a Galaxy S25 running Qwen2.5"
+    },
+    {
       "title": "Farsight: ask the database which cells are worth a model call",
       "url": "posts/2026-12-28-farsight-virtual-columns-probe-queries.html",
       "type": "post",
@@ -350,7 +360,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent to"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyt"
     },
     {
       "title": "Archive",
@@ -360,7 +370,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were saying the same thing Dec 20 2026 CertMem: a memory that is allowed to say “not determined” Dec 19 2026 "
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 21 2026 Latent reasoning, minus the continuity: the silent tokens were sa"
     },
     {
       "title": "About",
@@ -410,7 +420,7 @@
       "category": "Systems",
       "excerpt": "All posts in the Systems category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
+      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
     },
     {
       "title": "Page 2",

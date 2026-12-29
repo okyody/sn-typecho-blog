@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The phone is already busy: contention-aware inference and the right to refuse compression · 0xPoet</title>
+<meta name="description" content="On-device LLM engines assume an empty machine. A December 2026 paper makes the runtime watch its co-runners, predict the quality cost of KV-cache compression before applying it, and refuse to compress when every policy would destroy the answer — keeping a co-running game at 95.6% of its standalone frame rate.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-29-contention-aware-on-device-llm-kv-cache.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>The phone is already busy: contention-aware inference and the right to refuse compression</h1>
+<div class="post-meta"><span>Systems</span> · <time datetime="2026-12-29">2026-12-29</time> · 0xPoet</div>
+<div class="article-body">
+<p>Most inference benchmarks describe a machine that does not exist: one model, one GPU, nothing else running. A phone is the opposite. The camera pipeline, a game, a vision model, and the thermal budget all compete for the same silicon, and the operating system settles severe memory pressure by killing a process. A paper posted to arXiv on 17 December 2026 by Minyoung Go, Taehyeong Park, MinJae Suh, Soeun Uhm, Jinkyu Lee, and Yongjun Park measures what that competition actually costs. On a Galaxy S25 running Qwen2.5-1.5B alongside a commercial 3D game, the game fell from 90 frames per second to as low as 28, LLM decode latency rose 3.5-fold, and under enough memory pressure one of the two processes simply died. Neither program was buggy. Each was written as if it owned the device.</p>
+<h2>Fixed policies are the bug</h2>
+<p>Existing on-device engines such as llama.cpp use fixed policies chosen at launch: a context length, a KV-cache layout, a share of the GPU. Fixed is fine when the co-runner is nothing. It is the wrong abstraction when the co-runner changes minute to minute — a game scene gets heavier, the camera opens, the chip heats up. The authors' runtime instead treats the LLM as a polite tenant. It dynamically adjusts how much GPU and KV-cache memory the model uses in response to contention, shrinking its footprint when neighbours need room and reclaiming it when they do not. In the same Galaxy S25 setup, that politeness held the game at 95.6% or more of its standalone frame rate, where llama.cpp let it fall to 41.9% at an 8K context, and it prevented the out-of-memory terminations that otherwise ended the experiment. The headline is not a faster model. It is a model that knows it is sharing.</p>
+<h2>Compressing the cache is a quality decision, not a memory trick</h2>
+<p>The obvious way to shrink an LLM under pressure is to compress its KV cache — evict or quantize the stored attention state so the context takes less memory. The trap is that the damage is context-dependent. The same compression policy that is harmless for casual chat can gut a function-calling request, where one evicted token held an argument name. A static policy cannot know which case it is in, and the numbers show how badly that ends: across the paper's models and benchmarks, a static policy retained as little as 3% of the best policy's accuracy in the worst case. Three percent is not a degradation curve; it is a cliff that a fixed setting walks off blind.</p>
+<p>So the runtime predicts before it squeezes. Its Quality Cost Function, QCF, estimates at runtime how much quality a given compression policy will retain for this request, and the runtime picks the policy accordingly. QCF costs at most 0.5% of decode time and retained at least 91% of the best policy's accuracy across every evaluated model and benchmark. Any lossy optimization should carry such a predictor, evaluated on the actual input, not a threshold tuned offline.</p>
+<h2>The most important feature is refusal</h2>
+<p>QCF's second job is more interesting than selection. QCF gating refuses to compress at all when even the best available policy is predicted to cause severe quality loss. With a threshold of 0.20, the gate refused compression for 26% of requests overall — and 83% on BFCL, the function-calling benchmark where exact tokens matter most — improving accuracy by 12.1 percentage points on average and 48.1 points on BFCL. Read that slowly: for most function-calling requests, the correct response to memory pressure was not a cleverer compression but a no. The system then has honest options — wait, shed other work, shorten the request with the user's knowledge, or fail visibly — instead of silently returning a confident, corrupted answer. Silent quality collapse is the worst failure mode an inference stack can have, because downstream code cannot distinguish it from success.</p>
+<h2>What to steal</h2>
+<p>Three habits transfer to any shared-machine inference, from a phone to a multi-tenant GPU. First, benchmark with a co-runner: a frame rate, a camera pipeline, or a second tenant, and report what your engine does to them, not only what it achieves alone. Second, attach a damage predictor to every lossy knob and select policies per request; the predictor can be crude — half a percent of decode time bought most of the available accuracy here. Third, build the refusal path before you need it: a stated quality floor below which the system declines to degrade and says so. The thing being squeezed can predict how much it will hurt — and occasionally the right answer is to refuse.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.27983">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression — arXiv:2612.27983</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
