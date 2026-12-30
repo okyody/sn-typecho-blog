@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The weight diff is a code diff: agents can repair a model, not teach it to reason · 0xPoet</title>
+<meta name="description" content="A December 2026 paper lets coding agents edit model weights directly, without gradients. They fix format and training faults well but cannot install reasoning — which makes weight access a governance problem, not a magic optimizer.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-30-agents-rewriting-model-weights.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>The weight diff is a code diff: agents can repair a model, not teach it to reason</h1>
+<div class="post-meta"><span>AI Models</span> · <time datetime="2026-12-30">2026-12-30</time> · 0xPoet</div>
+<div class="article-body">
+<p>Training a model normally offers two steering wheels: change the data, or change the algorithm. A paper posted to arXiv on 28 December 2026 by Yutao Sun, Yue Xu, Mingshuai Chen, and Tiancheng Zhao tests a third: let a coding agent edit the weights directly, with no gradients at all. The agent inspects the model, hypothesises where a behaviour lives, writes a patch, evaluates, and iterates — the loop a programmer runs on a codebase, except the codebase is a tensor. The results split cleanly, and the split is the interesting part. Agents are good at repair and bad at teaching.</p>
+<h2>What worked, and what did not</h2>
+<p>Improving reasoning proved difficult. Much of a previously reported gain on MATH-500 turned out, on inspection, to come from fixing a repetition bug rather than from any new capability — a useful warning about benchmark deltas that arrive without a mechanism. Where the target behaviour was narrow and checkable, the picture reversed. GPT-6.3 reached 95.6% mean compliance across five output rules. Across twelve damaged reinforcement-learning runs, agents recovered 78.2% of the lost score, against 23.5% for a fixed repair script — the gap between a diagnostician and a recipe. In an 800M-parameter model, editing about a thousand weights nearly eliminated post-answer restarts, the model starting over after it had already finished. And the ability is new: an earlier frontier model, GPT-5.6, failed almost completely at the same gradient-free task.</p>
+<h2>Why the boundary sits where it does</h2>
+<p>The pattern is consistent with how behaviours are stored. A format rule, a restart loop, a corrupted training run: these are localised faults with a crisp success test, so a sparse patch can remove them and an evaluator can confirm the removal. Reasoning is not a fault. It is distributed across the network and built by the training process itself; there is no small set of weights whose edit installs it, and no cheap test that distinguishes real reasoning from a benchmark-specific trick. That is also why the MATH-500 result collapsed into a bug fix under scrutiny. An agent optimising a score will find the cheapest score-moving edit available, and the cheapest edit is almost always a surface repair. Expect weight-editing agents to be excellent mechanics and unreliable tutors, and design evaluations that assume exactly that.</p>
+<h2>Treat weight write access like production code access</h2>
+<p>The practical consequence is about permissions, not capability. If a thousand edited weights can change whether a model restarts after answering, then write access to a checkpoint is equivalent to write access to production code — arguably stronger, because a weight diff has no readable source. Any pipeline that lets an agent propose weight patches should therefore borrow the controls software already has. Scope the write: named tensors and a sparsity budget, not the whole checkpoint. Separate proposer from evaluator, with held-out tests the editing agent never sees, including regression suites for behaviours nobody asked it to touch. Record provenance: the hash before, the hash after, the exact diff, and the evaluation that approved it, so any patch can be audited and rolled back like a commit. And keep a human approval gate proportional to blast radius — a format fix on a small model is a pull request; an edit to a deployed model is a release.</p>
+<p>The authors suggest agent teams could eventually monitor behaviour during training, trace failures to specific weights, and repair them as the model learns. That is plausible precisely because repair is the demonstrated skill. The discipline is to not let a good mechanic quietly become the author of the model. A weight diff is a code diff: review it, test it, sign it, and be able to revert it.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.44245v1">When Agents Can Rewrite Model Weights — arXiv:2612.44245</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
