@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "Attestation is not conformance: the split state machine inside TEE-I/O firmware",
+      "url": "posts/2026-12-31-attestation-is-not-conformance-tee-io.html",
+      "type": "post",
+      "date": "2026-12-31",
+      "category": "Security",
+      "excerpt": "A December 2026 paper drives 1.1 million request sequences through a formal TDISP model and real device firmware, and finds false accepts that attestation cannot see. The bug is architectural: lifecycle state split across two firmware layers.",
+      "readingMinutes": 14,
+      "keywords": "Attestation is not conformance: the split state machine inside TEE-I/O firmware Security A December 2026 paper drives 1.1 million request sequences through a formal TDISP model and real device firmware, and finds false accepts that attestation cannot see. The bug is architectural: lifecycle state split across two firmware layers. Attestation is not conformance: the split state machine inside TEE-I/O firmware · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Attestation is not conformance: the split state machine inside TEE-I/O firmware Security · 2026-12-31 · 0xPoet Confidential computing has a device problem. A confidential virtual machine can keep its memory encrypted from the host, but the moment it needs a GPU, some PCIe device has to be admitted inside that boundary — close enough to read private memory, yet trustworthy enough to deserve it. TEE-I/O is the mechanism for that admission, and the TDISP protocol defines its lifecycle: a device interface is configured, its configuration is locked, the VM inspects the evidence and accepts it, and only then does it run. Any step out of order shou"
+    },
+    {
       "title": "The weight diff is a code diff: agents can repair a model, not teach it to reason",
       "url": "posts/2026-12-30-agents-rewriting-model-weights.html",
       "type": "post",
@@ -370,7 +380,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: sa"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoS"
     },
     {
       "title": "Archive",
@@ -380,7 +390,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 22 2026 BevoDB: ask a 16-terabyte database a questio"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits "
     },
     {
       "title": "About",
@@ -410,7 +420,7 @@
       "category": "Security",
       "excerpt": "All posts in the Security category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Complete Guide: How It Works and a Ready-to-Use Lazy Config Dec 5 2026 Upgrading encryption to "
+      "keywords": "Security Security All posts in the Security category on 0xPoet. Security · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Security Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 22 2026 BevoDB: ask a 16-terabyte database a question it cannot hear Dec 17 2026 WPA3 is not a spell: state machines, zero keys, and the closed driver in your router Dec 15 2026 Scoped credentials for automation: SSH deploy keys, approval fatigue, and least privilege in personal infrastructure Dec 13 2026 The loopback trick: how iOS sideloading survived LocalDevVPN's removal Dec 13 2026 SnapClaw: permissions that expire at every step Dec 6 2026 Quantumult X Chain Proxy Com"
     },
     {
       "title": "Mathematics",

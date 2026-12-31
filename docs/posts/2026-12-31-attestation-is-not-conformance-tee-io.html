@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attestation is not conformance: the split state machine inside TEE-I/O firmware · 0xPoet</title>
+<meta name="description" content="A December 2026 paper drives 1.1 million request sequences through a formal TDISP model and real device firmware, and finds false accepts that attestation cannot see. The bug is architectural: lifecycle state split across two firmware layers.">
+<link rel="canonical" href="https://okyody.github.io/sn-typecho-blog/posts/2026-12-31-attestation-is-not-conformance-tee-io.html">
+<link rel="alternate" type="application/rss+xml" title="0xPoet RSS" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topband"><div class="wrap"><a class="brand" href="../index.html">0xPoet</a><nav><a href="../about.html">ABOUT</a><a href="../archive.html">ARCHIVE</a><a href="../feed.xml">RSS</a><a href="https://github.com/okyody">GITHUB</a></nav></div><div class="ribbon"><a href="../index.html">POSTS</a> ★ <a href="../archive.html">ARCHIVE</a> ★ <a href="../about.html">ABOUT</a> ★ <a href="../feed.xml">RSS</a></div></header>
+<main>
+<h1>Attestation is not conformance: the split state machine inside TEE-I/O firmware</h1>
+<div class="post-meta"><span>Security</span> · <time datetime="2026-12-31">2026-12-31</time> · 0xPoet</div>
+<div class="article-body">
+<p>Confidential computing has a device problem. A confidential virtual machine can keep its memory encrypted from the host, but the moment it needs a GPU, some PCIe device has to be admitted inside that boundary — close enough to read private memory, yet trustworthy enough to deserve it. TEE-I/O is the mechanism for that admission, and the TDISP protocol defines its lifecycle: a device interface is configured, its configuration is locked, the VM inspects the evidence and accepts it, and only then does it run. Any step out of order should be refused. A paper posted to arXiv on 28 December 2026 by Abishek Thirunavukkarasu, Quinn Burke, and Aruna Jayasena asks a blunt question about that lifecycle: who, exactly, enforces it — and what happens when the answer is two pieces of firmware at once?</p>
+<h2>The ambiguity the specification leaves open</h2>
+<p>The TDISP specification defines the lifecycle but not where in the device firmware its state and decisions should live. That sounds like a harmless implementation detail. In practice, the authors observe, public implementations split the job across two layers: a shared protocol core, common across devices, and a device-specific layer that is often proprietary. Each layer keeps part of the picture. The core knows the protocol; the device layer knows the hardware. The lifecycle decision — is this request legal in the current state? — ends up depending on both, which means it fully belongs to neither.</p>
+<p>Split state machines fail in a characteristic way. Neither half is wrong on its own; each passes its own tests. The failure lives in the seam, in a request sequence that moves one layer's view of the state without moving the other's, until a request the lifecycle forbids looks, to whichever layer answers, like a request it may accept. Unit tests rarely find these bugs, because they test each layer against its own assumptions. The bug only exists in the composition.</p>
+<h2>Differential testing against a formal model</h2>
+<p>The authors' method is the right tool for exactly this shape of bug. They built a formal model of the TDISP lifecycle — a reference state machine that says, for every state and every request, accept or refuse — and a tool that drives the same request sequences through both the model and unmodified firmware, comparing verdicts. Where the firmware accepts what the model forbids, that is a false accept: the device says yes, the VM admits it on that evidence, and the evidence was wrong.</p>
+<p>Across three public open-source implementations and 1.1 million request sequences, they found 8 false accepts. None had been detected by the implementations' existing tests. The absolute number is small, and that is precisely the point: these are rare sequences in a large space, invisible to example-based testing, and each one is a hole in the admission decision for a confidential VM. Security properties that fail one time in a hundred thousand sequences do not fail rarely in deployment — they fail whenever an attacker, who gets to choose the sequence, goes looking.</p>
+<h2>Why attestation cannot save you here</h2>
+<p>The deeper lesson is about what attestation actually proves. Attestation tells a VM which firmware a device is running: a measurement, signed, bound to a key. It does not tell the VM whether that firmware enforces the lifecycle correctly. A perfectly attested device can still contain a split state machine with a seam in it, and the attestation will faithfully report the hash of the buggy code. Identity is not behaviour. The industry habit of treating a verified measurement as a verified device quietly assumes the measured code is correct, which is the one thing the measurement cannot show.</p>
+<p>The authors also argue the split is unnecessary. The TDISP lifecycle depends on nothing specific to the hardware — it is a protocol state machine, the same for every device — so it can live entirely in the shared protocol core, with the device layer answering hardware questions but never holding lifecycle state of its own. One owner for the state, one place where accept and refuse are decided, and the seam disappears. That is a design rule worth stealing for any system where a security decision is currently negotiated between two components: if the decision rule is hardware-independent, centralise it; let the specialised layer supply facts, not verdicts.</p>
+<h2>What to do with this</h2>
+<p>Three practices generalise beyond TEE-I/O. First, wherever a protocol defines a lifecycle, write the reference model before the tests: a small formal state machine turns conformance from a pile of examples into a searchable space, and differential testing against unmodified code is cheap once the model exists. Second, audit for split decisions — any accept/refuse that depends on state held in two places is a candidate seam, and the fix is usually ownership, not more checks. Third, keep the attestation claim honest in your own threat model: list what the measurement proves (this code, this version) separately from what you merely hope about that code (it enforces the protocol), and make sure something — conformance testing, certification, code review — actually covers the second list.</p>
+<p>TEE-I/O will matter more as confidential VMs reach for accelerators. The admission gate is the whole security story, and this paper shows the gate can have a gap that neither the specification's silence, nor the vendor's tests, nor the attestation quote will reveal. Model the lifecycle, drive sequences through the real firmware, and let one layer own the decision.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2612.45368v1">Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking — arXiv:2612.45368</a></li><li><a href="https://support.arm.com/documentation/den0125/0300/Device-Assignment--DA--and-Memory-Encryption-Contexts--MEC-">Arm Confidential Compute Architecture: device assignment and TDISP</a></li></ul>
+</div>
+</main>
+<footer><hr><p>0xPoet — bits, papers, and verse.</p></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>Attestation is not conformance: the split state machine inside TEE-I/O firmware</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-31-attestation-is-not-conformance-tee-io.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-31-attestation-is-not-conformance-tee-io.html</guid>
+      <pubDate>2026-12-31T09:00:00+08:00</pubDate>
+      <category>Security</category>
+      <description>A December 2026 paper drives 1.1 million request sequences through a formal TDISP model and real device firmware, and finds false accepts that attestation cannot see. The bug is architectural: lifecycle state split across two firmware layers.</description>
+    </item>
+    <item>
       <title>The weight diff is a code diff: agents can repair a model, not teach it to reason</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-30-agents-rewriting-model-weights.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-30-agents-rewriting-model-weights.html</guid>
