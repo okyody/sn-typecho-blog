@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference",
+      "url": "posts/2027-01-01-dispatch-regimes-predict-only-where-it-matters.html",
+      "type": "post",
+      "date": "2027-01-01",
+      "category": "Systems",
+      "excerpt": "A 28 December 2026 paper on Jetson AGX Orin and an x86 host with a Mobilint NPU shows the energy-delay preference alone decides the execution path in 67% of cases. The useful dispatcher is not a better predictor; it is a map of where prediction is worth paying for.",
+      "readingMinutes": 15,
+      "keywords": "Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Systems A 28 December 2026 paper on Jetson AGX Orin and an x86 host with a Mobilint NPU shows the energy-delay preference alone decides the execution path in 67% of cases. The useful dispatcher is not a better predictor; it is a map of where prediction is worth paying for. Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Systems · 2027-01-01 · 0xPoet Put a language model on a robot, a field instrument, or any embedded box with more than one kind of processor, and a deceptively small question appears before the first token: which processor should run this request? A GPU, a CPU, and an NPU do not merely differ in speed. They differ in energy per token, in how cost scales with prompt length and output length, and in how badly they suffer when the rest of the device is busy. The right answer changes with the request and with what the operator cares"
+    },
+    {
       "title": "Attestation is not conformance: the split state machine inside TEE-I/O firmware",
       "url": "posts/2026-12-31-attestation-is-not-conformance-tee-io.html",
       "type": "post",
@@ -380,7 +390,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoS"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive"
     },
     {
       "title": "Archive",
@@ -390,7 +400,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits "
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe:"
     },
     {
       "title": "About",
@@ -440,7 +450,7 @@
       "category": "Systems",
       "excerpt": "All posts in the Systems category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, papers, and verse."
+      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, paper"
     },
     {
       "title": "Page 2",

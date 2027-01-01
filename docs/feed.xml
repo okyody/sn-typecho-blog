@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2027-01-01-dispatch-regimes-predict-only-where-it-matters.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2027-01-01-dispatch-regimes-predict-only-where-it-matters.html</guid>
+      <pubDate>2027-01-01T09:00:00+08:00</pubDate>
+      <category>Systems</category>
+      <description>A 28 December 2026 paper on Jetson AGX Orin and an x86 host with a Mobilint NPU shows the energy-delay preference alone decides the execution path in 67% of cases. The useful dispatcher is not a better predictor; it is a map of where prediction is worth paying for.</description>
+    </item>
+    <item>
       <title>Attestation is not conformance: the split state machine inside TEE-I/O firmware</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2026-12-31-attestation-is-not-conformance-tee-io.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2026-12-31-attestation-is-not-conformance-tee-io.html</guid>
