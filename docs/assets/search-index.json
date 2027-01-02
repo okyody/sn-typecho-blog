@@ -3,6 +3,16 @@
   "site": "https://okyody.github.io/sn-typecho-blog",
   "items": [
     {
+      "title": "MIA: let the model tell the scheduler when it will be back",
+      "url": "posts/2027-01-02-mia-model-advisor-kv-cache-hints.html",
+      "type": "post",
+      "date": "2027-01-02",
+      "category": "Systems",
+      "excerpt": "A December 2026 paper, Model as Inference Advisor, has the LLM expose structured hints about its own task so the serving system can schedule hierarchical KV cache offloading around when each agent will actually return. On Terminal-Bench it cuts mean time to first token by up to 28.7% against a vLLM baseline.",
+      "readingMinutes": 16,
+      "keywords": "MIA: let the model tell the scheduler when it will be back Systems A December 2026 paper, Model as Inference Advisor, has the LLM expose structured hints about its own task so the serving system can schedule hierarchical KV cache offloading around when each agent will actually return. On Terminal-Bench it cuts mean time to first token by up to 28.7% against a vLLM baseline. MIA: let the model tell the scheduler when it will be back · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS MIA: let the model tell the scheduler when it will be back Systems · 2027-01-02 · 0xPoet An agent that calls a tool leaves something expensive behind. While a shell command runs, a test suite compiles, or a web request waits on a slow server, the model's key-value cache for that conversation sits in GPU memory doing nothing — and it is large, because agentic contexts are long and many agents run at once. The serving system has three choices for that idle cache: keep it on the GPU and block other work, offload it to host memory or disk and pay to bring it back, or drop it and pay to recompute the prompt when the agent returns. Which choice is right depends almost"
+    },
+    {
       "title": "Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference",
       "url": "posts/2027-01-01-dispatch-regimes-predict-only-where-it-matters.html",
       "type": "post",
@@ -390,7 +400,7 @@
       "category": "Home",
       "excerpt": "Bits, papers, and verse.",
       "readingMinutes": 1,
-      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive"
+      "keywords": "0xPoet Home Bits, papers, and verse. 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Hey! I'm 0xPoet. Welcome to my site. Here are my posts, organized by category. Enjoy! You can subscribe via RSS . Most recent posts Jan 2 2027 MIA: let the model tell the scheduler when it will be back Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and th"
     },
     {
       "title": "Archive",
@@ -400,7 +410,7 @@
       "category": "Archive",
       "excerpt": "All posts on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A grammar has two jobs: repair it in both directions Dec 24 2026 EvoServe:"
+      "keywords": "Archive Archive All posts on 0xPoet. Archive · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Archive Jan 2 2027 MIA: let the model tell the scheduler when it will be back Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 31 2026 Attestation is not conformance: the split state machine inside TEE-I/O firmware Dec 30 2026 The weight diff is a code diff: agents can repair a model, not teach it to reason Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 26 2026 MASIF: a taint label must survive the handoff between agents Dec 25 2026 A gr"
     },
     {
       "title": "About",
@@ -450,7 +460,7 @@
       "category": "Systems",
       "excerpt": "All posts in the Systems category on 0xPoet.",
       "readingMinutes": 1,
-      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the agent is not a faster human, it is a new workload 0xPoet — bits, paper"
+      "keywords": "Systems Systems All posts in the Systems category on 0xPoet. Systems · 0xPoet 0xPoet ABOUT ARCHIVE RSS GITHUB POSTS ★ ARCHIVE ★ ABOUT ★ RSS Systems Jan 2 2027 MIA: let the model tell the scheduler when it will be back Jan 1 2027 Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference Dec 29 2026 The phone is already busy: contention-aware inference and the right to refuse compression Dec 28 2026 Farsight: ask the database which cells are worth a model call Dec 27 2026 ROCK: the agent sandbox is mostly idle, and that is the design problem Dec 24 2026 EvoServe: the serving stack tunes itself, but a human holds the baseline Dec 23 2026 IsoExec: same weights, same bits — numerics as a scheduling contract Dec 19 2026 Nimbus: keep the local GPU busy, rent only the deadline you would miss Dec 18 2026 AgentTax: the "
     },
     {
       "title": "Page 2",

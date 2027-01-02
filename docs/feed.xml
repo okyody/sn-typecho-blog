@@ -6,6 +6,14 @@
     <description>Bits, papers, and verse</description>
     <language>en</language>
     <item>
+      <title>MIA: let the model tell the scheduler when it will be back</title>
+      <link>https://okyody.github.io/sn-typecho-blog/posts/2027-01-02-mia-model-advisor-kv-cache-hints.html</link>
+      <guid>https://okyody.github.io/sn-typecho-blog/posts/2027-01-02-mia-model-advisor-kv-cache-hints.html</guid>
+      <pubDate>2027-01-02T09:00:00+08:00</pubDate>
+      <category>Systems</category>
+      <description>A December 2026 paper, Model as Inference Advisor, has the LLM expose structured hints about its own task so the serving system can schedule hierarchical KV cache offloading around when each agent will actually return. On Terminal-Bench it cuts mean time to first token by up to 28.7% against a vLLM baseline.</description>
+    </item>
+    <item>
       <title>Predict only where it can change the path: dispatch regimes for heterogeneous on-device inference</title>
       <link>https://okyody.github.io/sn-typecho-blog/posts/2027-01-01-dispatch-regimes-predict-only-where-it-matters.html</link>
       <guid>https://okyody.github.io/sn-typecho-blog/posts/2027-01-01-dispatch-regimes-predict-only-where-it-matters.html</guid>
